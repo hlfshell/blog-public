@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<html class="not-ready text-base" style="--bg: "
+  lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, shrink-to-fit=no"
+  />
+
+  
+  <title>Evolutionary Neural Networks - hlfshell</title>
+
+  <link rel="canonical" href="https://www.hlfshell.ai/posts/evolutionary-cars/" />
+  <meta name="keywords" content="article, ai, evolutionary algorithms" />
+
+  
+  <meta name="theme-color" />
+
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  
+  
+  
+  <meta name="description" content="tldr;
+I built a neural network controlled race car that evolves via evolutionary algorithms. You can check out the surprisingly effective example here.
+The Inspiration
+When I was young, I remember being fascinated by an episode of NOVA (unfortunately I&rsquo;ve had little luck finding this particular episode). It featured a computer program that used genetic algorithms to complete simple tasks, like moving forward a set distance. The best performing designs would be printed (this was my first exposure to 3d-printing, far before the original rep-rap even; another idea that wowed young me) and assembled. Notable stories from the interviewed researches told of designs that seemed awkward until they turned it on and it somehow flipped and scurried its way smoothly across the finish line." />
+  <meta name="author" content="Keith Chester" />
+  
+
+  
+  
+  
+  
+  
+  
+  
+  <link rel="preload stylesheet" as="style" href="https://www.hlfshell.ai/main.min.49015fcd024b0c5ec1aaa8a12d109cd8687a4d0c8c16e1005838383fadb28608.css" />
+
+  
+  <script
+    defer
+    src="https://www.hlfshell.ai/highlight.min.js"
+    onload="document.querySelectorAll('pre code:not([data-lang])').forEach((block) => hljs.highlightElement(block));"
+  ></script>
+  
+
+  
+  
+  
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/images/avatar.png" />
+  
+  
+
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/github.svg" />
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/rss.svg" />
+  
+  
+
+  
+  
+  <link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/katex.min.css"
+  integrity="sha384-lPx0C4zIUZLpveABMwOFcFeGZwsvKBJfhJ85FN1PYOV7xApBcFMhcAEMVKF8loOI"
+  crossorigin="anonymous"
+/>
+<script
+  defer
+  src="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/katex.min.js"
+  integrity="sha384-19KE2cFb3U+RUWmyhBz7aLOGDG8WrRC6hE3oY/HTZZlAAVWYTdmvLC//+TIV3zUx"
+  crossorigin="anonymous"
+></script>
+<script
+  defer
+  src="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/contrib/auto-render.min.js"
+  integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz"
+  crossorigin="anonymous"
+  onload="renderMathInElement(document.body);"
+></script>
+
+  
+  
+  
+
+  
+  <link rel="icon" href="https://www.hlfshell.ai/favicon.ico" />
+  <link rel="apple-touch-icon" href="https://www.hlfshell.ai/apple-touch-icon.png" />
+
+  
+  <meta name="generator" content="Hugo 0.166.0">
+
+  
+  
+
+  
+  
+  
+  
+  
+  <meta property="og:url" content="https://www.hlfshell.ai/posts/evolutionary-cars/">
+	<meta property="og:site_name" content="hlfshell">
+	<meta property="og:title" content="Evolutionary Neural Networks">
+	<meta property="og:description" content="tldr; I built a neural network controlled race car that evolves via evolutionary algorithms. You can check out the surprisingly effective example here.
+The Inspiration When I was young, I remember being fascinated by an episode of NOVA (unfortunately I’ve had little luck finding this particular episode). It featured a computer program that used genetic algorithms to complete simple tasks, like moving forward a set distance. The best performing designs would be printed (this was my first exposure to 3d-printing, far before the original rep-rap even; another idea that wowed young me) and assembled. Notable stories from the interviewed researches told of designs that seemed awkward until they turned it on and it somehow flipped and scurried its way smoothly across the finish line.">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2023-06-11T19:04:25-07:00">
+		<meta property="article:modified_time" content="2023-06-11T19:04:25-07:00">
+		<meta property="article:tag" content="Articles">
+		<meta property="article:tag" content="Ai">
+		<meta property="article:tag" content="Evolutionary Algorithms">
+
+  
+  
+	<meta itemprop="name" content="Evolutionary Neural Networks">
+	<meta itemprop="description" content="tldr; I built a neural network controlled race car that evolves via evolutionary algorithms. You can check out the surprisingly effective example here.
+The Inspiration When I was young, I remember being fascinated by an episode of NOVA (unfortunately I’ve had little luck finding this particular episode). It featured a computer program that used genetic algorithms to complete simple tasks, like moving forward a set distance. The best performing designs would be printed (this was my first exposure to 3d-printing, far before the original rep-rap even; another idea that wowed young me) and assembled. Notable stories from the interviewed researches told of designs that seemed awkward until they turned it on and it somehow flipped and scurried its way smoothly across the finish line.">
+	<meta itemprop="datePublished" content="2023-06-11T19:04:25-07:00">
+	<meta itemprop="dateModified" content="2023-06-11T19:04:25-07:00">
+	<meta itemprop="wordCount" content="2046">
+	<meta itemprop="keywords" content="Articles,Ai,Evolutionary Algorithms">
+  
+  
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Evolutionary Neural Networks">
+	<meta name="twitter:description" content="tldr; I built a neural network controlled race car that evolves via evolutionary algorithms. You can check out the surprisingly effective example here.
+The Inspiration When I was young, I remember being fascinated by an episode of NOVA (unfortunately I’ve had little luck finding this particular episode). It featured a computer program that used genetic algorithms to complete simple tasks, like moving forward a set distance. The best performing designs would be printed (this was my first exposure to 3d-printing, far before the original rep-rap even; another idea that wowed young me) and assembled. Notable stories from the interviewed researches told of designs that seemed awkward until they turned it on and it somehow flipped and scurried its way smoothly across the finish line.">
+
+  
+  
+</head>
+
+
+<body class="text-black duration-200 ease-out dark:text-white">
+  <header class="mx-auto flex h-[5rem] max-w-5xl px-8 lg:justify-center">
+    <div class="relative z-50 mr-auto flex items-center">
+        <a class="-translate-x-[1px] -translate-y-[1px] text-2xl font-semibold" href="https://www.hlfshell.ai/">
+      <div class="text-center font-medium flex items-center justify-center" style="gap: 1.2rem;">
+                hlfshell
+        <img src="/images/avatar.png" alt="Keith Chester" class="rounded-full" style="display: inline; width:30px">
+            </div>
+        </a>
+    </div>
+
+    <button class="btn-menu relative z-50 -mr-8 flex h-[5rem] w-[5rem] shrink-0 cursor-pointer flex-col items-center justify-center gap-2.5 lg:hidden"
+        type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation"></button>
+
+    
+    <script>
+        
+        const htmlClass = document.documentElement.classList;
+        setTimeout(() => {
+            htmlClass.remove('not-ready');
+        }, 10);
+
+        
+        const btnMenu = document.querySelector('.btn-menu');
+        btnMenu.addEventListener('click', () => {
+            btnMenu.setAttribute('aria-expanded', htmlClass.toggle('open'));
+        });
+    </script>
+
+    <div id="site-navigation"
+        class="nav-wrapper fixed inset-x-0 top-full z-40 flex h-full select-none flex-col justify-center pb-16 duration-200 dark:bg-black lg:static lg:h-auto lg:flex-row lg:!bg-transparent lg:pb-0 lg:transition-none">
+        <div id="nav-bg" class="container mx-auto px-4">
+            <div id="nav-links" class="flex flex-col lg:flex-row justify-center items-center w-full">
+                <nav class="lg:flex lg:flex-row lg:items-center lg:space-x-6 w-full justify-center"
+                    style="padding-right: 15px;">
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal" href="/posts/">Posts</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal" href="/articles/">Articles</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal"
+                        href="/projects">Projects</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal"
+                        href="/talks">Talks</a>
+                </nav>
+            </div>
+
+            
+            <nav class="mt-12 flex justify-center space-x-10 lg:mt-0 lg:items-center lg:space-x-6">
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/email.png)" href="mailto:keith@hlfshell.ai" aria-label="Email">
+                </a>
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/discord.png)" href="https://discord.com/users/164461831182614528" aria-label="Discord">
+                </a>
+                
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/github.svg)"
+                    href="https://github.com/hlfshell"
+                    target="_blank" rel="me">
+                    github
+                </a>
+                
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/rss.svg)"
+                    href="https://www.hlfshell.ai/index.xml"
+                    target="_blank" rel="alternate">
+                    rss
+                </a>
+                
+            </nav>
+            
+        </div>
+    </div>
+</header>
+
+
+  <main
+    class="site-main prose prose-neutral relative mx-auto min-h-[calc(100%-10rem)] max-w-3xl px-8 pb-24 pt-16 dark:prose-invert">
+    
+<article class="post post-detail" data-post-url="/posts/evolutionary-cars/" data-article="true">
+  <header class="mb-10">
+    <a class="article-label" href="/articles/">Article</a>
+    
+    <h1 class="my-0! pb-2.5">Evolutionary Neural Networks</h1>
+    <p class="text-sm opacity-60"><time datetime="2023-06-11T19:04:25-07:00">Jun 11, 2023</time> · Keith Chester</p>
+    
+<nav class="post-keywords not-prose" aria-label="Post keywords">
+  <a href="/tags/ai/" rel="tag">ai</a><a href="/tags/evolutionary-algorithms/" rel="tag">evolutionary algorithms</a>
+</nav>
+
+
+  </header>
+  
+
+
+
+
+
+
+
+
+
+  <section class="post-content"><h1 id="tldr">tldr;</h1>
+<p><em>I built a neural network controlled race car that evolves via evolutionary algorithms. You can check out the surprisingly effective example <a href="https://github.com/hlfshell/evolving-cars">here</a>.</em></p>
+<h1 id="the-inspiration">The Inspiration</h1>
+<p>When I was young, I remember being fascinated by an episode of NOVA (unfortunately I&rsquo;ve had little luck finding this particular episode). It featured a computer program that used genetic algorithms to complete simple tasks, like moving forward a set distance. The best performing designs would be printed (this was my first exposure to 3d-printing, far before the original rep-rap even; another idea that wowed young me) and assembled. Notable stories from the interviewed researches told of designs that seemed awkward until they turned it on and it somehow flipped and scurried its way smoothly across the finish line.</p>
+<p>That idea of evolving systems within a computer program was fascinating. When I finally decided to go back for my Master&rsquo;s degree online while working, I decided to &ldquo;warm up&rdquo; for extracurricular projects; something I had been skimping on due to a mixture of burnout and free time being eaten by the startup I was employed by at the time.</p>
+<h1 id="evolving-cars">Evolving Cars</h1>
+<p>I&rsquo;ve seen a number of other projects tackle solving a maze, game, or have race cars figure out how to speedily complete a track. This last one was fairly common and seemed like a good starting point. The goal is thus - <strong>Have an evolved neural network control a race car until it could successfully complete a track.</strong></p>
+<h2 id="the-track">The Track</h2>
+<p>The game plan; create a simple race track app in Python with Pygame first, getting a keyboard-controlled car to be drivable and react to hitting walls; a proof of concept of everything I needed the simulation to do. I chose PyGame as it seemed the simplest way to create a simulation in Python without needing extensive tooling or additional assets. I suspected the ability to quickly create 2D simulations would be useful in homeworks in the Master&rsquo;s degree as well; a hunch that proved correct. I ended up reaching for the toolkit routinely throughout the course.</p>
+<p>I didn&rsquo;t want to hard code the tracks or build extensive tooling for building them; I wanted to be generic as possible while still allowing custom tracks to be created. I decided on a simple scheme; a race track is simply an image with a transparency layer; RGBA. Anywhere the png is transparent would show the grey &ldquo;asphalt&rdquo; and be counted as track; everything else would be considered impassable terrain towards obstacle/collision detection. This allows you to easily create a track with an image editing tool and prevents me from having to do any sort of hard-coding obstacle detection. This helps as I lack both the patience and any semblance of artistic ability for full track design. It also meant that vehicle/track overlay was a quick pixel overlay check, a quick built in function call for Pygame Sprites.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>trackCollisions <span style="color:#f92672">=</span> pygame<span style="color:#f92672">.</span>sprite<span style="color:#f92672">.</span>spritecollide(car, self<span style="color:#f92672">.</span>_tracksg, <span style="color:#66d9ef">False</span>, pygame<span style="color:#f92672">.</span>sprite<span style="color:#f92672">.</span>collide_mask)
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> len(trackCollisions) <span style="color:#f92672">&gt;</span> <span style="color:#ae81ff">0</span>:
+</span></span><span style="display:flex;"><span>    car<span style="color:#f92672">.</span>crash(self<span style="color:#f92672">.</span>get_time_since_start())
+</span></span></code></pre></div><p><img src="/images/evolutionary-cars/track-example-1.png" alt="Track Example"></p>
+<h2 id="subsystems">Subsystems</h2>
+<p>Next up was adding the car as a sprite and adding keyboard control. This was necessary for quickly testing subsystems needed for the autonomous car such as track collision and distance measuring, and later scoring systems to use reward shaping to get the desired behavior. We already covered how track collision was handled, so onto the car&rsquo;s &ldquo;vision&rdquo;.</p>
+<p>The car essentially emulates a LIDAR sensor with just 5 &ldquo;sensors&rdquo; exiting from the front (in practice I just used the center of the car for simplicity&rsquo;s sake) of the car at 30° increments in each direction. I added a keyboard shortcut that enabled drawing the LIDAR.</p>
+<p><img src="/images/evolutionary-cars/car-vision.jpg" alt="Car vision"></p>
+<p><img src="/images/evolutionary-cars/distances.png" alt="LIDAR sensor"></p>
+<p>So how were distances calculated? I made use of <a href="https://en.wikipedia.org/wiki/Bresenham%27s_line_algorithm">Bresenham&rsquo;s Algorithm</a>; given a line, it predicts which pixels along the path would make up that line (think about an angled line in pixels - you have to move in one of 8 cardinal directions instead of any desired angle). I would move along the line pixel by pixel with the track background until I encountered a non-transparent pixel. I would stop drawing here and note the pixel to calculate the euclidean distance for the sensor.</p>
+<p><img src="/images/evolutionary-cars/bresenham.png" alt="Bresenham&rsquo;s Algorithm"></p>
+<p>To calculate the distance, it&rsquo;s just a matter of a bit of trig; I broke it down to different situations based on the available angles. Keeping in mind that the car is rotating as well, and we&rsquo;re basing this off of the orientation of the car to the world, we have to make note of what quadrant we&rsquo;re in. Depending on the angle utilized, a separate calculation is used. Note the rotated 0°; this is due to PyGame&rsquo;s default world orientation (and that fact the whole of your PyGame world is in globally considered in the fourth quadrant, with your upper left corner being <code>(0,0)</code>).</p>
+<p><img src="/images/evolutionary-cars/trig.jpeg" alt="Angles"></p>
+<p>The distance sensor&rsquo;s don&rsquo;t pick up other vehicles; this is ideal as the plan is to run multiple cars at once as a singular &ldquo;generation&rdquo;. Here we can see a generation of 50 cars with their distance sensors on as they try to navigate through a simple course.</p>
+<p><img src="/images/evolutionary-cars/distances-example.gif" alt="Distances Example"></p>
+<h2 id="neural-network-control">Neural Network Control</h2>
+<p>How are neural nets going to control this thing? Pretty simply, I take the car&rsquo;s speed, it&rsquo;s current rotation relative to the world (in retrospect this might not have been necessary), and then the 5 measured pixel distances from our LIDAR sensors. The network outputs 4 values; acceleration, deceleration, left turn, and right turn. While I used ReLU&hellip;</p>
+<p>$$(x &gt; 0)  * x$$</p>
+<p>&hellip;for the middle layer&rsquo;s activation function, I used the sigmoid function&hellip;</p>
+<p>$$\frac{1}{1+e^{-x}}$$</p>
+<p>&hellip;on the output to limit my output range to the <code>(0, 1]</code>. Acceleration and deceleration would be added together for a singular total delta, as would left/right turning values. The applied delta would be put onto the car in motion at each frame.</p>
+<h2 id="survival-of-the-fittest">Survival of the Fittest</h2>
+<p>A single generation of <em>N</em> (usually 50 but adjustable) vehicles would be generated all at once, oblivious to the existence of its peers. Each would have a unique neural net, completely random in the progenitor generation. Each generation would last until either a time limit occurred (default at 60 seconds) or until every car would be registered as &ldquo;dead&rdquo; (crashed into the wall in a blaze of glory). I should note that because some car&rsquo;s networks are convinced that not playing the game is the only winning move, it&rsquo;ll sit there for the entire 60 seconds; by pressing the <code>n</code> key you can force the current run to end and move onto the next generation.</p>
+<p>At the end of each generation, we figure out the rank performance of each car. This leads us to&hellip; how do we score the cars&rsquo; performance?</p>
+<h2 id="reward-shaping">Reward Shaping</h2>
+<p>Reward shaping is planning out your reinforcement learning algorithm&rsquo;s scoring mechanism to guide the preferred behavior of your agent as it tries to maximize (or minimize) its performance. By shaping rewards we can in turn shape the behavior of our agent. Evolutionary pressure is no different.</p>
+<p>First, how do we determine whether a vehicle necessarily performed better or worse than a comparable vehicle? We could mark a start point and measure distance from it, but then the vehicles are rewarded for simply getting to the furthest point. We also can&rsquo;t determine with this method if the car is being rewarded for going backwards.</p>
+<p>We need to define a direction and concept of &ldquo;going around the track&rdquo;. I wanted to avoid building custom tooling for track creation, but between this and determining a decent &ldquo;start&rdquo; position there was no way around it. I created a utility; <code>python create_track.py &lt;img file&gt; output.json</code> will load up your image file and allow the user to draw a starting position. After that, you can draw in &ldquo;checkpoints&rdquo;. Here&rsquo;s the idea behind that:</p>
+<p><img src="/images/evolutionary-cars/checkpoints.jpg" alt="Checkpoints Concept"></p>
+<p>Checkpoints are sequential lines that are &ldquo;hidden&rdquo; but detect collision with a vehicle. Instead of triggering a trash it&rsquo;ll add points to the car&rsquo;s score based on the amount of time it&rsquo;s taken for the car to reach the checkpoint. Cars remember which checkpoints they&rsquo;ve encountered to prevent double-counting a reward.</p>
+<p>Finally, once checkpoints are added, a &ldquo;finish&rdquo; line is a special checkpoint that &ldquo;resets&rdquo; all checkpoints - essentially allowing the car to trigger them again on a second pass (ambitious).</p>
+<p>The <code>create_track.py</code> tool uses the mouse to set each; Press the <code>D</code> key to cancel/remove a checkpoint, press enter to stop placing checkpoints and add the finish line. The <code>output.json</code> will store the positions for use in the <code>manual.py</code> and <code>evolve.py</code> programs.</p>
+<p>Our final map looks rough, but with the checkpoints and finish line hidden it&rsquo;s typically not too bad. Press <code>C</code> when running to see the checkpoints.</p>
+<p><img src="/images/evolutionary-cars/checkpoints.png" alt="Checkpoints"></p>
+<p>My final scoring calculations, where <code>s</code> is the seconds elapsed:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Action</th>
+					<th>Score</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Crashing</td>
+					<td>$$-50$$</td>
+			</tr>
+			<tr>
+					<td>Crossing a checkpoint</td>
+					<td>$$150 - s$$</td>
+			</tr>
+			<tr>
+					<td>Never crossing a checkpoint</td>
+					<td>$$-100$$</td>
+			</tr>
+	</tbody>
+</table>
+<p>&hellip;the final penalty was added because very early on a car that would cross a checkpoint and crashed may have a similar score than a car that never moved.</p>
+<h2 id="neural-network-mating">Neural Network Mating</h2>
+<p>So how do you mate two neural networks together? I settled on splicing the neurons together. For each hidden layer we move neuron by neuron, grabbing the weights for each neuron by some percentage.</p>
+<p><img src="/images/evolutionary-cars/nn_mating.jpg" alt="Neuron Mating"></p>
+<p>I considered (and built functionality for) a non-50/50 split as well; the idea that a parent&rsquo;s genes could be stronger. I ultimately abandoned this for a fair split for higher variation.</p>
+<p>At each neuron, a mutation percentage chance (usually &lt;1%) could occur. If it does, then the weights at that neuron is chosen entirely randomly.</p>
+<p>A preset is set for bringing in the top <strong>X</strong> performers directly, unchanged, into the next generation, and limit the mating pool entirely. After that mates are chosen from this limited pool based on a weighted probability, where the weight is their score relative to all other cars. Top performers are more likely to be chosen, whereas the worst performers may be skipped entirely.</p>
+<p>It is in this manner that I differ from traditional evolutionary algorithms; many would allow all agents, including low performers, a chance to mate, whereas I&rsquo;m artificially limiting the pool.</p>
+<h2 id="guided-interference">Guided Interference</h2>
+<p>I mentioned earlier that long-running generations were annoying with cars that simply inched along until time expired while the bolder vehicles died out quick, and that I had added the <code>n</code> key to forcibly skip to the next generation. Additional keys were added to allow the user to change the mutation rate (<code>[</code> and <code>]</code>) and the number of vehicles to bring forward to the next generation and use for the mating pool. The mutation chance is controlled by ±0.1% via <code>-</code> and <code>+</code>.</p>
+<p>The act of manually modifying the expected pool of mates and mutation rates based on performance dramatically increased the rate of convergence in practice.</p>
+<h2 id="results">Results</h2>
+<p>Shockingly, this thing worked great. I had planned on increasing the number of hidden layers in the network but found that a simple network of a singular hidden layer with 10 neurons was able to learn to drive across all but the hardest of tracks.</p>
+<p><img src="/images/evolutionary-cars/example.gif" alt="Example Run"></p>
+<h2 id="future-improvements">Future Improvements</h2>
+<p>Reviewing this project for this post, I could think of a few key areas for improvements:</p>
+<h3 id="better-stoppage-detection">Better stoppage detection</h3>
+<p>The reason I built in the <code>n</code> key to force a stop and get to the next generation was the tricky bit of cars never hitting a checkpoint or a wall, but crawling along for the entirety of the run. Checking distance traveled could and flagging or eliminating cars that failed to perform would improve this and allow it to run without unneeded delays without user intervention.</p>
+<h3 id="checkpoints-are-kinda-weird">Checkpoints are kinda weird</h3>
+<p>Checkpoints are not only annoying to assign, but also mean that there can be a segment of dense or sparse rewards based on their placement. An automated way of spacing them, or designing a better method of detecting forward progress automatically would be ideal.</p>
+<h3 id="automate-the-manual-controls">Automate the manual controls</h3>
+<p>Modifying the cutoff and limits of the mating pool and mutation rates on the fly leads to a radically faster convergence on desired behaviour, but requires human intervention and intuition. If that intuition can be expressed in some mathematical manner and paired to a smarter reward system, we could be looking at an more advanced and targeted evolutionary system; something that I would be very interested in applying to other problems to see if it can be generalized for other systems.</p>
+</section>
+  <footer class="mt-12"><a href="/posts/">← All posts</a></footer>
+</article>
+
+  </main>
+
+  <footer class="opaco mx-auto flex h-[5rem] max-w-3xl items-center px-8 text-[0.9em] opacity-60">
+  <div class="mr-auto">
+    &copy; 2026
+    <a class="link" href="https://www.hlfshell.ai/">Keith Chester</a>
+  </div>
+</footer>
+  
+<div id="dark-mode-toggle-container" class="dark-mode-toggle-desktop">
+  <button
+    id="dark-mode-toggle-btn"
+    aria-label="Toggle dark mode"
+    class="dark-mode-btn"
+  >
+    <svg id="dark-mode-icon-sun" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+    <svg id="dark-mode-icon-moon" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+  </button>
+</div>
+
+
+<button
+  id="dark-mode-toggle-btn-mobile"
+  aria-label="Toggle dark mode"
+  class="dark-mode-btn-mobile"
+  style="display: none;"
+>
+  <svg id="dark-mode-icon-sun-mobile" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="5"></circle>
+    <line x1="12" y1="1" x2="12" y2="3"></line>
+    <line x1="12" y1="21" x2="12" y2="23"></line>
+    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+    <line x1="1" y1="12" x2="3" y2="12"></line>
+    <line x1="21" y1="12" x2="23" y2="12"></line>
+    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+  </svg>
+  <svg id="dark-mode-icon-moon-mobile" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+  </svg>
+</button>
+
+<script src="/dark-mode.min.b568a66b0d7c0efda3c292bc00af70bad247e2bb74ed44de8738b70e2fd14e98.js"></script>
+
+  <script>
+    function updateSelectedImage(src, thumbnail) {
+        const gallery = thumbnail.closest('.post');
+        const selectedImage = gallery.querySelector('.selected-image');
+        if (!selectedImage) return;
+        selectedImage.src = src;
+
+        
+        const thumbnails = gallery.querySelectorAll('.thumbnail-image');
+        thumbnails.forEach(img => img.classList.remove('selected-thumbnail'));
+
+        
+        thumbnail.classList.add('selected-thumbnail');
+    }
+
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.post').forEach(gallery => {
+            const firstThumbnail = gallery.querySelector('.thumbnail-image');
+            if (firstThumbnail) updateSelectedImage(firstThumbnail.src, firstThumbnail);
+        });
+    });
+</script>
+
+</body>
+
+</html>

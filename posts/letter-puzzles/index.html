@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<html class="not-ready text-base" style="--bg: "
+  lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, shrink-to-fit=no"
+  />
+
+  
+  <title>Nerd Sniped - Solving for Jumbles and Letter Boxed - hlfshell</title>
+
+  <link rel="canonical" href="https://www.hlfshell.ai/posts/letter-puzzles/" />
+  <meta name="keywords" content="article, algorithms, puzzles" />
+
+  
+  <meta name="theme-color" />
+
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  
+  
+  
+  <meta name="description" content="tl;dr
+I got nerd sniped by a problem and wrote a solver for it. You can find it here.
+
+The Problem
+Apparently it&rsquo;s impossible to determine if someone is capable of coding without asking them arbitrary puzzles that are in no way related to a realistic job. Resumes and previous job experience are so passe - puzzles are where it&rsquo;s at.
+I received one of these coding challenges - given a jumble of letters, find all possible words you could spell. While annoying that I had to do it in the first place, it did manage to nerd snipe me a little bit. Then I realized an interesting twist would be to modify it for a game I actually played most mornings; Letter Boxed." />
+  <meta name="author" content="Keith Chester" />
+  
+
+  
+  
+  
+  
+  
+  
+  
+  <link rel="preload stylesheet" as="style" href="https://www.hlfshell.ai/main.min.49015fcd024b0c5ec1aaa8a12d109cd8687a4d0c8c16e1005838383fadb28608.css" />
+
+  
+  <script
+    defer
+    src="https://www.hlfshell.ai/highlight.min.js"
+    onload="document.querySelectorAll('pre code:not([data-lang])').forEach((block) => hljs.highlightElement(block));"
+  ></script>
+  
+
+  
+  
+  
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/images/avatar.png" />
+  
+  
+
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/github.svg" />
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/rss.svg" />
+  
+  
+
+  
+  
+  <link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/katex.min.css"
+  integrity="sha384-lPx0C4zIUZLpveABMwOFcFeGZwsvKBJfhJ85FN1PYOV7xApBcFMhcAEMVKF8loOI"
+  crossorigin="anonymous"
+/>
+<script
+  defer
+  src="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/katex.min.js"
+  integrity="sha384-19KE2cFb3U+RUWmyhBz7aLOGDG8WrRC6hE3oY/HTZZlAAVWYTdmvLC//+TIV3zUx"
+  crossorigin="anonymous"
+></script>
+<script
+  defer
+  src="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/contrib/auto-render.min.js"
+  integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz"
+  crossorigin="anonymous"
+  onload="renderMathInElement(document.body);"
+></script>
+
+  
+  
+  
+
+  
+  <link rel="icon" href="https://www.hlfshell.ai/favicon.ico" />
+  <link rel="apple-touch-icon" href="https://www.hlfshell.ai/apple-touch-icon.png" />
+
+  
+  <meta name="generator" content="Hugo 0.166.0">
+
+  
+  
+
+  
+  
+  
+  
+  
+  <meta property="og:url" content="https://www.hlfshell.ai/posts/letter-puzzles/">
+	<meta property="og:site_name" content="hlfshell">
+	<meta property="og:title" content="Nerd Sniped - Solving for Jumbles and Letter Boxed">
+	<meta property="og:description" content="tl;dr I got nerd sniped by a problem and wrote a solver for it. You can find it here.
+The Problem Apparently it’s impossible to determine if someone is capable of coding without asking them arbitrary puzzles that are in no way related to a realistic job. Resumes and previous job experience are so passe - puzzles are where it’s at.
+I received one of these coding challenges - given a jumble of letters, find all possible words you could spell. While annoying that I had to do it in the first place, it did manage to nerd snipe me a little bit. Then I realized an interesting twist would be to modify it for a game I actually played most mornings; Letter Boxed.">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2024-02-15T10:30:36-07:00">
+		<meta property="article:modified_time" content="2024-02-15T10:30:36-07:00">
+		<meta property="article:tag" content="Articles">
+		<meta property="article:tag" content="Algorithms">
+		<meta property="article:tag" content="Puzzles">
+
+  
+  
+	<meta itemprop="name" content="Nerd Sniped - Solving for Jumbles and Letter Boxed">
+	<meta itemprop="description" content="tl;dr I got nerd sniped by a problem and wrote a solver for it. You can find it here.
+The Problem Apparently it’s impossible to determine if someone is capable of coding without asking them arbitrary puzzles that are in no way related to a realistic job. Resumes and previous job experience are so passe - puzzles are where it’s at.
+I received one of these coding challenges - given a jumble of letters, find all possible words you could spell. While annoying that I had to do it in the first place, it did manage to nerd snipe me a little bit. Then I realized an interesting twist would be to modify it for a game I actually played most mornings; Letter Boxed.">
+	<meta itemprop="datePublished" content="2024-02-15T10:30:36-07:00">
+	<meta itemprop="dateModified" content="2024-02-15T10:30:36-07:00">
+	<meta itemprop="wordCount" content="5149">
+	<meta itemprop="keywords" content="Articles,Algorithms,Puzzles">
+  
+  
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Nerd Sniped - Solving for Jumbles and Letter Boxed">
+	<meta name="twitter:description" content="tl;dr I got nerd sniped by a problem and wrote a solver for it. You can find it here.
+The Problem Apparently it’s impossible to determine if someone is capable of coding without asking them arbitrary puzzles that are in no way related to a realistic job. Resumes and previous job experience are so passe - puzzles are where it’s at.
+I received one of these coding challenges - given a jumble of letters, find all possible words you could spell. While annoying that I had to do it in the first place, it did manage to nerd snipe me a little bit. Then I realized an interesting twist would be to modify it for a game I actually played most mornings; Letter Boxed.">
+
+  
+  
+</head>
+
+
+<body class="text-black duration-200 ease-out dark:text-white">
+  <header class="mx-auto flex h-[5rem] max-w-5xl px-8 lg:justify-center">
+    <div class="relative z-50 mr-auto flex items-center">
+        <a class="-translate-x-[1px] -translate-y-[1px] text-2xl font-semibold" href="https://www.hlfshell.ai/">
+      <div class="text-center font-medium flex items-center justify-center" style="gap: 1.2rem;">
+                hlfshell
+        <img src="/images/avatar.png" alt="Keith Chester" class="rounded-full" style="display: inline; width:30px">
+            </div>
+        </a>
+    </div>
+
+    <button class="btn-menu relative z-50 -mr-8 flex h-[5rem] w-[5rem] shrink-0 cursor-pointer flex-col items-center justify-center gap-2.5 lg:hidden"
+        type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation"></button>
+
+    
+    <script>
+        
+        const htmlClass = document.documentElement.classList;
+        setTimeout(() => {
+            htmlClass.remove('not-ready');
+        }, 10);
+
+        
+        const btnMenu = document.querySelector('.btn-menu');
+        btnMenu.addEventListener('click', () => {
+            btnMenu.setAttribute('aria-expanded', htmlClass.toggle('open'));
+        });
+    </script>
+
+    <div id="site-navigation"
+        class="nav-wrapper fixed inset-x-0 top-full z-40 flex h-full select-none flex-col justify-center pb-16 duration-200 dark:bg-black lg:static lg:h-auto lg:flex-row lg:!bg-transparent lg:pb-0 lg:transition-none">
+        <div id="nav-bg" class="container mx-auto px-4">
+            <div id="nav-links" class="flex flex-col lg:flex-row justify-center items-center w-full">
+                <nav class="lg:flex lg:flex-row lg:items-center lg:space-x-6 w-full justify-center"
+                    style="padding-right: 15px;">
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal" href="/posts/">Posts</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal" href="/articles/">Articles</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal"
+                        href="/projects">Projects</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal"
+                        href="/talks">Talks</a>
+                </nav>
+            </div>
+
+            
+            <nav class="mt-12 flex justify-center space-x-10 lg:mt-0 lg:items-center lg:space-x-6">
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/email.png)" href="mailto:keith@hlfshell.ai" aria-label="Email">
+                </a>
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/discord.png)" href="https://discord.com/users/164461831182614528" aria-label="Discord">
+                </a>
+                
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/github.svg)"
+                    href="https://github.com/hlfshell"
+                    target="_blank" rel="me">
+                    github
+                </a>
+                
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/rss.svg)"
+                    href="https://www.hlfshell.ai/index.xml"
+                    target="_blank" rel="alternate">
+                    rss
+                </a>
+                
+            </nav>
+            
+        </div>
+    </div>
+</header>
+
+
+  <main
+    class="site-main prose prose-neutral relative mx-auto min-h-[calc(100%-10rem)] max-w-3xl px-8 pb-24 pt-16 dark:prose-invert">
+    
+<article class="post post-detail" data-post-url="/posts/letter-puzzles/" data-article="true">
+  <header class="mb-10">
+    <a class="article-label" href="/articles/">Article</a>
+    
+    <h1 class="my-0! pb-2.5">Nerd Sniped - Solving for Jumbles and Letter Boxed</h1>
+    <p class="text-sm opacity-60"><time datetime="2024-02-15T10:30:36-07:00">Feb 15, 2024</time> · Keith Chester</p>
+    
+<nav class="post-keywords not-prose" aria-label="Post keywords">
+  <a href="/tags/algorithms/" rel="tag">algorithms</a><a href="/tags/puzzles/" rel="tag">puzzles</a>
+</nav>
+
+
+  </header>
+  
+
+
+
+
+
+
+
+
+
+  <section class="post-content"><h1 id="tldr"><em><strong>tl;dr</strong></em></h1>
+<p><em>I got nerd sniped by a problem and wrote a solver for it. You can find it <a href="https://github.com/hlfshell/letterboxed-jumble-solver">here</a>.</em></p>
+<p><img src="/images/letter-puzzles/letterboxed.png" alt="Letter Boxed"></p>
+<h1 id="the-problem">The Problem</h1>
+<p>Apparently it&rsquo;s impossible to determine if someone is capable of coding without asking them arbitrary puzzles that are in no way related to a realistic job. Resumes and previous job experience are so passe - <em>puzzles</em> are where it&rsquo;s at.</p>
+<p>I received one of these coding challenges - given a jumble of letters, find all possible words you could spell. While annoying that I had to do it in the first place, it did manage to <a href="https://xkcd.com/356/">nerd snipe</a> me a little bit. Then I realized an interesting twist would be to modify it for a game I actually played most mornings; <a href="https://www.nytimes.com/puzzles/letter-boxed">Letter Boxed</a>.</p>
+<h1 id="jumble-solving">Jumble Solving</h1>
+<p>First let&rsquo;s look at the initial, easier problem - Jumble solving. Given a set of letters, find all possible words that can be spelled with those letters. This is a twist on a more classic problem, wherein the candidate is typically asked to find all possible anagrams of a given subset of words - ie <code>dog</code> → <code>god</code>, <code>dog</code>, <code>gdo</code>, etc. This is quite easy in comparison - you don&rsquo;t actually need to do much searching. You can preprocess your wordlist by scanning through, ordering the letters, and then storing the word within a hash table wherein the key is the ordered letters of the word and the value is a list of possible matches. Similarly sorting the anagram word to check would allow an <code>O(1)</code> scan time to read back the list of possible matches, an <code>O(n)</code> space complexity (with <code>n</code> being our wordlist size) as you&rsquo;re storing the wordlist in memory, and an <code>O(n)</code> time complexity to preprocess the wordlist. Easy peasy.</p>
+<p>&hellip;but once you ask for <em>smaller</em> words, and don&rsquo;t allow letter reuse - that&rsquo;s when the problem becomes a real search problem. I created two solutions.</p>
+<h2 id="the-simpler-scan-method">The Simpler Scan Method</h2>
+<p>In this method, the user chooses the word list to scan against and the letters in the jumble. We then do the following</p>
+<ol>
+<li>Prepare a count of letters within the jumble stored as a <code>dict</code> - the key is the letter and the value is our count. We will refer to this as <code>count</code></li>
+<li>Load and process through the given word list. For each word, scan through each letter. If the letter is <strong>not</strong> in the <code>count</code> dict, the word <strong>can&rsquo;t</strong> be spelled with the jumble. If it <em>is</em> in <code>count</code>, we then check the current count value of the given letter. If it&rsquo;s greater than <code>0</code>, decrement it and move onto the next letter. Otherwise the word can&rsquo;t be spelled with the jumble. If we go through all possible letters of the word, congratulations; the word can be spelled with the jumble.</li>
+</ol>
+<p>Space complexity is <code>O(1)</code> (we only need the jumble letters transformed to a count) and the time complexity is <code>O(n*m)</code> where <code>n</code> is our wordlist and <code>m</code> is the maximimum word size. Since we&rsquo;re probably not concerning ourselves with absurd length words it&rsquo;s probably to just call it <code>O(n)</code> unless we&rsquo;re being pedantic.</p>
+<p>The downside to this approach is that if the wordlist doesn&rsquo;t change regularly you&rsquo;re paying a large cost on each search for each jumble checked. If we were creating a service specifically to solve jumbles with a rarely changing wordlist we could probably find a more efficient way, right?</p>
+<h2 id="the-trie-method">The Trie Method</h2>
+<p>A trie is a specific type of tree structure - it is a tree where each node represents a letter. The structure of the tree represents words, and the children of each letter represents the next letters in the spelling of words.</p>
+<p><img src="/images/letter-puzzles/trie.png" alt="Trie tree"></p>
+<p>One additional common trait of a trie is a terminator attribute; you may have children nodes, but the given letter may still spell a smaller word. Consider <code>dog</code> and <code>dogged</code> - the first <code>g</code> terminates a known word, but can still be further explored.</p>
+<h3 id="a-slight-optimization-ignored">A slight optimization ignored</h3>
+<p>There is <em>one</em> slight improvement you can do to a trie structure I didn&rsquo;t explore here - compressing the trie to allow a more DAG (Direct Acyclic Graph) structure. The quickest explainer is to observe these two different approaches:</p>
+<p><img src="/images/letter-puzzles/dag.png" alt="DAG"></p>
+<p>Once you form the trie, you can go back through and &ldquo;compress&rdquo; the tree to a DAG allowing some benefits to space complexity. I don&rsquo;t know off the top of my head, but I suspect there is also additional searching benefits wherein you can search backwards in such a structure. I leave that to the motivated reader.</p>
+<h2 id="code">Code</h2>
+<p>Let&rsquo;s start diving into some code. First we&rsquo;ll look at the simpler scan method. We have our core function - given the word and the path to our wordlist, solve the jumble.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">jumble_solve</span>(filename: str, base_word: str) <span style="color:#f92672">-&gt;</span> List[str]:
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    jumble_solve scans through the given wordlist and
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    determines what words are possible out of it. It
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    solves the jumble while loading the word list as
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    opposed to my other solution, which creates a
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    reusable graph approach. For single use or longer
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    jumbles, this is faster.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    &#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Get base letter count</span>
+</span></span><span style="display:flex;"><span>    base_letters <span style="color:#f92672">=</span> build_base_letter_count(base_word)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Load our word list</span>
+</span></span><span style="display:flex;"><span>    words: List[str] <span style="color:#f92672">=</span> []
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">with</span> open(filename, <span style="color:#e6db74">&#34;r&#34;</span>) <span style="color:#66d9ef">as</span> file:
+</span></span><span style="display:flex;"><span>        reader <span style="color:#f92672">=</span> csv<span style="color:#f92672">.</span>reader(file)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> row <span style="color:#f92672">in</span> reader:
+</span></span><span style="display:flex;"><span>            word <span style="color:#f92672">=</span> row[<span style="color:#ae81ff">0</span>]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            <span style="color:#75715e"># Note - dict({}) is a performant way to copy a</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#75715e"># shallow dict, since we don&#39;t want to actually</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#75715e"># modify the count in our scoped base_letters</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> word_composition_check(dict(base_letters), word):
+</span></span><span style="display:flex;"><span>                words<span style="color:#f92672">.</span>append(word)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> words
+</span></span></code></pre></div><p>&hellip;then we have the function to quickly build our letter count.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">build_base_letter_count</span>(word: str) <span style="color:#f92672">-&gt;</span> dict[str, int]:
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    build_base_letter_count builds a dictionary of letters
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    and their counts from a given word.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    &#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    letter_count: dict[str, int] <span style="color:#f92672">=</span> {}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> letter <span style="color:#f92672">in</span> word:
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> letter <span style="color:#f92672">in</span> letter_count:
+</span></span><span style="display:flex;"><span>            letter_count[letter] <span style="color:#f92672">+=</span> <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">else</span>:
+</span></span><span style="display:flex;"><span>            letter_count[letter] <span style="color:#f92672">=</span> <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> letter_count
+</span></span></code></pre></div><p>&hellip;finally we have our check for the word composition.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">word_composition_check</span>(base_letters: dict[str, int], word: str) <span style="color:#f92672">-&gt;</span> bool:
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    word_composition_check confirms that a given word can
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    be formed from letters within the base word, without
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    letter re-use. Smaller words are allowed.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    This is accomplished by moving through the word list and
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    comparing it to the base letters count dict. If the letter
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    from a word X is not in the dict, then the word cannot
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    exist; return False. If the letter is in the dict,
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    decrement the count. If the count is less than 0, we have
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    used that letter too often and thus the word cannot exist;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    return False. If we make it through this process, then the
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    word must be possible with our available letters, and we
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    return True.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    &#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> letter <span style="color:#f92672">in</span> word:
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> letter <span style="color:#f92672">not</span> <span style="color:#f92672">in</span> base_letters:
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">return</span> <span style="color:#66d9ef">False</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">else</span>:
+</span></span><span style="display:flex;"><span>            base_letters[letter] <span style="color:#f92672">-=</span> <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> base_letters[letter] <span style="color:#f92672">&lt;</span> <span style="color:#ae81ff">0</span>:
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">return</span> <span style="color:#66d9ef">False</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> <span style="color:#66d9ef">True</span>
+</span></span></code></pre></div><p>One thing to note - why am I wrapping the <code>base_letters</code> <code>dict</code> in <code>dict()</code> in our core search function? It&rsquo;s essentially quickly cloning the <code>dict</code> when passing it in - the act of marking letter as &ldquo;used&rdquo; in the search would modify the base <code>dict</code> if we didn&rsquo;t do this.</p>
+<p>The results - pretty flat. The time complexity is, as you&rsquo;d guess, <code>O(n)</code>, with only slightly more time utilized for longer and longer jumbles.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Letters</th>
+					<th>Time</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>1</td>
+					<td>0.30149 seconds</td>
+			</tr>
+			<tr>
+					<td>2</td>
+					<td>0.28906 seconds</td>
+			</tr>
+			<tr>
+					<td>3</td>
+					<td>0.30319 seconds</td>
+			</tr>
+			<tr>
+					<td>4</td>
+					<td>0.30238 seconds</td>
+			</tr>
+			<tr>
+					<td>5</td>
+					<td>0.32480 seconds</td>
+			</tr>
+			<tr>
+					<td>&mdash;</td>
+					<td>&mdash;</td>
+			</tr>
+			<tr>
+					<td>30</td>
+					<td>0.49711 seconds</td>
+			</tr>
+			<tr>
+					<td>31</td>
+					<td>0.49912 seconds</td>
+			</tr>
+			<tr>
+					<td>32</td>
+					<td>0.52220 seconds</td>
+			</tr>
+			<tr>
+					<td>33</td>
+					<td>0.49713 seconds</td>
+			</tr>
+			<tr>
+					<td>34</td>
+					<td>0.50754 seconds</td>
+			</tr>
+	</tbody>
+</table>
+<p>&hellip;and if you&rsquo;re wondering why 34 letters&hellip; well, <em>supercalifragilisticexpialidocious</em> was my test letter set, of course.</p>
+<h2 id="the-trie-method-1">The Trie method</h2>
+<p>Now onto the trie method. I&rsquo;ll be using classes to create clear readable code - which isn&rsquo;t as efficient as say, tuples or some other primitives - focused approach; but if your goal was pure speed efficiency you wouldn&rsquo;t be using Python.</p>
+<p>Let&rsquo;s express each node of the trie as a class</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">LetterNode</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">__init__</span>(self, letter: str, terminal: bool <span style="color:#f92672">=</span> <span style="color:#66d9ef">False</span>):
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>letter <span style="color:#f92672">=</span> letter
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>terminal <span style="color:#f92672">=</span> terminal
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>nodes: Dict[str, LetterNode] <span style="color:#f92672">=</span> {}
+</span></span></code></pre></div><p>A very simple start - the assigned letter it represents, whether or not this specific node represents a termination of a word, and its children <code>nodes</code>, represented as a <code>dict</code> where the key is the letter and the node its value for <code>O(1)</code> lookup.</p>
+<p>We&rsquo;ll need a way to add children easily and correctly:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">add</span>(self, node: LetterNode):
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    add appends a node to our current node
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    &#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    self<span style="color:#f92672">.</span>nodes[node<span style="color:#f92672">.</span>letter] <span style="color:#f92672">=</span> node
+</span></span></code></pre></div><p>While my trie construction method should properly mark a node as <code>terminal</code> when it&rsquo;s a word, we should consider other construction methods in the future being less explicit. We should consider, for safety, a lack of children nodes being terminal as well. A quick helper function handles this:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">word</span>(self) <span style="color:#f92672">-&gt;</span> bool:
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    word returns if a node is demarcated as a word;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    nodes can be marked as such if it&#39;s a leaf node
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    *or* if it&#39;s a marked &#34;terminal&#34;, aka the end of
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    a smaller word ie: sad-&gt;sadder - sad is a word
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    despite not being a leaf node, as many words
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    build off of those three letters.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    &#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> len(self<span style="color:#f92672">.</span>nodes) <span style="color:#f92672">==</span> <span style="color:#ae81ff">0</span> <span style="color:#f92672">or</span> self<span style="color:#f92672">.</span>terminal
+</span></span></code></pre></div><p>We might as well keep it organized, and use our recursive function as a function of the class itself. We start with a given set of letters and call the head node. For each letter, we check the associated child node (if one exists) and then call the search function for <em>that</em> node with the <em>other</em> letters, reducing our search space over time. If a terminal node is hit, we append the possible results with that letter, continue the search amongst its children, and finally return a set of &ldquo;words&rdquo; - which are really word fragments.</p>
+<p>As that list is returned back <em>up</em> the trie, we append the current node&rsquo;s assigned letter to the word fragments, essentially spelling the word backwards. The final return - the first function we called, will thus be a list of words that can be spelled with the given letters.</p>
+<p>An example - if our trie path went through <code>r</code>→<code>o</code>→<code>b</code>→<code>o</code>→<code>t</code>, the return process would be <code>t</code>→<code>ot</code>→<code>bot</code>→<code>obot</code>→<code>robot</code>.</p>
+<p>Since we want a singular entry point, the head node will be a blank string so it can search all letters in our jumble without adding anything to the returned words.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">search</span>(self, letters: List[str]) <span style="color:#f92672">-&gt;</span> List[str]:
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    search accepts a set of letters and then performs a query
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    down our node&#39;s branches for words that utilize those
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    letters. To do this, we traverse each possible letter
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    combination recursively. Every time we meet a terminal
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    (leaf or demarcated terminal) node, we have found a word.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    We then return up the recursive chain to form the words
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    discovered throughout our burrowing.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    &#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    words: List[str] <span style="color:#f92672">=</span> []
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># If our current node is marked as a word, we can return</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># that portion of the word from just this node</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> self<span style="color:#f92672">.</span>word():
+</span></span><span style="display:flex;"><span>        words<span style="color:#f92672">.</span>append(self<span style="color:#f92672">.</span>letter)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># We iterate through each letter available as our</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># next target levels through  the tree</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> index, letter <span style="color:#f92672">in</span> enumerate(letters):
+</span></span><span style="display:flex;"><span>        current_node <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>get(letter)
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># If the current node does not exist, we must</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># skip it as there is nothing more to search</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> current_node <span style="color:#f92672">is</span> <span style="color:#66d9ef">None</span>:
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">continue</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Ignoring our current letter, isolate all remaining</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># letters</span>
+</span></span><span style="display:flex;"><span>        remaining_letters <span style="color:#f92672">=</span> letters[:index] <span style="color:#f92672">+</span> letters[index <span style="color:#f92672">+</span> <span style="color:#ae81ff">1</span> :]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Search the current target node with the remaining</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># letters</span>
+</span></span><span style="display:flex;"><span>        found_words <span style="color:#f92672">=</span> current_node<span style="color:#f92672">.</span>search(remaining_letters)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Combine words if any were returned with the current</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># node&#39;s letter.</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> word <span style="color:#f92672">in</span> found_words:
+</span></span><span style="display:flex;"><span>            word <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>letter <span style="color:#f92672">+</span> word
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> word <span style="color:#f92672">not</span> <span style="color:#f92672">in</span> words:
+</span></span><span style="display:flex;"><span>                words<span style="color:#f92672">.</span>append(word)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> words
+</span></span></code></pre></div><p>Most of the heavy lifting is done here. To make life a bit easier, we still need to create the functionality for generation and management of the trie.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">JumbleSolver</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">__init__</span>(self, wordlist: Optional[List] <span style="color:#f92672">=</span> <span style="color:#66d9ef">None</span>):
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Our word graph is initiated with a blank letter</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># so we can just branch off of that when searching</span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>word_graph <span style="color:#f92672">=</span> LetterNode(<span style="color:#e6db74">&#34;&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> wordlist <span style="color:#f92672">is</span> <span style="color:#f92672">not</span> <span style="color:#66d9ef">None</span>:
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">for</span> word <span style="color:#f92672">in</span> wordlist:
+</span></span><span style="display:flex;"><span>                self<span style="color:#f92672">.</span>add_word(word)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">add</span>(self, word: str):
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;&#34;&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        add_word appends a word to our internal tree graph
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        of possible words.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        &#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>        letters: List[str] <span style="color:#f92672">=</span> list(word)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        current_node <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>word_graph
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> letter <span style="color:#f92672">in</span> letters:
+</span></span><span style="display:flex;"><span>            <span style="color:#75715e"># If we have a node for this letter</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#75715e"># already, utilize it</span>
+</span></span><span style="display:flex;"><span>            node <span style="color:#f92672">=</span> current_node<span style="color:#f92672">.</span>get(letter)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            <span style="color:#75715e"># If not, create a fresh node</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> node <span style="color:#f92672">is</span> <span style="color:#66d9ef">None</span>:
+</span></span><span style="display:flex;"><span>                node <span style="color:#f92672">=</span> LetterNode(letter)
+</span></span><span style="display:flex;"><span>                current_node<span style="color:#f92672">.</span>add(node)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            <span style="color:#75715e"># ...and continue onto the next letter</span>
+</span></span><span style="display:flex;"><span>            current_node <span style="color:#f92672">=</span> node
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Mark the leaf node as terminal, in case</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># another word builds off of it. ie; do-&gt;dog</span>
+</span></span><span style="display:flex;"><span>        current_node<span style="color:#f92672">.</span>terminal <span style="color:#f92672">=</span> <span style="color:#66d9ef">True</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">search</span>(self, word: str) <span style="color:#f92672">-&gt;</span> List[str]:
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;&#34;&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        search accepts a word and performs a query across the
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        tree starting with root node. It returns a list of all
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        possible words
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        &#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> self<span style="color:#f92672">.</span>word_graph<span style="color:#f92672">.</span>search(list(word))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">@staticmethod</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">LoadFromFile</span>(filepath: str) <span style="color:#f92672">-&gt;</span> JumbleSolver:
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">with</span> open(filepath, <span style="color:#e6db74">&#34;r&#34;</span>) <span style="color:#66d9ef">as</span> file:
+</span></span><span style="display:flex;"><span>            solver <span style="color:#f92672">=</span> JumbleSolver()
+</span></span><span style="display:flex;"><span>            reader <span style="color:#f92672">=</span> csv<span style="color:#f92672">.</span>reader(file)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">for</span> row <span style="color:#f92672">in</span> reader:
+</span></span><span style="display:flex;"><span>                word <span style="color:#f92672">=</span> row[<span style="color:#ae81ff">0</span>]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                <span style="color:#75715e"># Clean the word just in case; limit to lowercase</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#75715e"># and eliminate spaces.</span>
+</span></span><span style="display:flex;"><span>                word <span style="color:#f92672">=</span> word<span style="color:#f92672">.</span>strip()<span style="color:#f92672">.</span>lower()<span style="color:#f92672">.</span>replace(<span style="color:#e6db74">&#34; &#34;</span>, <span style="color:#e6db74">&#34;&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                solver<span style="color:#f92672">.</span>add(word)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> solver
+</span></span></code></pre></div><h2 id="results">Results</h2>
+<p>The results of this method started promising. A quick test of a 5 letter jumble took a fraction of a second to find all possible words - something that took a half second (an amount of time a human can actually notice) to occur. Large and larger jumbles started to show a bit more lag, however.</p>
+<p>By my best estimation, this method still has <code>O(n)</code> space complexity (we&rsquo;re storing the trie in memory, and thus grows with the word list) but <code>O(n!)</code> time complexity. The key difference is that our <code>n</code> in this time complexity case grows off the size of our jumble, not the size of the word list. It grows in complexity because we perform a search across each letter combination, and for each of those searches we perform an additional search for each remaining letter, then by each of <em>those</em> remaining letters, etc.</p>
+<p>&hellip;but, because it&rsquo;s based off of the jumble size, even with the worse time complexity we can achieve better performance <em>to a point</em>. If you try a jumble too large, well&hellip; let&rsquo;s look at the results:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Letters</th>
+					<th>Time</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>1</td>
+					<td>0.00004 seconds</td>
+			</tr>
+			<tr>
+					<td>2</td>
+					<td>0.00006 seconds</td>
+			</tr>
+			<tr>
+					<td>3</td>
+					<td>0.00015 seconds</td>
+			</tr>
+			<tr>
+					<td>4</td>
+					<td>0.00023 seconds</td>
+			</tr>
+			<tr>
+					<td>5</td>
+					<td>0.00072 seconds</td>
+			</tr>
+			<tr>
+					<td>6</td>
+					<td>0.00124 seconds</td>
+			</tr>
+			<tr>
+					<td>7</td>
+					<td>0.00324 seconds</td>
+			</tr>
+			<tr>
+					<td>8</td>
+					<td>0.00723 seconds</td>
+			</tr>
+			<tr>
+					<td>9</td>
+					<td>0.02566 seconds</td>
+			</tr>
+			<tr>
+					<td>10</td>
+					<td>0.03621 seconds</td>
+			</tr>
+			<tr>
+					<td>11</td>
+					<td>0.05425 seconds</td>
+			</tr>
+			<tr>
+					<td>12</td>
+					<td>0.10192 seconds</td>
+			</tr>
+			<tr>
+					<td>13</td>
+					<td>0.14558 seconds</td>
+			</tr>
+			<tr>
+					<td>14</td>
+					<td>0.27253 seconds</td>
+			</tr>
+			<tr>
+					<td>15</td>
+					<td>0.37936 seconds</td>
+			</tr>
+			<tr>
+					<td>16</td>
+					<td>0.60944 seconds</td>
+			</tr>
+			<tr>
+					<td>17</td>
+					<td>0.95953 seconds</td>
+			</tr>
+			<tr>
+					<td>18</td>
+					<td>2.08020 seconds</td>
+			</tr>
+	</tbody>
+</table>
+<p>&hellip;we can see that once we get around 15 letters we&rsquo;re matching or exceeding the time it took for our prior scan method to simply go through the list and check each word. As you&rsquo;d expect, it gets significantly worse <em>fast</em>.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Letters</th>
+					<th>Time</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>16</td>
+					<td>0.60944 seconds</td>
+			</tr>
+			<tr>
+					<td>17</td>
+					<td>0.95953 seconds</td>
+			</tr>
+			<tr>
+					<td>18</td>
+					<td>2.08020 seconds</td>
+			</tr>
+			<tr>
+					<td>19</td>
+					<td>3.25990 seconds</td>
+			</tr>
+			<tr>
+					<td>20</td>
+					<td>5.21902 seconds</td>
+			</tr>
+			<tr>
+					<td>21</td>
+					<td>9.40229 seconds</td>
+			</tr>
+			<tr>
+					<td>22</td>
+					<td>10.6053 seconds</td>
+			</tr>
+			<tr>
+					<td>23</td>
+					<td>17.1072 seconds</td>
+			</tr>
+			<tr>
+					<td>24</td>
+					<td>26.1821 seconds</td>
+			</tr>
+			<tr>
+					<td>25</td>
+					<td>45.5737 seconds</td>
+			</tr>
+			<tr>
+					<td>26</td>
+					<td>72.0461 seconds</td>
+			</tr>
+			<tr>
+					<td>&hellip;</td>
+					<td>&hellip;</td>
+			</tr>
+			<tr>
+					<td>34</td>
+					<td>2444.35706 seconds</td>
+			</tr>
+	</tbody>
+</table>
+<p>Yeah - <em>supercalifragilisticexpialidocious</em> takes <strong>40 minutes</strong> to solve! Where <code>a!&lt;b</code>, wherein <code>a</code> is our jumble size and <code>b</code> is our wordlist size, the trie method will outperform the scan method albeit with worse space complexity.</p>
+<p>If you were building this as an actual service you&rsquo;d have to decide your domain of usage; or just check the wordlist size and jumble size and choose accordingly.</p>
+<h3 id="another-ignored-optimization">Another ignored optimization</h3>
+<p>One thing to note - both of these solutions <em>could</em> be parallelized pretty easily. The scan method can have multiple threads, each with its own subset of the wordlist. The trie can, once generated, be accessed by multiple threads, each assigned some combination of letters to search for.</p>
+<h1 id="letter-boxed">Letter Boxed</h1>
+<p>Wordle briefly took over the world and managed to cement itself as a nice little morning ritual for myself and my wife; one where we see who could solve the puzzle in the fewest guesses. One game that briefly joined it was <a href="https://www.nytimes.com/puzzles/letter-boxed">Letter Boxed</a>, also served on the New York Times game page.</p>
+<p><img src="/images/letter-puzzles/letterboxed.png" alt="Letter Boxed"></p>
+<p>The game: you are provided a square with three letters a side. You must utilize all letters in as few words as possible; while letters can be reused, you can not use the same &ldquo;edge&rdquo; of the square twice in a row. Similarly, the proceeding word must start with the last letter of the previous word. The puzzle challenges you to solve within typically four to six words, depending on the difficulty.</p>
+<p><img src="/images/letter-puzzles/letterboxed-solved.png" alt="Letter Boxed Solution"></p>
+<p>Annoyingly, the web site doesn&rsquo;t give me what the optimal solution <em>should</em> have been. I prided myself on usually getting it within three words (granted after hours of passively and occasionally tinkering on solutions), but how much better could the answers be?</p>
+<h2 id="encoding-our-problem">Encoding our problem</h2>
+<p>We now have a new structure with its own rules to encode. A quick use of named tuples to describe our game:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">Edge</span>(NamedTuple):
+</span></span><span style="display:flex;"><span>    a: str
+</span></span><span style="display:flex;"><span>    b: str
+</span></span><span style="display:flex;"><span>    c: str
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">Puzzle</span>(NamedTuple):
+</span></span><span style="display:flex;"><span>    left: Edge
+</span></span><span style="display:flex;"><span>    right: Edge
+</span></span><span style="display:flex;"><span>    top: Edge
+</span></span><span style="display:flex;"><span>    bottom: Edge
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">__str__</span>(self):
+</span></span><span style="display:flex;"><span>        puzzle <span style="color:#f92672">=</span> <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34; __</span><span style="color:#e6db74">{</span>self<span style="color:#f92672">.</span>top<span style="color:#f92672">.</span>a<span style="color:#e6db74">}</span><span style="color:#e6db74">__</span><span style="color:#e6db74">{</span>self<span style="color:#f92672">.</span>top<span style="color:#f92672">.</span>b<span style="color:#e6db74">}</span><span style="color:#e6db74">__</span><span style="color:#e6db74">{</span>self<span style="color:#f92672">.</span>top<span style="color:#f92672">.</span>c<span style="color:#e6db74">}</span><span style="color:#e6db74">__ </span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>        puzzle <span style="color:#f92672">+=</span> <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">{</span>self<span style="color:#f92672">.</span>left<span style="color:#f92672">.</span>a<span style="color:#e6db74">}</span><span style="color:#e6db74">|          |</span><span style="color:#e6db74">{</span>self<span style="color:#f92672">.</span>right<span style="color:#f92672">.</span>a<span style="color:#e6db74">}</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>        puzzle <span style="color:#f92672">+=</span> <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">{</span>self<span style="color:#f92672">.</span>left<span style="color:#f92672">.</span>b<span style="color:#e6db74">}</span><span style="color:#e6db74">|          |</span><span style="color:#e6db74">{</span>self<span style="color:#f92672">.</span>right<span style="color:#f92672">.</span>b<span style="color:#e6db74">}</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>        puzzle <span style="color:#f92672">+=</span> <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">{</span>self<span style="color:#f92672">.</span>left<span style="color:#f92672">.</span>c<span style="color:#e6db74">}</span><span style="color:#e6db74">|__________|</span><span style="color:#e6db74">{</span>self<span style="color:#f92672">.</span>right<span style="color:#f92672">.</span>c<span style="color:#e6db74">}</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>        puzzle <span style="color:#f92672">+=</span> <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;   </span><span style="color:#e6db74">{</span>self<span style="color:#f92672">.</span>bottom<span style="color:#f92672">.</span>a<span style="color:#e6db74">}</span><span style="color:#e6db74">   </span><span style="color:#e6db74">{</span>self<span style="color:#f92672">.</span>bottom<span style="color:#f92672">.</span>b<span style="color:#e6db74">}</span><span style="color:#e6db74">   </span><span style="color:#e6db74">{</span>self<span style="color:#f92672">.</span>bottom<span style="color:#f92672">.</span>c<span style="color:#e6db74">}</span><span style="color:#e6db74">   </span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> puzzle
+</span></span></code></pre></div><p>&hellip;with a <code>__str__</code> method to print the puzzle all pretty like:</p>
+<pre tabindex="0"><code> __a__t__k__
+l|          |h
+u|          |r
+n|__________|i
+   f   e   s
+</code></pre><h2 id="the-trie-method-2">The trie method</h2>
+<p>I dove into modifying the trie method for our new problem. Loading the wordlist changes very little, but we <em>do</em> need to modify the search function to deal with our new game rules:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">search</span>(
+</span></span><span style="display:flex;"><span>    self, puzzle: Puzzle, current_edge: Optional[Edge] <span style="color:#f92672">=</span> <span style="color:#66d9ef">None</span>
+</span></span><span style="display:flex;"><span>) <span style="color:#f92672">-&gt;</span> List[Tuple[str, Edge]]:
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    search accepts a given puzzle, the current edge (which can
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    be None for the initial start) and returns a list of all
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    possible words that can be spelled with the available
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    letters of the puzzle.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    &#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    search_results: List[str] <span style="color:#f92672">=</span> []
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># If our current node is marked as a word, we can return</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># that portion of the word from just this node</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> self<span style="color:#f92672">.</span>word():
+</span></span><span style="display:flex;"><span>        search_results<span style="color:#f92672">.</span>append((self<span style="color:#f92672">.</span>letter, current_edge))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Isolate the next edges we can choose from</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> current_edge <span style="color:#f92672">is</span> <span style="color:#f92672">not</span> <span style="color:#66d9ef">None</span>:
+</span></span><span style="display:flex;"><span>        next_edges <span style="color:#f92672">=</span> [edge <span style="color:#66d9ef">for</span> edge <span style="color:#f92672">in</span> puzzle <span style="color:#66d9ef">if</span> edge <span style="color:#f92672">!=</span> current_edge]
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">else</span>:
+</span></span><span style="display:flex;"><span>        next_edges <span style="color:#f92672">=</span> puzzle
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># For each edge choose-able we can select a single letter</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># from each of the remaining edges at a time. So for each</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># edge we choose each letter, searching with that as our</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># current_edge</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> edge <span style="color:#f92672">in</span> next_edges:
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> letter <span style="color:#f92672">in</span> edge:
+</span></span><span style="display:flex;"><span>            current_node <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>get(letter)
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> current_node <span style="color:#f92672">is</span> <span style="color:#66d9ef">None</span>:
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">continue</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            results <span style="color:#f92672">=</span> current_node<span style="color:#f92672">.</span>search(puzzle, edge)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            <span style="color:#75715e"># Combine words if any are returned with the current</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#75715e"># node&#39;s letter</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">for</span> result <span style="color:#f92672">in</span> results:
+</span></span><span style="display:flex;"><span>                word <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>letter <span style="color:#f92672">+</span> result[<span style="color:#ae81ff">0</span>]
+</span></span><span style="display:flex;"><span>                last_edge <span style="color:#f92672">=</span> result[<span style="color:#ae81ff">1</span>]
+</span></span><span style="display:flex;"><span>                search_results<span style="color:#f92672">.</span>append((word, last_edge))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> search_results
+</span></span></code></pre></div><p>We consider each edge, excluding the current from the search space (the current edge is null for the start of our search). This enforces the game rule of not repeating letters from the same edge.</p>
+<p>We keep track of the last edge used within the word too since we have to start the next word from that point. We can&rsquo;t just check the last letter of the word, since the letter could appear on multiple edges.</p>
+<p>Moving onto our solver to contain the trie and perform the higher level of our search:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">LetterBoxedSolver</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">__init__</span>(
+</span></span><span style="display:flex;"><span>        self,
+</span></span><span style="display:flex;"><span>        wordlist: Optional[List] <span style="color:#f92672">=</span> <span style="color:#66d9ef">None</span>,
+</span></span><span style="display:flex;"><span>    ):
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Our word graph is initiated with a blank letter</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># so we can just branch off of that when searching</span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>word_graph <span style="color:#f92672">=</span> LetterNode(<span style="color:#e6db74">&#34;&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> wordlist <span style="color:#f92672">is</span> <span style="color:#f92672">not</span> <span style="color:#66d9ef">None</span>:
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">for</span> word <span style="color:#f92672">in</span> wordlist:
+</span></span><span style="display:flex;"><span>                self<span style="color:#f92672">.</span>add_word(word)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">add</span>(self, word: str):
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;&#34;&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        add_word appends a word to our internal tree graph
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        of possible words.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        &#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>        letters: List[str] <span style="color:#f92672">=</span> list(word)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        current_node <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>word_graph
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> letter <span style="color:#f92672">in</span> letters:
+</span></span><span style="display:flex;"><span>            <span style="color:#75715e"># If we have a node for this letter</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#75715e"># already, utilize it</span>
+</span></span><span style="display:flex;"><span>            node <span style="color:#f92672">=</span> current_node<span style="color:#f92672">.</span>get(letter)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            <span style="color:#75715e"># If not, create a fresh node</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> node <span style="color:#f92672">is</span> <span style="color:#66d9ef">None</span>:
+</span></span><span style="display:flex;"><span>                node <span style="color:#f92672">=</span> LetterNode(letter)
+</span></span><span style="display:flex;"><span>                current_node<span style="color:#f92672">.</span>add(node)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            <span style="color:#75715e"># ...and continue onto the next letter</span>
+</span></span><span style="display:flex;"><span>            current_node <span style="color:#f92672">=</span> node
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Mark the leaf node as terminal, in case</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># another word builds off of it. ie; do-&gt;dog</span>
+</span></span><span style="display:flex;"><span>        current_node<span style="color:#f92672">.</span>terminal <span style="color:#f92672">=</span> <span style="color:#66d9ef">True</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">@staticmethod</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">LoadFromFile</span>(filepath: str) <span style="color:#f92672">-&gt;</span> LetterBoxedSolver:
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">with</span> open(filepath, <span style="color:#e6db74">&#34;r&#34;</span>) <span style="color:#66d9ef">as</span> file:
+</span></span><span style="display:flex;"><span>            solver <span style="color:#f92672">=</span> LetterBoxedSolver()
+</span></span><span style="display:flex;"><span>            reader <span style="color:#f92672">=</span> csv<span style="color:#f92672">.</span>reader(file)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">for</span> row <span style="color:#f92672">in</span> reader:
+</span></span><span style="display:flex;"><span>                word <span style="color:#f92672">=</span> row[<span style="color:#ae81ff">0</span>]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                <span style="color:#75715e"># Clean the word just in case; limit to lowercase</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#75715e"># and eliminate spaces.</span>
+</span></span><span style="display:flex;"><span>                word <span style="color:#f92672">=</span> word<span style="color:#f92672">.</span>strip()<span style="color:#f92672">.</span>lower()<span style="color:#f92672">.</span>replace(<span style="color:#e6db74">&#34; &#34;</span>, <span style="color:#e6db74">&#34;&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                solver<span style="color:#f92672">.</span>add(word)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> solver
+</span></span></code></pre></div><p>Here we have a similar setup from before - store a wordlist, and have a function to add words to the trie, and a helper function to read from a CSV file a word list. Then we need to add a <code>search</code> function to handle solving our puzzle with the trie, handling puzzle logic as well:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">search</span>(self, puzzle: Puzzle) <span style="color:#f92672">-&gt;</span> List[List[str]]:
+</span></span><span style="display:flex;"><span>    complete_list: List[List[str]] <span style="color:#f92672">=</span> []
+</span></span><span style="display:flex;"><span>    in_progress_lists: List[List[Tuple[str, Edge]]] <span style="color:#f92672">=</span> []
+</span></span><span style="display:flex;"><span>    current_list: Tuple[List[str], Edge] <span style="color:#f92672">=</span> ([], <span style="color:#66d9ef">None</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    puzzle_solutions: Dict[str, bool] <span style="color:#f92672">=</span> {}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">while</span> <span style="color:#66d9ef">True</span>:
+</span></span><span style="display:flex;"><span>        current_words <span style="color:#f92672">=</span> current_list[<span style="color:#ae81ff">0</span>]
+</span></span><span style="display:flex;"><span>        current_edge <span style="color:#f92672">=</span> current_list[<span style="color:#ae81ff">1</span>]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> len(current_words) <span style="color:#f92672">==</span> <span style="color:#ae81ff">0</span>:
+</span></span><span style="display:flex;"><span>            node <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>word_graph
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">else</span>:
+</span></span><span style="display:flex;"><span>            last_letter <span style="color:#f92672">=</span> current_words[<span style="color:#f92672">-</span><span style="color:#ae81ff">1</span>][<span style="color:#f92672">-</span><span style="color:#ae81ff">1</span>]
+</span></span><span style="display:flex;"><span>            node <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>word_graph<span style="color:#f92672">.</span>get(last_letter)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        results <span style="color:#f92672">=</span> node<span style="color:#f92672">.</span>search(puzzle, current_edge<span style="color:#f92672">=</span>current_edge)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> results <span style="color:#f92672">is</span> <span style="color:#66d9ef">None</span> <span style="color:#f92672">and</span> len(in_progress_lists) <span style="color:#f92672">==</span> <span style="color:#ae81ff">0</span>:
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">break</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">elif</span> results <span style="color:#f92672">is</span> <span style="color:#66d9ef">None</span>:
+</span></span><span style="display:flex;"><span>            current_list <span style="color:#f92672">=</span> in_progress_lists<span style="color:#f92672">.</span>pop(<span style="color:#ae81ff">0</span>)
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">continue</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> result <span style="color:#f92672">in</span> results:
+</span></span><span style="display:flex;"><span>            word <span style="color:#f92672">=</span> result[<span style="color:#ae81ff">0</span>]
+</span></span><span style="display:flex;"><span>            edge <span style="color:#f92672">=</span> result[<span style="color:#ae81ff">1</span>]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            <span style="color:#75715e"># Avoid repeat words in the same chain</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> word <span style="color:#f92672">in</span> current_words:
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">continue</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            word_list <span style="color:#f92672">=</span> current_list[<span style="color:#ae81ff">0</span>]<span style="color:#f92672">.</span>copy()
+</span></span><span style="display:flex;"><span>            word_list<span style="color:#f92672">.</span>append(word)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            leaf <span style="color:#f92672">=</span> [word_list, edge]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> self<span style="color:#f92672">.</span>are_all_letters_used(puzzle, word_list):
+</span></span><span style="display:flex;"><span>                <span style="color:#75715e"># Perform a duplicates check to ensure that</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#75715e"># some combination of other edges aren&#39;t</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#75715e"># reported as a unique answer - while it would</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#75715e"># be, we don&#39;t report edges in our solver</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#75715e"># so it would look like a duplicate. This would</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#75715e"># occur in some scenarios where a letter is</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#75715e"># duplicated on multiple edges.</span>
+</span></span><span style="display:flex;"><span>                smashed_words <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;_&#34;</span><span style="color:#f92672">.</span>join(word_list)
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">if</span> smashed_words <span style="color:#f92672">not</span> <span style="color:#f92672">in</span> puzzle_solutions:
+</span></span><span style="display:flex;"><span>                    complete_list<span style="color:#f92672">.</span>append(leaf)
+</span></span><span style="display:flex;"><span>                    puzzle_solutions[smashed_words] <span style="color:#f92672">=</span> <span style="color:#66d9ef">True</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">else</span>:
+</span></span><span style="display:flex;"><span>                in_progress_lists<span style="color:#f92672">.</span>append(leaf)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># If we have no more in progress lists, we&#39;re done!</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> len(in_progress_lists) <span style="color:#f92672">==</span> <span style="color:#ae81ff">0</span>:
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">break</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        current_list <span style="color:#f92672">=</span> in_progress_lists<span style="color:#f92672">.</span>pop(<span style="color:#ae81ff">0</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Now that we have the list, limit it to just the words,</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># and let&#39;s sort it by lowest amount of words, with the</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># least number of letters leading.</span>
+</span></span><span style="display:flex;"><span>    complete_list <span style="color:#f92672">=</span> [leaf[<span style="color:#ae81ff">0</span>] <span style="color:#66d9ef">for</span> leaf <span style="color:#f92672">in</span> complete_list]
+</span></span><span style="display:flex;"><span>    complete_list<span style="color:#f92672">.</span>sort(key<span style="color:#f92672">=</span><span style="color:#66d9ef">lambda</span> x: (len(x), sum([len(word) <span style="color:#66d9ef">for</span> word <span style="color:#f92672">in</span> x])))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> complete_list
+</span></span></code></pre></div><p>We take a given puzzle and begin searching with a null <code>current_edge</code>. We track completed words within <code>complete_list</code>. Chains of words that are achievable within the puzzle but are not yet utilizing each letter of the puzzle are stored as <code>in_progress_lists</code>. The <code>are_all_letters_used</code> function checks if the given <code>words_list</code> generated utilizes all of the letters or not.</p>
+<p>When a word is returned and the next in the chain is searched, we used the <code>LetterNode</code>&rsquo;s returned edge from its <code>search</code> function to ensure that the next word starts not just with the last letter but originates from the last edge as well.</p>
+<p>This seemed good to me. I ran it and, after a few quick bug fixes, let it run. &hellip;and run. &hellip;annnnnnd run.</p>
+<p>What was happening? Checking with a debugger showed that it was generating words that followed the rules; but it was finding <strong>a lot</strong> of words. Even after several minutes, the <code>in_progress_lists</code> grew rapidly.</p>
+<p>It dawned on me that the jumble search space was limited because letters were not allowed to be reused. The search space <em>here</em> is <strong>much</strong> larger since it <em>allowed</em> letter reuse.</p>
+<p>To see if I could find a solution reasonably, I tried adding an iteration limit - once the solver tried processing a set amount of solutions just abort.</p>
+<p>This worked, but didn&rsquo;t reliably provide great solutions. I found most of my solutions fell into the three or two word space - which is good - but because of the huge search space I was likely missing the <em>best</em> solution.</p>
+<p>What if I modified the solver&rsquo;s <code>search</code> function to limit not by iteration, but by answer length? I could tell it to reject any possible chain of solutions that would require more than two or three words to solve, greatly reducing my actual search space.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">if</span> self<span style="color:#f92672">.</span>are_all_letters_used(puzzle, word_list):
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Perform a duplicates check to ensure that</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># some combination of other edges aren&#39;t</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># reported as a unique answer - while it would</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># be, we don&#39;t report edges in our solver</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># so it would look like a duplicate. This would</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># occur in some scenarios where a letter is</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># duplicated on multiple edges.</span>
+</span></span><span style="display:flex;"><span>    smashed_words <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;_&#34;</span><span style="color:#f92672">.</span>join(word_list)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> smashed_words <span style="color:#f92672">not</span> <span style="color:#f92672">in</span> puzzle_solutions:
+</span></span><span style="display:flex;"><span>        complete_list<span style="color:#f92672">.</span>append(leaf)
+</span></span><span style="display:flex;"><span>        puzzle_solutions[smashed_words] <span style="color:#f92672">=</span> <span style="color:#66d9ef">True</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">else</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># If we limit the chain size, aka how many</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># word solutions we&#39;ll accept, then we</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># check here if we&#39;ll have to match or</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># exceed that don&#39;t even consider it.</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> self<span style="color:#f92672">.</span>max_chain <span style="color:#f92672">&gt;</span> <span style="color:#f92672">-</span><span style="color:#ae81ff">1</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> len(word_list) <span style="color:#f92672">&lt;</span> self<span style="color:#f92672">.</span>max_chain:
+</span></span><span style="display:flex;"><span>            in_progress_lists<span style="color:#f92672">.</span>append(leaf)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">else</span>:
+</span></span><span style="display:flex;"><span>        in_progress_lists<span style="color:#f92672">.</span>append(leaf)
+</span></span></code></pre></div><p>This worked. Trying the puzzle above with a limited solution size of three words:</p>
+<pre tabindex="0"><code> __a__t__k__
+l|          |h
+u|          |r
+n|__________|i
+   f   e   s
+
+
+Possible answers: 441298
+Took 5719.42503128377 seconds
+
+Top ten answers:
+        1 - [&#39;urns&#39;, &#39;shaftlike&#39;]
+        2 - [&#39;hants&#39;, &#39;surflike&#39;]
+        3 - [&#39;hasnt&#39;, &#39;turflike&#39;]
+        4 - [&#39;futharks&#39;, &#39;sline&#39;]
+        5 - [&#39;futharks&#39;, &#39;silen&#39;]
+        6 - [&#39;surflike&#39;, &#39;ethan&#39;]
+        7 - [&#39;shant&#39;, &#39;turflike&#39;]
+        8 - [&#39;lanternfish&#39;, &#39;huk&#39;]
+        9 - [&#39;laft&#39;, &#39;tinkershue&#39;]
+        10 - [&#39;ruins&#39;, &#39;shaftlike&#39;]
+</code></pre><p>It worked, finding 441,298 solutions, but took a damned long time - <strong>95 minutes!</strong> Plus the top solutions are all two words, which means we&rsquo;re spending a <em>lot</em> of time searching for three word solutions when two will suffice.</p>
+<p>Re-running the same puzzle allowing just a search space of two words:</p>
+<pre tabindex="0"><code> __a__t__k__
+l|          |h
+u|          |r
+n|__________|i
+   f   e   s
+
+Possible combos: 441
+Took 20.10149908065796 seconds
+Top ten answers:
+        1 - [&#39;urns&#39;, &#39;shaftlike&#39;]
+        2 - [&#39;hants&#39;, &#39;surflike&#39;]
+        3 - [&#39;hasnt&#39;, &#39;turflike&#39;]
+        4 - [&#39;futharks&#39;, &#39;sline&#39;]
+        5 - [&#39;futharks&#39;, &#39;silen&#39;]
+        6 - [&#39;surflike&#39;, &#39;ethan&#39;]
+        7 - [&#39;shant&#39;, &#39;turflike&#39;]
+        8 - [&#39;lanternfish&#39;, &#39;huk&#39;]
+        9 - [&#39;laft&#39;, &#39;tinkershue&#39;]
+        10 - [&#39;ruins&#39;, &#39;shaftlike&#39;]
+</code></pre><p>This found just 441 solutions and took a mere 20 seconds. Much better.</p>
+<p>Since we&rsquo;re allowing letter re-use the <code>O(n!)</code> from the jumble trie search becomes <code>O(n^n)</code> here! This explains the exploding search time from our previously successful jumble solver; the jumble solver and Letter Boxed both have 9 letters to work with, but the search spaces differ by several orders of magnitude:</p>
+<p>$$
+O(n!) = O(9!) = 362,880
+$$
+$$
+O(n^n) = O(9^9) = 387,420,489
+$$</p>
+<p>&hellip;which is <em>per search</em>, of which the Letter Boxed solver has to do for each found solution, actually making it <code>O((n^n)^m)</code> where <code>m</code> is our possible valid words. Actually, it might be worse if we consider that the search space expands past two words. I&rsquo;m not sure how to calculate that. This explains the time difference between the Jumble&rsquo;s 9 letter 0.026 second search and our <em>much</em> slower searches requiring search space limitations.</p>
+<p>$$
+O((n^n)^m) = O((9^9)^m) = O(387,420,489^m) = \textbf{a whole lotta searching}
+$$</p>
+<p>We could implement <em>another</em> optimization here to help; two actually. The first is to not hard limit the search space, but allow the searcher to be cognizant of the smallest completed solution, and limit the search space to that alone. This is a lot of effort considering that the best solution seems to <em>always</em> be two words.</p>
+<p>The second optimization would be to also consider the length of discovered solutions&rsquo; words. If that length was passed into active searches of the trie we could abort the search of words earlier once we reach a the best known length, drastically reducing search space.</p>
+<h2 id="the-scan-method">The scan method</h2>
+<p>I originally though you couldn&rsquo;t do a scan method for this problem since you need to branch consecutive words together, implying that a solution would be an <code>O(n^n)</code> search wherein <code>n</code> is our wordlist size. But, if we know the best solution is always going to be two words anyway, we can cheat.</p>
+<p>We can scan through a given word list, noting what words are &ldquo;valid&rdquo; and can be spelled with our given puzzle rules. Once we do that, we can store them in a dictionary where the key is the first letter of their word. This first pass greatly limits our search space for the second step.</p>
+<p>Now, for each letter in our dictionary, we scan through all valid words that started with that letter. We take the last letter of each of these words and then grab each word that starts with <em>that</em> letter. We can do a quick and computationally cheap check - does the prior word and this one complete the puzzle? If not ignore it; otherwise it&rsquo;s a solution.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">solve</span>(puzzle: Puzzle, wordlist: List[str]) <span style="color:#f92672">-&gt;</span> List[List[str]]:
+</span></span><span style="display:flex;"><span>    solutions: List[List[str]] <span style="color:#f92672">=</span> []
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># valid_words is a alphabet delimited list of words that</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># are valid; this is used to limit the search space</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># on our second word search</span>
+</span></span><span style="display:flex;"><span>    valid_words: Dict[str, List[str]] <span style="color:#f92672">=</span> {}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> word <span style="color:#f92672">in</span> wordlist:
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> <span style="color:#f92672">not</span> word_composition_check(word, puzzle, <span style="color:#66d9ef">None</span>):
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">continue</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> word[<span style="color:#ae81ff">0</span>] <span style="color:#f92672">not</span> <span style="color:#f92672">in</span> valid_words:
+</span></span><span style="display:flex;"><span>            valid_words[word[<span style="color:#ae81ff">0</span>]] <span style="color:#f92672">=</span> []
+</span></span><span style="display:flex;"><span>        valid_words[word[<span style="color:#ae81ff">0</span>]]<span style="color:#f92672">.</span>append(word)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Now scan through all words in valid_words for the</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># second word to try and solve the puzzle</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> letter <span style="color:#f92672">in</span> valid_words:
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> word <span style="color:#f92672">in</span> valid_words[letter]:
+</span></span><span style="display:flex;"><span>            last_letter <span style="color:#f92672">=</span> word[<span style="color:#f92672">-</span><span style="color:#ae81ff">1</span>]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> last_letter <span style="color:#f92672">not</span> <span style="color:#f92672">in</span> valid_words:
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">continue</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">for</span> next_word <span style="color:#f92672">in</span> valid_words[last_letter]:
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">if</span> next_word <span style="color:#f92672">==</span> word:
+</span></span><span style="display:flex;"><span>                    <span style="color:#66d9ef">continue</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">if</span> are_all_letters_used(puzzle, [word, next_word]):
+</span></span><span style="display:flex;"><span>                    <span style="color:#66d9ef">if</span> solutions<span style="color:#f92672">.</span>count([word, next_word]) <span style="color:#f92672">==</span> <span style="color:#ae81ff">0</span>:
+</span></span><span style="display:flex;"><span>                        solutions<span style="color:#f92672">.</span>append([word, next_word])
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    solutions<span style="color:#f92672">.</span>sort(key<span style="color:#f92672">=</span><span style="color:#66d9ef">lambda</span> x: sum([len(word) <span style="color:#66d9ef">for</span> word <span style="color:#f92672">in</span> x]))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> solutions
+</span></span></code></pre></div><p>Not nearly as elegant; but does it run well?</p>
+<pre tabindex="0"><code> __a__t__k__
+l|          |h
+u|          |r
+n|__________|i
+   f   e   s
+
+Possible answers: 441
+Found 441 solutions in 8.104941129684448 seconds.
+Top ten answers:
+        1 - [&#39;urns&#39;, &#39;shaftlike&#39;]
+        2 - [&#39;hants&#39;, &#39;surflike&#39;]
+        3 - [&#39;hasnt&#39;, &#39;turflike&#39;]
+        4 - [&#39;futharks&#39;, &#39;sline&#39;]
+        5 - [&#39;futharks&#39;, &#39;silen&#39;]
+        6 - [&#39;surflike&#39;, &#39;ethan&#39;]
+        7 - [&#39;shant&#39;, &#39;turflike&#39;]
+        8 - [&#39;lanternfish&#39;, &#39;huk&#39;]
+        9 - [&#39;laft&#39;, &#39;tinkershue&#39;]
+        10 - [&#39;ruins&#39;, &#39;shaftlike&#39;]
+</code></pre><p>Not only is this approach simpler, but it&rsquo;s faster too. Damn; the trie solution was cooler and I was hoping it&rsquo;d be the winner. Though this method <em>does</em> completely break down if we expand it past two word solutions; though it seems the trie method&rsquo;s search space similarly becomes restrictive.</p>
+<h1 id="wordlists-and-solutions">Wordlists and solutions</h1>
+<p>One common problem I encountered were words my word list contained that the New York Time&rsquo;s game rejected as valid. I had compiled my wordlists from a few random sources and wanted to refine it to the master wordlist provided by the New York Times. Unfortunately I couldn&rsquo;t find any official list hosted online through <a href="https://kagi.com/">Kagi</a> or GitHub.</p>
+<p>I jumped onto the Letter Boxed game site and opened the network page. Submitting a word to be checked didn&rsquo;t fire off a network request, so we were definitely loading the word list locally. I scanned through existing variables on the <code>window</code> and found <code>gameData</code>.</p>
+<p>Here I found two interesting tidbits. The first is that the New York Times <em>does</em> provide their preferred &ldquo;best&rdquo; answer within <code>gameData.ourSolution</code>, but doesn&rsquo;t show it to the player for some reason.</p>
+<p>The next is that they pre-filter the wordlist to words that are possible within the puzzle within <code>gameData.dictionary</code>; a list of only a few hundred words per day. Thus it would take weeks of watching the game to compile a <em>mostly</em> complete wordlist.</p>
+<p><img src="/images/letter-puzzles/letterboxed.png" alt="Letter Boxed Again"></p>
+<h1 id="conclusion">Conclusion</h1>
+<p>All the code for this post can be found <a href="https://github.com/hlfshell/letterboxed-jumble-solver">here</a>.</p>
+<p>A fun little nerd sniping; I think I&rsquo;m done with it for now. Is there a quicker way to approach this problem? Let me know if so.</p>
+</section>
+  <footer class="mt-12"><a href="/posts/">← All posts</a></footer>
+</article>
+
+  </main>
+
+  <footer class="opaco mx-auto flex h-[5rem] max-w-3xl items-center px-8 text-[0.9em] opacity-60">
+  <div class="mr-auto">
+    &copy; 2026
+    <a class="link" href="https://www.hlfshell.ai/">Keith Chester</a>
+  </div>
+</footer>
+  
+<div id="dark-mode-toggle-container" class="dark-mode-toggle-desktop">
+  <button
+    id="dark-mode-toggle-btn"
+    aria-label="Toggle dark mode"
+    class="dark-mode-btn"
+  >
+    <svg id="dark-mode-icon-sun" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+    <svg id="dark-mode-icon-moon" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+  </button>
+</div>
+
+
+<button
+  id="dark-mode-toggle-btn-mobile"
+  aria-label="Toggle dark mode"
+  class="dark-mode-btn-mobile"
+  style="display: none;"
+>
+  <svg id="dark-mode-icon-sun-mobile" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="5"></circle>
+    <line x1="12" y1="1" x2="12" y2="3"></line>
+    <line x1="12" y1="21" x2="12" y2="23"></line>
+    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+    <line x1="1" y1="12" x2="3" y2="12"></line>
+    <line x1="21" y1="12" x2="23" y2="12"></line>
+    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+  </svg>
+  <svg id="dark-mode-icon-moon-mobile" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+  </svg>
+</button>
+
+<script src="/dark-mode.min.b568a66b0d7c0efda3c292bc00af70bad247e2bb74ed44de8738b70e2fd14e98.js"></script>
+
+  <script>
+    function updateSelectedImage(src, thumbnail) {
+        const gallery = thumbnail.closest('.post');
+        const selectedImage = gallery.querySelector('.selected-image');
+        if (!selectedImage) return;
+        selectedImage.src = src;
+
+        
+        const thumbnails = gallery.querySelectorAll('.thumbnail-image');
+        thumbnails.forEach(img => img.classList.remove('selected-thumbnail'));
+
+        
+        thumbnail.classList.add('selected-thumbnail');
+    }
+
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.post').forEach(gallery => {
+            const firstThumbnail = gallery.querySelector('.thumbnail-image');
+            if (firstThumbnail) updateSelectedImage(firstThumbnail.src, firstThumbnail);
+        });
+    });
+</script>
+
+</body>
+
+</html>

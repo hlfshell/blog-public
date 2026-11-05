@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<html class="not-ready text-base" style="--bg: "
+  lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, shrink-to-fit=no"
+  />
+
+  
+  <title>Evolving a Neural Network Traffic Controller - hlfshell</title>
+
+  <link rel="canonical" href="https://www.hlfshell.ai/posts/evolving-traffic-control/" />
+  <meta name="keywords" content="article, ai, evolutionary algorithms" />
+
+  
+  <meta name="theme-color" />
+
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  
+  
+  
+  <meta name="description" content="tldr;
+I attempted to repeat my success with the evolving race cars by using evolutionary algorithms and neural networks to control simulated traffic flow in a segment of Chicago&rsquo;s streets. The results were&hellip; not so great. You can see associated code here.
+
+What is this?
+The tiny ant-like pixels running around above are emulated cars, running through a grid system generated from a rip of a small part of the city of Chicago. A neural network is controlling all of the traffic lights in the simulation. And it likes to cheat. Need more context?" />
+  <meta name="author" content="Keith Chester" />
+  
+
+  
+  
+  
+  
+  
+  
+  
+  <link rel="preload stylesheet" as="style" href="https://www.hlfshell.ai/main.min.49015fcd024b0c5ec1aaa8a12d109cd8687a4d0c8c16e1005838383fadb28608.css" />
+
+  
+  <script
+    defer
+    src="https://www.hlfshell.ai/highlight.min.js"
+    onload="document.querySelectorAll('pre code:not([data-lang])').forEach((block) => hljs.highlightElement(block));"
+  ></script>
+  
+
+  
+  
+  
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/images/avatar.png" />
+  
+  
+
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/github.svg" />
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/rss.svg" />
+  
+  
+
+  
+  
+  <link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/katex.min.css"
+  integrity="sha384-lPx0C4zIUZLpveABMwOFcFeGZwsvKBJfhJ85FN1PYOV7xApBcFMhcAEMVKF8loOI"
+  crossorigin="anonymous"
+/>
+<script
+  defer
+  src="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/katex.min.js"
+  integrity="sha384-19KE2cFb3U+RUWmyhBz7aLOGDG8WrRC6hE3oY/HTZZlAAVWYTdmvLC//+TIV3zUx"
+  crossorigin="anonymous"
+></script>
+<script
+  defer
+  src="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/contrib/auto-render.min.js"
+  integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz"
+  crossorigin="anonymous"
+  onload="renderMathInElement(document.body);"
+></script>
+
+  
+  
+  
+
+  
+  <link rel="icon" href="https://www.hlfshell.ai/favicon.ico" />
+  <link rel="apple-touch-icon" href="https://www.hlfshell.ai/apple-touch-icon.png" />
+
+  
+  <meta name="generator" content="Hugo 0.166.0">
+
+  
+  
+
+  
+  
+  
+  
+  
+  <meta property="og:url" content="https://www.hlfshell.ai/posts/evolving-traffic-control/">
+	<meta property="og:site_name" content="hlfshell">
+	<meta property="og:title" content="Evolving a Neural Network Traffic Controller">
+	<meta property="og:description" content="tldr; I attempted to repeat my success with the evolving race cars by using evolutionary algorithms and neural networks to control simulated traffic flow in a segment of Chicago’s streets. The results were… not so great. You can see associated code here.
+What is this? The tiny ant-like pixels running around above are emulated cars, running through a grid system generated from a rip of a small part of the city of Chicago. A neural network is controlling all of the traffic lights in the simulation. And it likes to cheat. Need more context?">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2023-06-16T22:37:46-07:00">
+		<meta property="article:modified_time" content="2023-06-16T22:37:46-07:00">
+		<meta property="article:tag" content="Articles">
+		<meta property="article:tag" content="Ai">
+		<meta property="article:tag" content="Evolutionary Algorithms">
+
+  
+  
+	<meta itemprop="name" content="Evolving a Neural Network Traffic Controller">
+	<meta itemprop="description" content="tldr; I attempted to repeat my success with the evolving race cars by using evolutionary algorithms and neural networks to control simulated traffic flow in a segment of Chicago’s streets. The results were… not so great. You can see associated code here.
+What is this? The tiny ant-like pixels running around above are emulated cars, running through a grid system generated from a rip of a small part of the city of Chicago. A neural network is controlling all of the traffic lights in the simulation. And it likes to cheat. Need more context?">
+	<meta itemprop="datePublished" content="2023-06-16T22:37:46-07:00">
+	<meta itemprop="dateModified" content="2023-06-16T22:37:46-07:00">
+	<meta itemprop="wordCount" content="1908">
+	<meta itemprop="keywords" content="Articles,Ai,Evolutionary Algorithms">
+  
+  
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Evolving a Neural Network Traffic Controller">
+	<meta name="twitter:description" content="tldr; I attempted to repeat my success with the evolving race cars by using evolutionary algorithms and neural networks to control simulated traffic flow in a segment of Chicago’s streets. The results were… not so great. You can see associated code here.
+What is this? The tiny ant-like pixels running around above are emulated cars, running through a grid system generated from a rip of a small part of the city of Chicago. A neural network is controlling all of the traffic lights in the simulation. And it likes to cheat. Need more context?">
+
+  
+  
+</head>
+
+
+<body class="text-black duration-200 ease-out dark:text-white">
+  <header class="mx-auto flex h-[5rem] max-w-5xl px-8 lg:justify-center">
+    <div class="relative z-50 mr-auto flex items-center">
+        <a class="-translate-x-[1px] -translate-y-[1px] text-2xl font-semibold" href="https://www.hlfshell.ai/">
+      <div class="text-center font-medium flex items-center justify-center" style="gap: 1.2rem;">
+                hlfshell
+        <img src="/images/avatar.png" alt="Keith Chester" class="rounded-full" style="display: inline; width:30px">
+            </div>
+        </a>
+    </div>
+
+    <button class="btn-menu relative z-50 -mr-8 flex h-[5rem] w-[5rem] shrink-0 cursor-pointer flex-col items-center justify-center gap-2.5 lg:hidden"
+        type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation"></button>
+
+    
+    <script>
+        
+        const htmlClass = document.documentElement.classList;
+        setTimeout(() => {
+            htmlClass.remove('not-ready');
+        }, 10);
+
+        
+        const btnMenu = document.querySelector('.btn-menu');
+        btnMenu.addEventListener('click', () => {
+            btnMenu.setAttribute('aria-expanded', htmlClass.toggle('open'));
+        });
+    </script>
+
+    <div id="site-navigation"
+        class="nav-wrapper fixed inset-x-0 top-full z-40 flex h-full select-none flex-col justify-center pb-16 duration-200 dark:bg-black lg:static lg:h-auto lg:flex-row lg:!bg-transparent lg:pb-0 lg:transition-none">
+        <div id="nav-bg" class="container mx-auto px-4">
+            <div id="nav-links" class="flex flex-col lg:flex-row justify-center items-center w-full">
+                <nav class="lg:flex lg:flex-row lg:items-center lg:space-x-6 w-full justify-center"
+                    style="padding-right: 15px;">
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal" href="/posts/">Posts</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal" href="/articles/">Articles</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal"
+                        href="/projects">Projects</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal"
+                        href="/talks">Talks</a>
+                </nav>
+            </div>
+
+            
+            <nav class="mt-12 flex justify-center space-x-10 lg:mt-0 lg:items-center lg:space-x-6">
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/email.png)" href="mailto:keith@hlfshell.ai" aria-label="Email">
+                </a>
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/discord.png)" href="https://discord.com/users/164461831182614528" aria-label="Discord">
+                </a>
+                
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/github.svg)"
+                    href="https://github.com/hlfshell"
+                    target="_blank" rel="me">
+                    github
+                </a>
+                
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/rss.svg)"
+                    href="https://www.hlfshell.ai/index.xml"
+                    target="_blank" rel="alternate">
+                    rss
+                </a>
+                
+            </nav>
+            
+        </div>
+    </div>
+</header>
+
+
+  <main
+    class="site-main prose prose-neutral relative mx-auto min-h-[calc(100%-10rem)] max-w-3xl px-8 pb-24 pt-16 dark:prose-invert">
+    
+<article class="post post-detail" data-post-url="/posts/evolving-traffic-control/" data-article="true">
+  <header class="mb-10">
+    <a class="article-label" href="/articles/">Article</a>
+    
+    <h1 class="my-0! pb-2.5">Evolving a Neural Network Traffic Controller</h1>
+    <p class="text-sm opacity-60"><time datetime="2023-06-16T22:37:46-07:00">Jun 16, 2023</time> · Keith Chester</p>
+    
+<nav class="post-keywords not-prose" aria-label="Post keywords">
+  <a href="/tags/ai/" rel="tag">ai</a><a href="/tags/evolutionary-algorithms/" rel="tag">evolutionary algorithms</a>
+</nav>
+
+
+  </header>
+  
+
+
+
+
+
+
+
+
+
+  <section class="post-content"><h1 id="tldr">tldr;</h1>
+<p><em>I attempted to repeat my success with the <a href="/posts/evolutionary-cars/">evolving race cars</a> by using evolutionary algorithms and neural networks to control simulated traffic flow in a segment of Chicago&rsquo;s streets. The results were&hellip; not so great. You can see associated code <a href="https://github.com/hlfshell/cs534-project">here</a>.</em></p>
+<p><img src="/images/evolutionary-traffic/chicago-traffic.gif" alt="Chicago Traffic"></p>
+<h1 id="what-is-this">What is this?</h1>
+<p>The tiny ant-like pixels running around above are emulated cars, running through a grid system generated from a rip of a small part of the city of Chicago. A neural network is controlling all of the traffic lights in the simulation. And it likes to cheat. Need more context?</p>
+<p>When taking my AI course for my master&rsquo;s degree, it came time for the final project. The class only lightly touched on deep learning, and while I have the experience in it and a lot of interest in it, we were tasked with picking non deep learning projects. Thinking back to my <a href="/posts/evolutionary-cars/">success with evolutionary algorithms with neural networks</a> in the past, I figured I might as well try it once again but with a more complex domain.</p>
+<p>I wanted to specifically avoid having to build out a simulator, so this time our group landed on a few domains that had ready-provided simulations. We landed on traffic simulation via <a href="https://www.eclipse.org/sumo/">SUMO</a> (Simulation of Urban MObility). It&rsquo;s utilized in a bunch of research in the space, has a bunch of domain-experts that utilize it, and it had a <a href="https://sumo.dlr.de/docs/Tools/Sumolib.html">Python client</a> for controlling it.</p>
+<p>There exists a feature to convert maps exported from Google Maps into SUMO-compatible maps. We chose a simpler grid-based city, choosing Chicago (my wife hails from there).</p>
+<p>SUMO comes with a set of defaults that is pretty standard for roadway rules. It turns out that there&rsquo;s some generally agreed upon rules for traffic lights that are pretty performant. By default SUMO would utilize these - so it provided a good baseline to compare to our trained network.</p>
+<h1 id="controlling-sumo">Controlling SUMO</h1>
+<p>I built out controls for utilizing the SUMO python client to create and control an instance of SUMO. Essentially it was a wrapper class that, given a target map file, would launch SUMO, connect to it, and be able to launch simulation runs with preset configurations. When all was said and done, it could reset the SUMO simulator for the next run or close it down.</p>
+<p>The SUMO simulator has a number of artifacts to build the simulation with, but we kept it simple - our streets intersections were each setup with the expected traffic lights for that junction. We added what was called induction loops. These are sensors buried in the pavement near light junctions that can detect the presence and measure the speed of a vehicle traveling over them. These acted as the data input for each of our neural networks we experimented with.</p>
+<h1 id="building-the-neural-nets">Building the neural nets</h1>
+<p>Our initial neural network set the <em>phase time</em> of a given light. A phase time in SUMO is the length of time that a light stays at a given phase. Imagine each possible combination of legal lights as an individual phase - not just red, yellow, and green, but also turn signals if needed. The neural network didn&rsquo;t need to worry about the correct ordering of lights (yellow must proceed red which proceeds green and never moves to red, etc). The last layer of the layer is a sigmoid function, so our output range is <code>(0,1]</code>. This value is translated to a possible range of time values for the given simulation - usually between 3 and 25 seconds (phases couldn&rsquo;t be 0 seconds).</p>
+<p>Thus, for a given map like this, with junctions labeled like <code>J01</code>, containing induction loops of labeled <code>L01_0_0</code>:</p>
+<p><img src="/images/evolutionary-traffic/example-junction-map.png" alt="Example junction map"></p>
+<p>&hellip;the neural network would be framed like:</p>
+<p><img src="/images/evolutionary-traffic/nn-overview.png" alt="Neural Network Architecture"></p>
+<p>So we now have SUMO asking our neural net for street timings for its city blocks. Now we need to build out the trainer.</p>
+<h1 id="the-trainer">The Trainer</h1>
+<p>In order to train the network we need a fitness function - something from which we can score the network&rsquo;s performance against. We decided to run the SUMO simulation with a network for a set number of steps (which simulates a set time in real life) and look at one of:</p>
+<ul>
+<li>Total travel time (TTT) (seconds)</li>
+<li>Total depart delay (TDD) (seconds)</li>
+<li>Average Vehicle Speed (AVS) (m/s)</li>
+</ul>
+<p>&hellip;where TTT was the total time that vehicles traveled through our city, TDD was the amount of time that vehicles sat delayed at lights, and AVS is self explanatory. We primarily used TTT, though we did experiment with the other fitness functions and found little change in performance of our networks after training. The simulation would create vehicles at a predictable rate, so running the same agent multiple times would have different vehicle travel, yes, but running several times would result in similar results.</p>
+<p>The trainer would first generate our population if one didn&rsquo;t exist - essentially a set of <code>N</code> (default 50 for ours) neural networks with randomized weights to start. The trainer would setup a new SUMO simulation for the selected city and run it, querying the phase timers at each step via the neural network. Even though phases would change at each step, our simulator wrapper client wouldn&rsquo;t apply the timing change until the originally assigned phase was over. A setting, <code>iterations_per</code>, would run multiple iterations of the same neural network on the city and average the resulting fitness scores as the score for that neural network.</p>
+<p>Once the entire population had been ran, we compared the scores. A configurable rate of <code>crossover</code> neural networks would be brought over to the new generation unchanged from the prior. Then, until the population is filled, we mate neural networks by pairing them with a weighted probability via their fitness scores; better performing networks are more likely to mate.</p>
+<p>Mating between the neural networks would select each neuron weights from one of the two parents at random chance, with a configurable <code>mutation_rate</code> variable on the trainer to pick an entirely new weight.</p>
+<p><img src="/images/evolutionary-traffic/genetic-overview.png" alt="Mating Overview"></p>
+<p>Since running the simulations for the entire population took some time, the trainer also tracks a given neural network&rsquo;s fitness score between generations if it survives and is brought over; since the neural network and simulation see no changes, its fitness score would be the same and we can avoid running more simulations than needed.</p>
+<p>All that was left to let the system train! And train we did for quite some time&hellip; only to find that we ended up training a no good dirty cheater.</p>
+<h1 id="cheating">Cheating</h1>
+<p>I had left the trainer running overnight once I was happy enough to see that we could run training several generations without bugs or any sudden stoppage. Waking up I was excited to see that the trained agent was already reporting total travel times far lower than the default run-times. My excitement was short lived once I realized what it was doing, however.</p>
+<p>It turns out that SUMO has&hellip; I hesitate to call this a <em>bug</em> per se. This is more a limit of the simulation as ran by us. You see, at first we didn&rsquo;t have a minimum time for the length of a light - it could essentially be 0. SUMO vehicles are essentially perfect drivers unless you configure SUMO to demonstrate specific behavior or to allow crashes. We didn&rsquo;t do this, as our project was already complicated enough that we didn&rsquo;t want to add additional complexity. Our neural network figured out that if you have an entire city of perfectly polite drivers, you can essentially minimize all traffic lights (essentially making them stop signs) and this libertarian traffic paradise will sort itself out.</p>
+<p>Unfortunately for our trainer&rsquo;s lofty optimism about human behavior, I <strong>have</strong> driven in Chicago and know that that would never work.</p>
+<p>We raised the minimum time to 3 seconds and would watch for this behavior specifically; it never re-appeared once we added the higher minimum phase times.</p>
+<h1 id="initial-results">Initial Results</h1>
+<p>Cheating &ldquo;bug&rdquo; fixed, the trainer ran&hellip; and results were never promising. For comparison, I created a random agent and a null agent. The random agent would just choose random phase times always. The null agent would never assign a phase time, instead allowing the SUMO client to use the intelligent defaults common for the streets. The random agent would perform predictably terribly; The random agent had a TTT average of 520,882 seconds. The null agent had a TTT average of 209,994 seconds; a mere 40% of the random agent. And our agent?</p>
+<p><em>A TTT average of 389,471 seconds</em>. Marked improvement over chaos, but not exactly challenging the default timings.</p>
+<p>After a week and change of bug hunting, carefully watching what the trainer was doing, trying different features, and trying various sizing in the depth and width of the hidden layers, I couldn&rsquo;t squeeze any more performance out of it. I decided to try entirely new approaches instead.</p>
+<h1 id="more-agents">More Agents!</h1>
+<p>First I considered that maybe the instantaneous nature of the network versus its application meant the network was essentially timeshifted from the scale of what its actual effects were. I created two new networks to try to adjust for this. First I created what I called an <em>&ldquo;Average Agent&rdquo;</em>; it would track the last several timesteps of data that the networks saw, and then average them together to feed into the network. I also created a <em>&ldquo;History Agent&rdquo;</em> - this was a vast expansion of the input of the neural network to just accept the last several timesteps of data instead of instantaneous or averaged data.</p>
+<p>Neither of these did much better&hellip; a TTT average of 402,713 seconds for our Average Agent, and a TTT average of 398,615 for the History Agent; neither outperformed our original neural network.</p>
+<p>At this I decided to try something out of left field.</p>
+<h1 id="no-neural-networks">No Neural Networks</h1>
+<p>Maybe we can create a set static schedule that would perform well? Instead of using dynamic sensor input from the induction loops, maybe we could evolve a traffic phase timing schedule for each individual junction?</p>
+<p>I created a new agent. Simulations using this agent would just be told the same static timing for each phase of each junction on the map repeatedly. Mating across the population would swap out timings for specific timings of a given junction between two parents with a probability, and a mutation rate for a random timing, same as our neural network mating.</p>
+<p>I thought this idea had promise. And it <em>did</em> outperform pure chaos, so we had that going for us. This agent had a TTT average of 402,572 seconds&hellip; right in line with the Average and History agents.</p>
+<h1 id="lessons-learned">Lessons Learned</h1>
+<p>After a lot of work we called it; you can check out the paper <a href="https://raw.githubusercontent.com/hlfshell/cs534-project/main/final_report.pdf">here</a> which goes into a bit more depth of what I discussed here. To no one&rsquo;s surprise, we didn&rsquo;t produce better results than default settings by domain experts, but we <em>did</em> show that you could get some decent results with evolved neural networks.</p>
+<p>If I was to do this again, I would probably use more reinforcement learning than just an evolutionary approach. I also would try to parallelize SUMO somehow; its nature forced us to run one simulation at a time. Even with a decently powerful computer running it, ten generations of a population of ten networks took 10 hours! Experiments were slow to get results and iteration was a crawl because of it. This is a lesson I&rsquo;d learn again in the future with some reinforcement learning projects.</p>
+<p>I know I&rsquo;m a bit more patient at traffic lights now.</p>
+<p><img src="/images/evolutionary-traffic/chicago-traffic.gif" alt="Chicago Traffic"></p>
+</section>
+  <footer class="mt-12"><a href="/posts/">← All posts</a></footer>
+</article>
+
+  </main>
+
+  <footer class="opaco mx-auto flex h-[5rem] max-w-3xl items-center px-8 text-[0.9em] opacity-60">
+  <div class="mr-auto">
+    &copy; 2026
+    <a class="link" href="https://www.hlfshell.ai/">Keith Chester</a>
+  </div>
+</footer>
+  
+<div id="dark-mode-toggle-container" class="dark-mode-toggle-desktop">
+  <button
+    id="dark-mode-toggle-btn"
+    aria-label="Toggle dark mode"
+    class="dark-mode-btn"
+  >
+    <svg id="dark-mode-icon-sun" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+    <svg id="dark-mode-icon-moon" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+  </button>
+</div>
+
+
+<button
+  id="dark-mode-toggle-btn-mobile"
+  aria-label="Toggle dark mode"
+  class="dark-mode-btn-mobile"
+  style="display: none;"
+>
+  <svg id="dark-mode-icon-sun-mobile" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="5"></circle>
+    <line x1="12" y1="1" x2="12" y2="3"></line>
+    <line x1="12" y1="21" x2="12" y2="23"></line>
+    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+    <line x1="1" y1="12" x2="3" y2="12"></line>
+    <line x1="21" y1="12" x2="23" y2="12"></line>
+    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+  </svg>
+  <svg id="dark-mode-icon-moon-mobile" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+  </svg>
+</button>
+
+<script src="/dark-mode.min.b568a66b0d7c0efda3c292bc00af70bad247e2bb74ed44de8738b70e2fd14e98.js"></script>
+
+  <script>
+    function updateSelectedImage(src, thumbnail) {
+        const gallery = thumbnail.closest('.post');
+        const selectedImage = gallery.querySelector('.selected-image');
+        if (!selectedImage) return;
+        selectedImage.src = src;
+
+        
+        const thumbnails = gallery.querySelectorAll('.thumbnail-image');
+        thumbnails.forEach(img => img.classList.remove('selected-thumbnail'));
+
+        
+        thumbnail.classList.add('selected-thumbnail');
+    }
+
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.post').forEach(gallery => {
+            const firstThumbnail = gallery.querySelector('.thumbnail-image');
+            if (firstThumbnail) updateSelectedImage(firstThumbnail.src, firstThumbnail);
+        });
+    });
+</script>
+
+</body>
+
+</html>

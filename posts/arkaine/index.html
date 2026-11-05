@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<html class="not-ready text-base" style="--bg: "
+  lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, shrink-to-fit=no"
+  />
+
+  
+  <title>arkaine - an experiment in AI tooling - hlfshell</title>
+
+  <link rel="canonical" href="https://www.hlfshell.ai/posts/arkaine/" />
+  <meta name="keywords" content="article, ai, agents, arkaine, python" />
+
+  
+  <meta name="theme-color" />
+
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  
+  
+  
+  <meta name="description" content="tl;dr
+I talk about the ideas behind and efforts expended to build my AI framework, arkaine. What worked? What didn&rsquo;t? Does it have a future?
+
+arkaine, briefly
+I decided a few months ago to create an AI framework for making agents. I use that term loosely because the actual definition changes based on what your focus is, what level of understanding of the inner workings of these models are, whether or not you were born under a blue moon, etc. The definition that I used for arkaine, which I don&rsquo;t necessarily think I would even use as my personal definition of agent is:" />
+  <meta name="author" content="Keith Chester" />
+  
+
+  
+  
+  
+  
+  
+  
+  
+  <link rel="preload stylesheet" as="style" href="https://www.hlfshell.ai/main.min.49015fcd024b0c5ec1aaa8a12d109cd8687a4d0c8c16e1005838383fadb28608.css" />
+
+  
+  <script
+    defer
+    src="https://www.hlfshell.ai/highlight.min.js"
+    onload="document.querySelectorAll('pre code:not([data-lang])').forEach((block) => hljs.highlightElement(block));"
+  ></script>
+  
+
+  
+  
+  
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/images/avatar.png" />
+  
+  
+
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/github.svg" />
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/rss.svg" />
+  
+  
+
+  
+  
+  <link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/katex.min.css"
+  integrity="sha384-lPx0C4zIUZLpveABMwOFcFeGZwsvKBJfhJ85FN1PYOV7xApBcFMhcAEMVKF8loOI"
+  crossorigin="anonymous"
+/>
+<script
+  defer
+  src="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/katex.min.js"
+  integrity="sha384-19KE2cFb3U+RUWmyhBz7aLOGDG8WrRC6hE3oY/HTZZlAAVWYTdmvLC//+TIV3zUx"
+  crossorigin="anonymous"
+></script>
+<script
+  defer
+  src="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/contrib/auto-render.min.js"
+  integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz"
+  crossorigin="anonymous"
+  onload="renderMathInElement(document.body);"
+></script>
+
+  
+  
+  
+
+  
+  <link rel="icon" href="https://www.hlfshell.ai/favicon.ico" />
+  <link rel="apple-touch-icon" href="https://www.hlfshell.ai/apple-touch-icon.png" />
+
+  
+  <meta name="generator" content="Hugo 0.166.0">
+
+  
+  
+
+  
+  
+  
+  
+  
+  <meta property="og:url" content="https://www.hlfshell.ai/posts/arkaine/">
+	<meta property="og:site_name" content="hlfshell">
+	<meta property="og:title" content="arkaine - an experiment in AI tooling">
+	<meta property="og:description" content="tl;dr I talk about the ideas behind and efforts expended to build my AI framework, arkaine. What worked? What didn’t? Does it have a future?
+arkaine, briefly I decided a few months ago to create an AI framework for making agents. I use that term loosely because the actual definition changes based on what your focus is, what level of understanding of the inner workings of these models are, whether or not you were born under a blue moon, etc. The definition that I used for arkaine, which I don’t necessarily think I would even use as my personal definition of agent is:">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2025-09-19T12:10:23-07:00">
+		<meta property="article:modified_time" content="2025-09-19T12:10:23-07:00">
+		<meta property="article:tag" content="Articles">
+		<meta property="article:tag" content="Ai">
+		<meta property="article:tag" content="Agents">
+		<meta property="article:tag" content="Arkaine">
+		<meta property="article:tag" content="Python">
+
+  
+  
+	<meta itemprop="name" content="arkaine - an experiment in AI tooling">
+	<meta itemprop="description" content="tl;dr I talk about the ideas behind and efforts expended to build my AI framework, arkaine. What worked? What didn’t? Does it have a future?
+arkaine, briefly I decided a few months ago to create an AI framework for making agents. I use that term loosely because the actual definition changes based on what your focus is, what level of understanding of the inner workings of these models are, whether or not you were born under a blue moon, etc. The definition that I used for arkaine, which I don’t necessarily think I would even use as my personal definition of agent is:">
+	<meta itemprop="datePublished" content="2025-09-19T12:10:23-07:00">
+	<meta itemprop="dateModified" content="2025-09-19T12:10:23-07:00">
+	<meta itemprop="wordCount" content="4595">
+	<meta itemprop="keywords" content="Articles,Ai,Agents,Arkaine,Python">
+  
+  
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="arkaine - an experiment in AI tooling">
+	<meta name="twitter:description" content="tl;dr I talk about the ideas behind and efforts expended to build my AI framework, arkaine. What worked? What didn’t? Does it have a future?
+arkaine, briefly I decided a few months ago to create an AI framework for making agents. I use that term loosely because the actual definition changes based on what your focus is, what level of understanding of the inner workings of these models are, whether or not you were born under a blue moon, etc. The definition that I used for arkaine, which I don’t necessarily think I would even use as my personal definition of agent is:">
+
+  
+  
+</head>
+
+
+<body class="text-black duration-200 ease-out dark:text-white">
+  <header class="mx-auto flex h-[5rem] max-w-5xl px-8 lg:justify-center">
+    <div class="relative z-50 mr-auto flex items-center">
+        <a class="-translate-x-[1px] -translate-y-[1px] text-2xl font-semibold" href="https://www.hlfshell.ai/">
+      <div class="text-center font-medium flex items-center justify-center" style="gap: 1.2rem;">
+                hlfshell
+        <img src="/images/avatar.png" alt="Keith Chester" class="rounded-full" style="display: inline; width:30px">
+            </div>
+        </a>
+    </div>
+
+    <button class="btn-menu relative z-50 -mr-8 flex h-[5rem] w-[5rem] shrink-0 cursor-pointer flex-col items-center justify-center gap-2.5 lg:hidden"
+        type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation"></button>
+
+    
+    <script>
+        
+        const htmlClass = document.documentElement.classList;
+        setTimeout(() => {
+            htmlClass.remove('not-ready');
+        }, 10);
+
+        
+        const btnMenu = document.querySelector('.btn-menu');
+        btnMenu.addEventListener('click', () => {
+            btnMenu.setAttribute('aria-expanded', htmlClass.toggle('open'));
+        });
+    </script>
+
+    <div id="site-navigation"
+        class="nav-wrapper fixed inset-x-0 top-full z-40 flex h-full select-none flex-col justify-center pb-16 duration-200 dark:bg-black lg:static lg:h-auto lg:flex-row lg:!bg-transparent lg:pb-0 lg:transition-none">
+        <div id="nav-bg" class="container mx-auto px-4">
+            <div id="nav-links" class="flex flex-col lg:flex-row justify-center items-center w-full">
+                <nav class="lg:flex lg:flex-row lg:items-center lg:space-x-6 w-full justify-center"
+                    style="padding-right: 15px;">
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal" href="/posts/">Posts</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal" href="/articles/">Articles</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal"
+                        href="/projects">Projects</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal"
+                        href="/talks">Talks</a>
+                </nav>
+            </div>
+
+            
+            <nav class="mt-12 flex justify-center space-x-10 lg:mt-0 lg:items-center lg:space-x-6">
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/email.png)" href="mailto:keith@hlfshell.ai" aria-label="Email">
+                </a>
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/discord.png)" href="https://discord.com/users/164461831182614528" aria-label="Discord">
+                </a>
+                
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/github.svg)"
+                    href="https://github.com/hlfshell"
+                    target="_blank" rel="me">
+                    github
+                </a>
+                
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/rss.svg)"
+                    href="https://www.hlfshell.ai/index.xml"
+                    target="_blank" rel="alternate">
+                    rss
+                </a>
+                
+            </nav>
+            
+        </div>
+    </div>
+</header>
+
+
+  <main
+    class="site-main prose prose-neutral relative mx-auto min-h-[calc(100%-10rem)] max-w-3xl px-8 pb-24 pt-16 dark:prose-invert">
+    
+<article class="post post-detail" data-post-url="/posts/arkaine/" data-article="true">
+  <header class="mb-10">
+    <a class="article-label" href="/articles/">Article</a>
+    
+    <h1 class="my-0! pb-2.5">arkaine - an experiment in AI tooling</h1>
+    <p class="text-sm opacity-60"><time datetime="2025-09-19T12:10:23-07:00">Sep 19, 2025</time> · Keith Chester</p>
+    
+<nav class="post-keywords not-prose" aria-label="Post keywords">
+  <a href="/tags/ai/" rel="tag">ai</a><a href="/tags/agents/" rel="tag">agents</a><a href="/tags/arkaine/" rel="tag">arkaine</a><a href="/tags/python/" rel="tag">python</a>
+</nav>
+
+
+  </header>
+  
+
+
+
+
+
+
+
+
+
+  <section class="post-content"><h1 id="tldr"><em>tl;dr</em></h1>
+<p><em>I talk about the ideas behind and efforts expended to build my AI framework, <a href="https://arkaine.dev">arkaine</a>. What worked? What didn&rsquo;t? Does it have a future?</em></p>
+<hr>
+<h1 id="arkaine-briefly">arkaine, briefly</h1>
+<p>I decided a few months ago to create an AI framework for making <em><strong>agents</strong></em>. I use that term loosely because the actual definition changes based on what your focus is, what level of understanding of the inner workings of these models are, whether or not you were born under a blue moon, etc. The definition that I used for arkaine, which I don&rsquo;t necessarily think I would even use as my personal definition of <em><strong>agent</strong></em> is:</p>
+<dl>
+<dt><strong>a·gent</strong> <em>/ˈāj(ə)nt/</em></dt>
+<dd>
+<p>An entity that uses an LLM, possibly in combination with other tools, to perform a task</p>
+</dd>
+</dl>
+<p>This framework, which I called <strong>arkaine</strong> [<a href="https://arkaine.dev">Docs</a>] | [<a href="https://github.com/hlfshell/arkaine">GitHub</a>], ended up being quite capable, powering a couple of my projects. I released it, <a href="https://youtu.be/daiyeHMcnXA">encouraged</a> other people to try it out, saw that virtually no one did (but that&rsquo;s okay!), began making example projects for it, discovered that one of the projects was really useful and possibly a good idea for a business (more on that later) and ultimately stopped work on it to focus on a startup for idea.</p>
+<p>Feel free to jump around the article by the way, depending on what you&rsquo;re interested in. This is very much not an article with strict linear dependencies. If you want the full story then read on, but if you are interested more in the tech jump right to <a href="#built-with-arkaine">Built with arkaine</a> to see what I made with the framework or <a href="#the-inner-workings">The Inner Workings</a> to see my breakdown of the framework&rsquo;s core components and my review of what went right/wrong.</p>
+<h2 id="the-why">The why</h2>
+<p>I had three reasons for starting <strong>arkaine</strong>. In order of increasingly esoteric justification:</p>
+<ol>
+<li>
+<p>Tool calling was just hitting the scene, and tool calling was only available at the time on OpenAI and Google&rsquo;s offerings - Claude didn&rsquo;t have it yet, and local models like llama didn&rsquo;t support it either. Seeing the importance of tool integration (since I kind of implemented it in my now ancient-in-AI-timescale <a href="/posts/llm-task-planner/">Master&rsquo;s thesis having LLMs control robotic task planning</a>) I thought we should have frameworks that empowered tool calling across all models.</p>
+</li>
+<li>
+<p>I wanted to make sure that I could fully understand what was being done for me in the background in many of these frameworks - the same reason I tell junior engineers not to use an ORM (<em><strong>O</strong>bject <strong>R</strong>elational <strong>M</strong>apping</em>) framework for SQL databases in their apps when learning. It&rsquo;s important to understand what&rsquo;s happening for you and why. <strong>arkaine</strong> was a way to learn, if nothing else.</p>
+</li>
+<li>
+<p>I didn&rsquo;t like the other AI frameworks. I can try to justify my reasoning with a long drawn out breakdown of <a href="https://www.langchain.com/">langchain</a> and others (though when I started langchain was <em>the</em> framework on everybody&rsquo;s mind), but I&rsquo;ll just preface it with I just didn&rsquo;t like what I saw. You might accuse me of some level of arrogance or a subject of <strong>NIH</strong> (<em><strong>N</strong>ot <strong>I</strong>n <strong>H</strong>ere</em>) syndrome, but really it was just that the approach of these frameworks didn&rsquo;t sit right with me. Though <a href="https://www.crewai.com/">crewai</a> came out after I started, and that seems to be the closest to the <em>vibe</em> I was going for.</p>
+</li>
+</ol>
+<p>That&rsquo;s the story as I remember it. It was also nice to be producing a generic tool for others to build off of - much of my <a href="/projects">open source project work</a> tended to be more isolated one-offs than an ambitious set of reusable components.</p>
+<p>At some point during development (around the time I decided that functions and agents were interchangeable syntax wise, a thing I&rsquo;ll explain later) I also came up with the idea that maybe a framework focused on AI for the rest of us - IE dead simple agent programming and composability for DIY techies could be a cool angle. The inspiration of this was taken from Arduino shields (or, for Raspberry Pi, hats). Plug and play modules for a &ldquo;easy as possible&rdquo; batteries included approach so that even children could start to produce real devices.</p>
+<p><img src="/images/arkaine/arduino_shields.jpg" alt="Arduino Shields"></p>
+<p>That&rsquo;s the pitch I used, at least, when I was <a href="https://youtu.be/daiyeHMcnXA">given an opportunity to talk about it for 20 minutes; but found out minutes prior it was really only 5 minutes so I had to compress my presentation on the fly</a>. I still kind of think that creating a more developer and hobbyist friendly methodology for integrating agentic (especially local!) AI into DIY projects or plug and play pieces for AI is a potentially powerful vector for inspiration; I just very much failed to target those people in communication and design.</p>
+<p>At one point the project name was actually <code>composable-agents</code> to reference the idea of this plug and play approach.</p>
+<p><img src="/images/arkaine/nesting_agents.png" alt="Nesting doll of agents"></p>
+<hr>
+<h1 id="built-with-arkaine">Built with arkaine</h1>
+<p>I had built quite a few working (varying degrees of done-ness, admittingly, as with all projects) with <strong>arkaine</strong> ultimately powering it. This is on top of the massive amount of work put into the various tools and integrations built into <strong>arkaine</strong> itself.</p>
+<h2 id="hiredcoach">HiredCoach</h2>
+<p><img src="/images/arkaine/hiredcoach-logo.png" alt="HiredCoach logo"></p>
+<p>I&rsquo;ll be talking more about this soon. I started creating hands-on examples to act as tutorials to get people interested in using <strong>arkaine</strong>, and act as a tutorial project. One of the first projects was an agent that, given a resume, a job description, and my internet search enhanced research agents, create AI voiced interview questions targeted at the user&rsquo;s background as if they were the hiring manager for that job.</p>
+<p>I tested it across a couple of friends, several with deep technical science backgrounds, and the general feedback was that it was quite good at asking tough questions.</p>
+<p>I realized that if I paired it with some feedback mechanisms it would actually be a pretty useful product.</p>
+<p><img src="/images/arkaine/hiredcoach-interview-feedback.png" alt="HiredCoach inteview feedback"></p>
+<p>&hellip;so I created <a href="https://hiredcoach.ai/">HiredCoach</a>, which is launching soonish. The quasi-private beta provided immeasurably valuable feedback (mostly positive too!) that caused me to change up and expand the original product vision, but the core agents are still powered by <strong>arkaine</strong>.</p>
+<h2 id="eli5equation">eli5equation</h2>
+<p>Hosted <a href="https://eli5equation.com">here</a>.</p>
+<p>Since I host a lot of AI and reinforcement leanring research paper club talks for the <a href="https://sdx.community">local AI group SDx</a> I find myself constantly butting heads with grokking mathematical notation. I try my best to break them down into set chunks of &ldquo;what is this equation doing?&rdquo; to try and see the flow as I would a program. When I <a href="/talks">present the math</a> (<a href="/posts/grpo/">a good example</a>), I like to break them down into per-section chunks, but this could take hours to break down and prepare graphics for more complex papers. To make my life a tad bit easier, I threw together <a href="https://eli5equation.com">eli5equation</a> one evening.</p>
+<p><img src="/images/projects/eli5-equations.png" alt="eli5equation"></p>
+<p>Given the latex for an equation (with a handy image to latex converter - works fine with handwriting, whiteboard, and screenshots), a set of context (like a copy/paste of the research paper section), the agent will break down the equation piece by piece, explaining what the equation is describing/doing in the context of the paper.</p>
+<p>It&rsquo;s been pretty invaluable for deep diving research papers; one of my go-to tools. I&rsquo;ll jump back to it some day to make it a neater application with some cacheing to make it more user friendly.</p>
+<h2 id="genpersona">genpersona</h2>
+<p><img src="/images/arkaine/genpersona.svg" alt="genpersona logo"></p>
+<p><a href="https://genpersona.app/">genpersona</a> was a few hour project at a hackathon with another dev. Whether its development will push forward is an open question.</p>
+<p><img src="/images/arkaine/genpersona.png" alt="genpersona example"></p>
+<p>genpersona essentially asked - since AI can be primed to act as a set of personalities and can also generate a third person analysis of what another might be thinking, could we prime that together as an API? Imagine running highly targeted community or population-specific focus groups at scale on demand via AI simulation. Hence this project - a generative persona engine. We&rsquo;ll see if there is more to talk about on this one in the future.</p>
+<h2 id="personal-researchers">Personal Researchers</h2>
+<p>Most of this work was built into arkaine after pumping out a prototype in a hackathon. You can see a complete code walkthrough in the <a href="https://arkaine.dev/examples">research agent example</a> | [<a href="https://github.com/hlfshell/arkaine-docs/blob/main/public/code/research_agent.py">code</a>]. It was by far one of my most useful standalone agents. Heck, the researchers described within sit within <a href="#hiredcoach">HiredCoach</a>&rsquo;s internal agents and powers the product&rsquo;s core features.</p>
+<p>The goal is straight forward - given a query, generate a bunch of research. The agent&rsquo;s design acted as a generic interface that could construct different kind of researchers based on provided tools.</p>
+<p>For instance, a <a href="https://github.com/hlfshell/arkaine/blob/main/arkaine/toolbox/research/researcher.py#L318">Researcher</a> would be attached to a set body of knowledge - the general internet, but could be refined; think <a href="https://arxiv.org">arvix</a>, or <a href="https://pubmed.ncbi.nlm.nih.gov">PubMed</a> specific researcher, or one with a subset of textbooks or your own documents to query. It would then follow the flow of:</p>
+<ol>
+<li>Generate a set of queries to search for</li>
+<li>Perform the search across a set of <code>Resource</code>s</li>
+<li>Judge the relevance of the <code>Resource</code>s before consuming them</li>
+<li>Generate <code>Finding</code>s - essentially a resource linked set of knowledge extracted from a document - from each Resource found.</li>
+</ol>
+<p>These could then be combined into more complex flows, like the <code>IterativeResearcher</code>, which:</p>
+<ol>
+<li>
+<p>Specify an overarching topic of research.</p>
+</li>
+<li>
+<p>A TopicGenerator agent generates a list of sub topics to break the problem down into sub questions</p>
+</li>
+<li>
+<p>A specified researcher (defaulting to a WebResearcher) searches their body of knowledge for information on that specific topic. Multiple kinds of researchers can be utilized.</p>
+</li>
+<li>
+<p>The research returns <code>Finding</code>s which are combined.</p>
+</li>
+<li>
+<p>A TopicGenerator agent is utilized to create a new set of sub-topics based on what we&rsquo;ve discovered thusfar. I think you can see where this is going</p>
+</li>
+<li>
+<p>This process continues until the topics are depleted, an iterative depth limit is hit, or a time limit is hit.</p>
+</li>
+</ol>
+<p>The resulting <code>Finding</code>s are collected and returned, or fed into a generator of some sort (like to generate a report, direct answer, into a chat agent, etc). I experimented with slide generation, toyed with podcast generation, and a few other outputs that never made it as a completed built-in toolset.</p>
+<hr>
+<h1 id="inner-workings">Inner Workings</h1>
+<p>Most of the inner workings are best described by the <a href="https://arkaine.dev/documentation">main documentation</a>, with the <a href="https://arkaine.dev/examples">&ldquo;My First Agent&rdquo;</a> example being particularly definitive for &ldquo;getting&rdquo; <strong>arkaine</strong>. For clarity I&rsquo;ll still define a few key terms I&rsquo;ll be heavily leaning on.</p>
+<dl>
+<dt>🔧 Tools</dt>
+<dd>Tools are functions (with some extra niceties) that can be called and do something. That&rsquo;s it! Those niceties included context (to be explained) tracking, asynchronous calling built in, descriptive arguments and examples, and more. The goal was to make it so that calling an agent is no different for the end user to calling a function.</dd>
+<dt>🕸️ Context</dt>
+<dd>Context provides thread-safe state across tools. No matter how complicated your workflow gets by plugging agents into agents, contexts will keep track of everything. These ended up being complicated but oh-so-useful when building with <strong>arkaine</strong>.</dd>
+<dt>🤖 Agents</dt>
+<dd>Agents are tools that use LLMS. Different kinds of agents can call other tools, which might be agents themselves!</dd>
+<dt>🏗️ Backends</dt>
+<dd>Backends are systems that empower an LLM to utilize tools and detect when it is finished with its task. <a href="https://arxiv.org/abs/2210.03629">ReAct</a>, for instance, was the most popular. I built a few others for some reason (again, more on that later).</dd>
+<dt>📦 Connectors</dt>
+<dd>Connectors are systems that can trigger your agents in a configurable manner. Want a web server for your agents? Or want your agent firing off every hour? Or your agents to respond to certain e-mails? Integrations that could do all the heavy lifting of taking your agent from &ldquo;works when I call it&rdquo; to &ldquo;deployable mini app&rdquo;. I made these to easily handle the annoying &ldquo;now what&rdquo; moment after you make a cool agent and to hook it up to systems people actually wanted to run.</dd>
+</dl>
+<hr>
+<h1 id="reviewing-arkaine">Reviewing arkaine</h1>
+<h2 id="the-good">The good</h2>
+<h3 id="context">Context</h3>
+<p>Context ended up being the heart of <strong>arkaine</strong>&rsquo;s agents, acting as a workhorse for any complicated workflow.</p>
+<p>Context is passed between each agentic call. It creates a directional tree wherein a context could have a singular parent and <code>n</code> children. It tracks virtually everything. What you&rsquo;d expect:</p>
+<ul>
+<li>Arguments passed</li>
+<li>Results returned</li>
+<li>Exceptions thrown</li>
+</ul>
+<p>&hellip;but also provided a per context threadsafe data store - several of them. Given a context <code>ctx</code> you could safely do <code>ctx[&quot;key&quot;] = value</code> or perform operations on it - it was stored local to that context. <code>ctx.debug[&quot;key&quot;]</code> was a context-level debug data store, only saving values if a global configuration option was enabled. <code>ctx.x[&quot;key&quot;]</code> wherein <code>x</code> refers to &ldquo;execution&rdquo; was an execution level context that shared between all contexts within the tree.</p>
+<p>The damned coolest feature was the <code>retry</code> ability. Since <strong>arkaine</strong> gives all tools contexts for execution no matter what the user does, and those contexts are serializable and can be saved/loaded, you can essentially reload the state of the agent at any point in the process. <code>retry</code>ing would typically mean clearing the exception and re-running the tool with the same input, but if there error was further down into the tree execution - within some sub child - the context would dial down to just that context and run from there. This means if you provided a fix in the code for that tool you can continue the execution as if you were never interrupted. The <a href="https://arkaine.dev/documentation#flow">flow</a> tools were built to have specific retry methodologies for their specific use, allowing retry to isolate the problematic child, rerun that, and skip redoing a significant amount of work.</p>
+<p>The retry feature worked fantastically enough that I&rsquo;m tempted to break it out into its own library for non <strong>arkaine</strong> long running process usecases.</p>
+<h3 id="tool-definitions">Tool definitions</h3>
+<p>One of the core ideas was to allow any model to utilize tools. Sure there are several smaller models that can&rsquo;t utilize tools well, but I wanted to be able to plug any individual model in and, assuming that it had sufficient instruction following abilities, to control tooling. This means that early on I realized I needed a programmatic method to not only define tools for LLMs but to allow a developer to programmatically specify how to describe those tools to the model. This could be converting it to a specific API friendly format or a human readable format to feed directly to a model of choice.</p>
+<p>&hellip;But since I wanted to keep things easy for new developers, I knew I&rsquo;d have to some way to handle just simple function passing. I created <a href="https://arkaine.dev/documentation#toolify-decorator">toolify</a> to act as a decorator to convert any function into a tool, wiht programmatic docstring parsing to extract argument and return descriptions. This worked great and was pretty cool!</p>
+<h3 id="pythonenv-backend">PythonEnv Backend</h3>
+<p>The <a href="https://arkaine.dev/documentation#pythonenv">PythonEnv</a> was just straight up fun to make. Inspired by <a href="https://arxiv.org/abs/2402.01030">CodeActions</a>, PythonEnv was an attempt to have the tool LLM try to create executable code in order to perform whatever task it&rsquo;s assigned.</p>
+<p><img src="/images/arkaine/pythonenv-backend.png" alt="pythonenv"></p>
+<p>To provide additional tools for the model to call, the LLM is primed to know that the tools exist and informed they&rsquo;ll already exist within the scope of the code it writes as functions.</p>
+<p>These functions actually call a preconfigured socket connection that allows the host backend to interact iwth the internal docker container. If a tool is called, it dials out to the host backend, which then calls the tool normally. The results are fed back into the contianer, which is waiting for its response as any other function. Any output - printing, returns, or exceptions - are sent to the host bakcend for the LLM to utilize to judge its success and inform next steps.</p>
+<p>I want to extend this to a direct live session REPL instead of a single fire code execution agent.</p>
+<h3 id="documentation">Documentation</h3>
+<p>Documenting a project in a manner that allows others to utilize the project is <em><strong>hard</strong></em>. While I didn&rsquo;t have many users, what few people did try it out commented that the <a href="https://arkaine.dev">documentation</a> was pretty great. The act of documenting the project also highlighted user flow issues and forced me to reconsider several design choices for how the tools interacted.</p>
+<h3 id="spellbook">Spellbook</h3>
+<p>Spellbook was a server tool that utilized all of the event listeners and socket connection work I built into <strong>arkaine</strong> to provide a web interface for tracking execution state of agents in a human usable interface.</p>
+<p><img src="/images/arkaine/spellbook.png" alt="Spellbook"></p>
+<p>It allowed you to read tooling documentation, trigger agents manually, and watch execution of agents as they fired off. Debugging became massively easier with this tool.</p>
+<p>I had some great ideas for &ldquo;request a tool and have an agent build it&rdquo; to extend spellbook but never got to that.</p>
+<h2 id="the-weird">The weird</h2>
+<h3 id="flow">Flow</h3>
+<p>Since everything is a tool, I surised I could have tools that act as <a href="https://arkaine.dev/documentation#flow">flow control</a> for composing larger and more complicated tooling. This is where the idea of the composable agents came through.</p>
+<p><img src="/images/arkaine/composable.png" alt="Flow"></p>
+<p>This worked well, but resulted in some extreme oddities.</p>
+<p>The most commonly used were:
+<figure><img src="/images/arkaine/linear.png"
+			alt="Linear Flow" width="250">
+</figure>
+</p>
+<figure><img src="/images/arkaine/conditional.png"
+			alt="Conditional" width="300">
+</figure>
+
+<figure><img src="/images/arkaine/parallellist.png"
+			alt="Parallel" width="400">
+</figure>
+
+<p>These all worked great, and ultimately unlocked the retry feature I talked about earlier. But I quickly found while building agents that, while flexible, it quickly became unwieldy. Since each flow agent is itself a new agent, and we&rsquo;re essentially heavily nesting, the context and flow of actions through complex agents quickly exploded.</p>
+<h3 id="event-listeners">Event Listeners</h3>
+<p>Throughout the tools, contexts, and datastores there existed several event listeners. This originally was going to power the debugging tools and ability for agents to react to what was happening within their children, but it ended up being a confusing mixture of techniques that made the agents quite noisy in their broadcasts.</p>
+<h3 id="datastores">DataStores</h3>
+<p>I created a <a href="https://github.com/hlfshell/arkaine/blob/main/arkaine/tools/datastore.py"><code>ThreadSafeDataStore</code></a> to expand the ability of the context to store data throughout the execution of the agent. This was necessary to a point, as I needed to ensure that parallel executing agents could make use of data stored in the context without the user having to worry about thread safe data access. The reason I created the class was to expand the capabilities.</p>
+<p>A number of helper functions were created that allowed typically multi-stage steps to be performed on the data in a thread safe approach. For instance, <code>.increment</code> would read the increment the contained value; <code>.append</code> and <code>.concat</code> would appropriately modify the data safely. <code>.operate</code> allowed you to specify a modiciation function that would return a locked copy of each specified key&rsquo;s value and would unlock the value once you returned the modified values for any possible operation.</p>
+<p>A network event broadcaster was inserted so that debugging tools like Spellbook could track the value of data being passed through the context as the agents progressed through their execution flow.</p>
+<h2 id="the-bad">The bad</h2>
+<h3 id="communication">Communication</h3>
+<p>Trying to convey ideas in a manner that can properly convey the inspiration and excitement that I have is not easy. Or, at the very least, is a skill I lack.</p>
+<p>Whether I require a time of self reflection for that skill, or if there was another path towards delivering that inspiration to others, I lacked it for this.</p>
+<p>Despite talking about it at several meetups, doing the documentation to onboard people, and trying my hand at a Discord channel to support users and ecourage others to try it out, I never got the response I was looking for.</p>
+<h3 id="timing">Timing</h3>
+<p><strong>arkaine</strong> was a solo project over a period of time that resulted in a Cambrian explosion of AI tech. New models, features, and standards were evolving so rapidly that no one could possibly keep up.</p>
+<p>The landscape changed heavily, leaving <strong>arkaine</strong> behind in some ways. Multimodal support is lacking because when it was started too few models could handle it. The flow of non text artifacts into models needs to be baked into the idea of the models, and that would probably take some significant reworking.</p>
+<p><a href="https://modelcontextprotocol.io/">MCP</a> exploded onto the scene well after <strong>arkaine</strong> was started, and would have probably heavily influenced early attempts to network.</p>
+<h3 id="contexts-again">Contexts, again</h3>
+<p>Since most agents of actual use were composed of several tools which in turn would be composed of several flow tools, contexts became unwieldy beasts very quickly. Mapping out what happened and where could become quickly a problem.</p>
+<p>There were also oversights. They couldn&rsquo;t handle artifacts like files, images, audio, etc - only text. You could pass the path to one but it meant a lot of application specific coding.</p>
+<p>They were also unwieldy and had some obvious oversights for their memory footprint. For instance - arguments passed into a linear flow tool would be be repeated as its passed into children - the recorded output would be similarly doubled as the output of that child gets fed into the input of the next child. Similarly the output of children were often the output of a parent agent, which in turn was the output of another parent tool, and so on. This meant that contexts exploded in memory quickly, and were unwieldy to read even with Spellbook to make it human readable. Much of Spellbook&rsquo;s usage was shrinking down the contexts to try to avoid the extraneous reading for large bodies.</p>
+<p>Imagine a research agent, that was ingesting entire pages, creating multiple findings that were a paragraph or two each, then constantly passing these to sub agents for further analysis - the context becomes a small novel and exercise in obtuseness in no time.</p>
+<h3 id="errors-and-stack-traces">Errors and Stack Traces</h3>
+<p>Speaking of unwieldy, I&rsquo;m sure it takes no bit of imagination to picture how horrific the stack trace hell of deeply nested parallel <strong>arkaine</strong> tools calling oneanother. The Flow tools being standalone tools and allowing complicatd branching made it only worse.</p>
+<p>The result that was, even with attempts to improve the Flow tooling to wrap and clean up some stack traces debugging a broken agent often became a headache, usually meaning deep dives of gigantic stacktraces.</p>
+<p>Since I wanted to target developers of all skill levels to build increasingly complex agentic workflows, this was a definite shortcoming. If you want easily used frameworks and tooling, you <em>truly</em> need to think through how stack traces are presented to your user and what level of visibility you&rsquo;re either granting them&hellip; or inadvertantly obfuscating.</p>
+<h3 id="backends">Backends</h3>
+<p>Backends were responsible for preparing the input into LLMs, instructing them how to communicate with us for their given task, and then parse their output for tool calls if needed. <a href="https://arkaine.dev/documentation#backendagents">As the docs describe them</a>:</p>
+<p>A <code>Backend</code> handles:</p>
+<ol>
+<li>Formatting the tool&rsquo;s descriptions and arguments into a consumable format for the LLM.</li>
+<li>Calling the LLM and then parsing its response to determine if the model has called any tools.</li>
+<li>Parsing the tool calls and then&hellip;</li>
+<li>Calling in parallel each tool, and on return&hellip;</li>
+<li>Formatting the results of the tool calls into a consumable format for the LLM, repeating until&hellip;</li>
+<li>The LLM appropriately responds that it is complete.</li>
+</ol>
+<p>This decision was made because it was still unclear at the start of <strong>arkaine</strong>&rsquo;s creation what the best methodologies for calling tools was. Most providers did <em>not</em> provide tool calling APIs yet, and most local models didn&rsquo;t have any techniques for it too. The hope was to provide support for multiple types of backends - ReAct, Tree of Thoughts, self consistency, MCTS, etc.</p>
+<p>Unfortunately that act of having to explain the backend to the user, let them choose it, handle the prompting differences to the models for each agentic task, and several other oddities made utilizing backends a pain in the butt. Especially annoying was that ReAct as a backend or directly utilizing the growing tool calling capabilities of models made the entirety of this feature extraneous.</p>
+<h3 id="nonexistent-artifact-support">Nonexistent artifact support</h3>
+<p>As I mentioned before, multimodal models were a rare thing when I started arkaine. Now models can ingest all kinds of inputs. Even with just text-focused LLM output, I constantly found a need to pass varying artifacts from images to audio to pdfs across agents.</p>
+<p>The lack of built in support to handle this resulted in routine headaches and weird routing tricks with contexts - a consistent code smell to agents that followed that pattern.</p>
+<h3 id="network-second-instead-of-network-first">Network-Second instead of Network-First</h3>
+<p>MCP proved that distributed agents were going to be the way forward - there is too much to gain from having standalone sub agents and parallel compute for long running agentic tasks.</p>
+<p>Network connection between arkain agents were considered and planned, but before MCP was a thing. Having networked connections between agents being an afterthought showed whne working with it; agens were more expected to be monolithic than distributed as a result.</p>
+<h3 id="no-coding-agents-sort-of">No coding agents, sort of</h3>
+<p>Coding agents, as we use them today, exploded in popularity afterwards - mostly because they can be surprisingly effective. The reason we see so many popping up is because its quite an easy pattern to copy too.</p>
+<p>The coding agents (if we can call the Python Backend that) within is fairly simplistic and predates common modern pattenrs, resulting in some disappointing results.</p>
+<h3 id="no-feedback-loops">No feedback loops</h3>
+<p>While planned, no human freeback tooling or agents existed besides the chat agent wrapper. This is extremely weird given that the goal of <strong>arkaine</strong> was composable agents - implying a level of complexity and size that would normally encourage some level of human approval/interaction. Sufficiently complex agents should not be assumed to be self sufficient quite yet.</p>
+<h1 id="if-i-had-to-do-it-again">If I had to do it again&hellip;</h1>
+<p>Off the top of my head, and in a manner that is tantalizingly calling to me to really give it another try:</p>
+<ol>
+<li>
+<p>Flow should be a natural part of tools/agents, not a separate entity. Separate entities muddy execution flow far too much. Composability should be assumed and streamlined.</p>
+</li>
+<li>
+<p>Composability should be improved to not just be dependent on flow, but also allow inbetween states without a whole new agent. Meaning if I have agents <code>A</code>, <code>B</code>, <code>C</code> and <code>D</code>, and I want the flow to be <code>A</code> to both <code>B</code> and <code>C</code>, then the feed the result of both to <code>D</code>, I would in <strong>arkaine</strong> have many intermediate agents. <code>A</code> to <code>B</code> and <code>C</code> would be an agent <code>E</code>, then that agent <code>E</code> to <code>D</code> would be yet another agent <code>F</code>. All of these are reported to the user as possible agents, even though it makes no sense to ever expose <code>E</code> and <code>F</code> as their own things. This gets confusingly complex <em>fast</em>. Agent compositions should allow intermediate states / combinations without having intermediate transitions be standalone agents in terms of tooling.</p>
+</li>
+<li>
+<p>The context&rsquo;s data stores and artifact handling should be far better. Similarly compression techniques when serializing/storing contexts should be exercised to prevent the excessive repetitiveness of contexts.</p>
+</li>
+<li>
+<p>Do not assume local execution - agents should be able to communicate over any interface, thus allowing more easily set up distributed agents. Similarly embrace standards that have come out since such as MCP.</p>
+</li>
+<li>
+<p>Error message overhaul - try and figure out a way to express in a human readable error trace, without overloading the human for long, complex chains - what happened and where, while similarly expressing necessary information on the error.</p>
+</li>
+</ol>
+<p>I&rsquo;m sure I could come up with a whole host of other changes I&rsquo;d make, but these along would make for a powerful version 2.</p>
+<h1 id="but-will-i">&hellip;but will I?</h1>
+<p>I don&rsquo;t know. The uncertainty branches from two angles.</p>
+<p>Currently my focus is on income generation - for now, that&rsquo;s the startup <a href="https://hiredcoach.ai">HiredCoach</a>. In the future that may mean a job or other projects. <strong>arkaine</strong>, if I revisit it, will absolutely be a free open sourced framework, so working on it is essentially burning time that could be spent making money and finding a bit more financial stability in a very uncertain and unstable time.</p>
+<p>While I had fun building <strong>arkaine</strong>, I have to ask myself if I would truly enjoy doing a second version when tooling and frameworks have matured across the industry. This is an almost whimsical requirement - will I <em><strong>want</strong></em> to work long hours on a complicated project with no promise of anyone ever using it? I did this time. Maybe I will again. This desire of me can be, at times, mercurial.</p>
+</section>
+  <footer class="mt-12"><a href="/posts/">← All posts</a></footer>
+</article>
+
+  </main>
+
+  <footer class="opaco mx-auto flex h-[5rem] max-w-3xl items-center px-8 text-[0.9em] opacity-60">
+  <div class="mr-auto">
+    &copy; 2026
+    <a class="link" href="https://www.hlfshell.ai/">Keith Chester</a>
+  </div>
+</footer>
+  
+<div id="dark-mode-toggle-container" class="dark-mode-toggle-desktop">
+  <button
+    id="dark-mode-toggle-btn"
+    aria-label="Toggle dark mode"
+    class="dark-mode-btn"
+  >
+    <svg id="dark-mode-icon-sun" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+    <svg id="dark-mode-icon-moon" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+  </button>
+</div>
+
+
+<button
+  id="dark-mode-toggle-btn-mobile"
+  aria-label="Toggle dark mode"
+  class="dark-mode-btn-mobile"
+  style="display: none;"
+>
+  <svg id="dark-mode-icon-sun-mobile" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="5"></circle>
+    <line x1="12" y1="1" x2="12" y2="3"></line>
+    <line x1="12" y1="21" x2="12" y2="23"></line>
+    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+    <line x1="1" y1="12" x2="3" y2="12"></line>
+    <line x1="21" y1="12" x2="23" y2="12"></line>
+    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+  </svg>
+  <svg id="dark-mode-icon-moon-mobile" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+  </svg>
+</button>
+
+<script src="/dark-mode.min.b568a66b0d7c0efda3c292bc00af70bad247e2bb74ed44de8738b70e2fd14e98.js"></script>
+
+  <script>
+    function updateSelectedImage(src, thumbnail) {
+        const gallery = thumbnail.closest('.post');
+        const selectedImage = gallery.querySelector('.selected-image');
+        if (!selectedImage) return;
+        selectedImage.src = src;
+
+        
+        const thumbnails = gallery.querySelectorAll('.thumbnail-image');
+        thumbnails.forEach(img => img.classList.remove('selected-thumbnail'));
+
+        
+        thumbnail.classList.add('selected-thumbnail');
+    }
+
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.post').forEach(gallery => {
+            const firstThumbnail = gallery.querySelector('.thumbnail-image');
+            if (firstThumbnail) updateSelectedImage(firstThumbnail.src, firstThumbnail);
+        });
+    });
+</script>
+
+</body>
+
+</html>

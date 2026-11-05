@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<html class="not-ready text-base" style="--bg: "
+  lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, shrink-to-fit=no"
+  />
+
+  
+  <title>Google DeepMind&#39;s Grandmaster-Level Chess Without Search - hlfshell</title>
+
+  <link rel="canonical" href="https://www.hlfshell.ai/posts/deepmind-grandmaster-chess-without-search/" />
+  <meta name="keywords" content="article, ai, chess" />
+
+  
+  <meta name="theme-color" />
+
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  
+  
+  
+  <meta name="description" content="tl;dr
+Google DeepMind released a paper claiming that, without search, a transformer architecture can be utilized to achieve grandmaster level play in chess. But what does that mean? I&rsquo;m giving a paper club talk on the subject, so I decided to write up my own analysis of the paper.
+[Paper] | [Code] | [My Slides]
+
+Chess Without* Search
+This paper got a fair amount of press, but it seems that much of the discussion surrounding it is confused. This is partially due to the title of the paper, and partially due to the hype cycle press that surround AI research. It isn&rsquo;t a groundbreaking chess paper; but it is an interesting paper demonstrating capabilities of self-attention architectures and their ability to grasp complex domains." />
+  <meta name="author" content="Keith Chester" />
+  
+
+  
+  
+  
+  
+  
+  
+  
+  <link rel="preload stylesheet" as="style" href="https://www.hlfshell.ai/main.min.49015fcd024b0c5ec1aaa8a12d109cd8687a4d0c8c16e1005838383fadb28608.css" />
+
+  
+  <script
+    defer
+    src="https://www.hlfshell.ai/highlight.min.js"
+    onload="document.querySelectorAll('pre code:not([data-lang])').forEach((block) => hljs.highlightElement(block));"
+  ></script>
+  
+
+  
+  
+  
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/images/avatar.png" />
+  
+  
+
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/github.svg" />
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/rss.svg" />
+  
+  
+
+  
+  
+  <link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/katex.min.css"
+  integrity="sha384-lPx0C4zIUZLpveABMwOFcFeGZwsvKBJfhJ85FN1PYOV7xApBcFMhcAEMVKF8loOI"
+  crossorigin="anonymous"
+/>
+<script
+  defer
+  src="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/katex.min.js"
+  integrity="sha384-19KE2cFb3U+RUWmyhBz7aLOGDG8WrRC6hE3oY/HTZZlAAVWYTdmvLC//+TIV3zUx"
+  crossorigin="anonymous"
+></script>
+<script
+  defer
+  src="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/contrib/auto-render.min.js"
+  integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz"
+  crossorigin="anonymous"
+  onload="renderMathInElement(document.body);"
+></script>
+
+  
+  
+  
+
+  
+  <link rel="icon" href="https://www.hlfshell.ai/favicon.ico" />
+  <link rel="apple-touch-icon" href="https://www.hlfshell.ai/apple-touch-icon.png" />
+
+  
+  <meta name="generator" content="Hugo 0.166.0">
+
+  
+  
+
+  
+  
+  
+  
+  
+  <meta property="og:url" content="https://www.hlfshell.ai/posts/deepmind-grandmaster-chess-without-search/">
+	<meta property="og:site_name" content="hlfshell">
+	<meta property="og:title" content="Google DeepMind&#39;s Grandmaster-Level Chess Without Search">
+	<meta property="og:description" content="tl;dr Google DeepMind released a paper claiming that, without search, a transformer architecture can be utilized to achieve grandmaster level play in chess. But what does that mean? I’m giving a paper club talk on the subject, so I decided to write up my own analysis of the paper.
+[Paper] | [Code] | [My Slides]
+Chess Without* Search This paper got a fair amount of press, but it seems that much of the discussion surrounding it is confused. This is partially due to the title of the paper, and partially due to the hype cycle press that surround AI research. It isn’t a groundbreaking chess paper; but it is an interesting paper demonstrating capabilities of self-attention architectures and their ability to grasp complex domains.">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2024-08-12T09:30:00-07:00">
+		<meta property="article:modified_time" content="2024-08-12T09:30:00-07:00">
+		<meta property="article:tag" content="Articles">
+		<meta property="article:tag" content="Ai">
+		<meta property="article:tag" content="Chess">
+
+  
+  
+	<meta itemprop="name" content="Google DeepMind&#39;s Grandmaster-Level Chess Without Search">
+	<meta itemprop="description" content="tl;dr Google DeepMind released a paper claiming that, without search, a transformer architecture can be utilized to achieve grandmaster level play in chess. But what does that mean? I’m giving a paper club talk on the subject, so I decided to write up my own analysis of the paper.
+[Paper] | [Code] | [My Slides]
+Chess Without* Search This paper got a fair amount of press, but it seems that much of the discussion surrounding it is confused. This is partially due to the title of the paper, and partially due to the hype cycle press that surround AI research. It isn’t a groundbreaking chess paper; but it is an interesting paper demonstrating capabilities of self-attention architectures and their ability to grasp complex domains.">
+	<meta itemprop="datePublished" content="2024-08-12T09:30:00-07:00">
+	<meta itemprop="dateModified" content="2024-08-12T09:30:00-07:00">
+	<meta itemprop="wordCount" content="1388">
+	<meta itemprop="keywords" content="Articles,Ai,Chess">
+  
+  
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Google DeepMind&#39;s Grandmaster-Level Chess Without Search">
+	<meta name="twitter:description" content="tl;dr Google DeepMind released a paper claiming that, without search, a transformer architecture can be utilized to achieve grandmaster level play in chess. But what does that mean? I’m giving a paper club talk on the subject, so I decided to write up my own analysis of the paper.
+[Paper] | [Code] | [My Slides]
+Chess Without* Search This paper got a fair amount of press, but it seems that much of the discussion surrounding it is confused. This is partially due to the title of the paper, and partially due to the hype cycle press that surround AI research. It isn’t a groundbreaking chess paper; but it is an interesting paper demonstrating capabilities of self-attention architectures and their ability to grasp complex domains.">
+
+  
+  
+</head>
+
+
+<body class="text-black duration-200 ease-out dark:text-white">
+  <header class="mx-auto flex h-[5rem] max-w-5xl px-8 lg:justify-center">
+    <div class="relative z-50 mr-auto flex items-center">
+        <a class="-translate-x-[1px] -translate-y-[1px] text-2xl font-semibold" href="https://www.hlfshell.ai/">
+      <div class="text-center font-medium flex items-center justify-center" style="gap: 1.2rem;">
+                hlfshell
+        <img src="/images/avatar.png" alt="Keith Chester" class="rounded-full" style="display: inline; width:30px">
+            </div>
+        </a>
+    </div>
+
+    <button class="btn-menu relative z-50 -mr-8 flex h-[5rem] w-[5rem] shrink-0 cursor-pointer flex-col items-center justify-center gap-2.5 lg:hidden"
+        type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation"></button>
+
+    
+    <script>
+        
+        const htmlClass = document.documentElement.classList;
+        setTimeout(() => {
+            htmlClass.remove('not-ready');
+        }, 10);
+
+        
+        const btnMenu = document.querySelector('.btn-menu');
+        btnMenu.addEventListener('click', () => {
+            btnMenu.setAttribute('aria-expanded', htmlClass.toggle('open'));
+        });
+    </script>
+
+    <div id="site-navigation"
+        class="nav-wrapper fixed inset-x-0 top-full z-40 flex h-full select-none flex-col justify-center pb-16 duration-200 dark:bg-black lg:static lg:h-auto lg:flex-row lg:!bg-transparent lg:pb-0 lg:transition-none">
+        <div id="nav-bg" class="container mx-auto px-4">
+            <div id="nav-links" class="flex flex-col lg:flex-row justify-center items-center w-full">
+                <nav class="lg:flex lg:flex-row lg:items-center lg:space-x-6 w-full justify-center"
+                    style="padding-right: 15px;">
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal" href="/posts/">Posts</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal" href="/articles/">Articles</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal"
+                        href="/projects">Projects</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal"
+                        href="/talks">Talks</a>
+                </nav>
+            </div>
+
+            
+            <nav class="mt-12 flex justify-center space-x-10 lg:mt-0 lg:items-center lg:space-x-6">
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/email.png)" href="mailto:keith@hlfshell.ai" aria-label="Email">
+                </a>
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/discord.png)" href="https://discord.com/users/164461831182614528" aria-label="Discord">
+                </a>
+                
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/github.svg)"
+                    href="https://github.com/hlfshell"
+                    target="_blank" rel="me">
+                    github
+                </a>
+                
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/rss.svg)"
+                    href="https://www.hlfshell.ai/index.xml"
+                    target="_blank" rel="alternate">
+                    rss
+                </a>
+                
+            </nav>
+            
+        </div>
+    </div>
+</header>
+
+
+  <main
+    class="site-main prose prose-neutral relative mx-auto min-h-[calc(100%-10rem)] max-w-3xl px-8 pb-24 pt-16 dark:prose-invert">
+    
+<article class="post post-detail" data-post-url="/posts/deepmind-grandmaster-chess-without-search/" data-article="true">
+  <header class="mb-10">
+    <a class="article-label" href="/articles/">Article</a>
+    
+    <h1 class="my-0! pb-2.5">Google DeepMind&#39;s Grandmaster-Level Chess Without Search</h1>
+    <p class="text-sm opacity-60"><time datetime="2024-08-12T09:30:00-07:00">Aug 12, 2024</time> · Keith Chester</p>
+    
+<nav class="post-keywords not-prose" aria-label="Post keywords">
+  <a href="/tags/ai/" rel="tag">ai</a><a href="/tags/chess/" rel="tag">chess</a>
+</nav>
+
+
+  </header>
+  
+
+
+
+
+
+
+
+
+
+  <section class="post-content"><h1 id="tldr"><em>tl;dr</em></h1>
+<p><em>Google DeepMind released a paper claiming that, without search, a transformer architecture can be utilized to achieve grandmaster level play in chess. But what does that mean? I&rsquo;m giving a <a href="https://lu.ma/1ionnmtn">paper club</a> talk on the subject, so I decided to write up my own analysis of the paper.</em></p>
+<p>[<a href="https://arxiv.org/abs/2402.04494">Paper</a>] | [<a href="https://github.com/google-DeepMind/searchless_chess">Code</a>] | [<a href="https://docs.google.com/presentation/d/1gvmQo0pCujpqhTabphbI_a3-qk8o7xKXvQMUUovw6Ks/edit?usp=sharing">My Slides</a>]</p>
+<hr>
+<h1 id="chess-without-search">Chess Without* Search</h1>
+<p>This paper got a fair amount of press, but it seems that much of the discussion surrounding it is confused. This is partially due to the title of the paper, and partially due to the hype cycle press that surround AI research. It isn&rsquo;t a groundbreaking <em>chess</em> paper; but it <em>is</em> an interesting paper demonstrating capabilities of self-attention architectures and their ability to grasp complex domains.</p>
+<p>To be clear, the model does <em>not</em> understand any rules in chess, and would gleefully select an illegal move if not for human coded curated selection of moves.</p>
+<p>The model accepts a tokenized <a href="https://en.wikipedia.org/wiki/Forsyth%E2%80%93Edwards_Notation">FEN notation</a> of the current board state (<code>rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1</code> for the opening move of <code>e3</code>, for instance) and a given move; the model then predicts the action-value function (commonly referred to as <code>Q</code> in reinforcement learning) of that state and move within a a bin of values, ranged 0 to 1 (win percentage) with increments determined by the number of bins. 128 bins were used for most of the paper, save hyperparameter tests on the bin size itself. The bins are utilized as one-hot encoded values, wherein an <code>argmax</code> chooses the highest bin value as the predicted action-value of the given action in the given state.</p>
+<p>To build their dataset, they took 10 million games from <a href="https://lichess.org/">lichess</a>, extracting all board states from all of the games. They then take all possible legal moves from each state, then asked <a href="https://stockfishchess.org/download/">Stockfish</a> [<a href="https://en.wikipedia.org/wiki/Stockfish_(chess)">Wikipedia</a>] with a bounded time-limit (50ms) to evaluate the position, which is returned as a win percentage. The 10 million games, per board state, then per legal move, explode into a dataset of over 15 billion action-value pairs.</p>
+<p>To utilize the trained model for game play, it is presented the current state of the board and a given move <em>for each possible legal move</em>; the resulting associated <code>Q</code> value is predicted for each action-value pair, and finally the highest scoring predicted value move chosen.</p>
+<p>As quoted by the paper, <a href="https://en.wikipedia.org/wiki/Jos%C3%A9_Ra%C3%BAl_Capablanca">José Raúl Capablanca</a> once said, <em>“I see only one move ahead, but it is always the correct one&quot;</em>, a fitting description of the model&rsquo;s success. It has no concept the rules of chess, no ability to plan or contemplate its past moves, but instead just estimates <code>Q</code> values.</p>
+<h1 id="without-explicit-search">Without <em>Explicit</em> Search</h1>
+<p>I was excited when I originally heard of the paper. Search is crucial to performant reinforcement learning in complex domains. <a href="https://noambrown.github.io/">Noam Brown</a> (whom helped create a <a href="https://qz.com/907896/how-poker-playing-ai-libratus-is-learning-to-negotiate-better-than-any-human">superhuman poker model</a> and also a superb <a href="https://noambrown.github.io/papers/22-Science-Diplomacy-TR.pdf">human-level diplomancy AI</a>) gave an excellent break down of the effect of search on scaling in reinforcement learning in <a href="https://www.youtube.com/watch?v=ceCg90Q9N6Y">this podcast</a>. Proper human coded search (ie a well coded <a href="https://en.wikipedia.org/wiki/Monte_Carlo_tree_search">MCTS</a> or similar algorithm, combined with some heuristics to make the search more efficient where applicable) result in a dramatic increase in RL model performance, in line with orders of magnitude in both model size and training compute/data. Since scaling the model, training compute, and data is costly, search has allowed many of the the recent headline-grabbing achievements in RL to be possible.</p>
+<p>My initial naive excitement was around the idea that perhaps we have found that self-attention mechanisms have some property that allow them to surpass prior RL model stability; a breakthrough that would get around the requirement of search for these complex domains. This paper does nothing to upend that, however.</p>
+<p>While the paper is titled <em><strong>Without Search</strong></em>, the authors specifically utilize the term <em><strong>explicit</strong> search</em> within the paper. This distinction is important. Yes, the model is not performing a search during <em>inference</em> (though some might argue that limiting inference to only legal moves is, in itself, search), but search <em>was performed</em> to build the dataset itself. The paper&rsquo;s approach is an application of knowledge distillation [<a href="https://en.wikipedia.org/wiki/Knowledge_distillation">1</a>] [<a href="https://arxiv.org/abs/1503.02531">2</a>] (wherein a larger model is utilized to train a smaller model) of Stockfish&rsquo;s evaluation engine.</p>
+<p>Stockfish&rsquo;s engine built out a tree of possible moves, expanding each continuation for thousands if not millions of moves (a 4-core CPU performs about 5 million moves per second, so ~250k moves for our 50ms), then upon completion (or more realistically, the cutoff time of 50ms), evaluated the win probability score of a given position. This resulting number is what our target model focused on - nothing about chess. <em>(Ackshually, Stockfish outputs a score in <a href="https://en.wikipedia.org/wiki/Chess_piece_relative_value">centipawns</a> - hundredths of a pawn&rsquo;s value, which the authors convert to a win percentage with a standard formula below:)</em></p>
+<p>$$
+win \% = 0.5 \frac{2}{1 + e^{-0.00368208 \cdot centipawns}}
+$$</p>
+<h1 id="tradeoffs">Tradeoffs</h1>
+<p>Given the design choice of utilizing the model as a <code>Q</code> value approximator, we have some inherent problems with this approach where it can&rsquo;t deal with mechanics of the game or as a consequence of its utilization of distilling Stockfish.</p>
+<p>Since the model has no concept of how a position was reached (it has no memory or input of prior states), it doesn&rsquo;t understand, or can&rsquo;t detect, <a href="https://en.wikipedia.org/wiki/Threefold_repetition">three-fold repetition</a>. To combat this, the legal move list is coded to detect if three-fold repetition would be triggered by a move, and then set the corresponding win percentage to 50% rather than estimate it. This allows the model to draw if it is indeed the best move, but attempt to avoid it if it can&rsquo;t. There are positions, however, where it is difficult to avoid the repetition, and the model&rsquo;s inability to look ahead can rush it towards such a catastrophe. Castling and en passant - both moves that are also dependent on prior history of the game, are properly encoded into FEN notation and thus the model can handle this.</p>
+<p>The authors also noted a quirk in Stockfish evaluation that occasionally effected endgame performance. Typically Stockfish evaluates a position win percentage as a centipawn score, but if it detects a forced mate-in-<em>k</em>, it will instead output <em>k</em>. To adjust, the authors will set the action-value to the maximum output bin win percentage. If the position is strong enough such that multiple moves can lead to a checkmate, they are all evaluated in the same way, even if one move may be better than the other. Since the model has no history or ability to plan, it may move in odd ways, failing to complete a mate-in-<em>k</em> sequencing, instead jumping between multiple options. There may also be moves that are rated to be in the highest value bin as well, but does not lead to a guarenteed checkmate, which allows the opponent to escape their situation. The authors attempt to combat this by checking with Stockfish to compare moves in these situations, which <em>introduces search into the AI</em>.</p>
+<h1 id="what-can-we-learn-from-it">What can we learn from it?</h1>
+<p>The key take-away from this paper is not that we can build AI&rsquo;s that are absurdly strong at the game of chess - this has been well known for decades now. Instead, this paper suggests to us that modern self-attention mechanisms can serve as effective approximation functions for enormously complicated domains. We can possibly distill complex decision making processes of complex algorithms that take significant compute time into models whose inference time is flat. The success of this model - achieving a grandmaster rating (then confirming it by <a href="https://www.lesswrong.com/posts/PXRi9FMrJjyBcEA3r/skepticism-about-DeepMind-s-grandmaster-level-chess-without?commentId=obFzhmYpPsMKjmpxA">beating human grandmasters</a> and other strong players) - demonstrates that such approximations can be quite effective.</p>
+<p>Consider the benefits of the flat, linear inference time of the model. <em>(Yes, self-attention mechanisms represent quadratic time <code>O(n^2)</code>, but since the input in this application is always a fixed number of tokens, the resulting execution time is linear).</em> Stockfish computation time to evaluate positions vary based on the complexity of the board state and the size of the domain of legal moves as it branches out. The model instead takes a fixed amount of time to evaluate the board state. While this is not significant in this instance - the hard limit of 50ms of computation time for the Stockfish is too short to notice a true benefit in this regard - imagine such an evaluation function being performed on more complex, time and compute intensive domains.</p>
+</section>
+  <footer class="mt-12"><a href="/posts/">← All posts</a></footer>
+</article>
+
+  </main>
+
+  <footer class="opaco mx-auto flex h-[5rem] max-w-3xl items-center px-8 text-[0.9em] opacity-60">
+  <div class="mr-auto">
+    &copy; 2026
+    <a class="link" href="https://www.hlfshell.ai/">Keith Chester</a>
+  </div>
+</footer>
+  
+<div id="dark-mode-toggle-container" class="dark-mode-toggle-desktop">
+  <button
+    id="dark-mode-toggle-btn"
+    aria-label="Toggle dark mode"
+    class="dark-mode-btn"
+  >
+    <svg id="dark-mode-icon-sun" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+    <svg id="dark-mode-icon-moon" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+  </button>
+</div>
+
+
+<button
+  id="dark-mode-toggle-btn-mobile"
+  aria-label="Toggle dark mode"
+  class="dark-mode-btn-mobile"
+  style="display: none;"
+>
+  <svg id="dark-mode-icon-sun-mobile" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="5"></circle>
+    <line x1="12" y1="1" x2="12" y2="3"></line>
+    <line x1="12" y1="21" x2="12" y2="23"></line>
+    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+    <line x1="1" y1="12" x2="3" y2="12"></line>
+    <line x1="21" y1="12" x2="23" y2="12"></line>
+    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+  </svg>
+  <svg id="dark-mode-icon-moon-mobile" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+  </svg>
+</button>
+
+<script src="/dark-mode.min.b568a66b0d7c0efda3c292bc00af70bad247e2bb74ed44de8738b70e2fd14e98.js"></script>
+
+  <script>
+    function updateSelectedImage(src, thumbnail) {
+        const gallery = thumbnail.closest('.post');
+        const selectedImage = gallery.querySelector('.selected-image');
+        if (!selectedImage) return;
+        selectedImage.src = src;
+
+        
+        const thumbnails = gallery.querySelectorAll('.thumbnail-image');
+        thumbnails.forEach(img => img.classList.remove('selected-thumbnail'));
+
+        
+        thumbnail.classList.add('selected-thumbnail');
+    }
+
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.post').forEach(gallery => {
+            const firstThumbnail = gallery.querySelector('.thumbnail-image');
+            if (firstThumbnail) updateSelectedImage(firstThumbnail.src, firstThumbnail);
+        });
+    });
+</script>
+
+</body>
+
+</html>

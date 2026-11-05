@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<html class="not-ready text-base" style="--bg: "
+  lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, shrink-to-fit=no"
+  />
+
+  
+  <title>GRPO in DeepSeek-R1 - hlfshell</title>
+
+  <link rel="canonical" href="https://www.hlfshell.ai/posts/grpo/" />
+  <meta name="keywords" content="article, ai, deepseek, reinforcement learning" />
+
+  
+  <meta name="theme-color" />
+
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  
+  
+  
+  <meta name="description" content="tldr
+I recently gave a talk at the SDx paper club which I run on the paper DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning. I wanted to take a moment to blog out some of the talk, specifically how their reinforcement learning approach worked.
+
+
+
+
+
+
+The recording the day of failed, so this is a rerecording the next morning.
+
+
+
+Above is the talk (and here&rsquo;s the slides) I gave at an SDx paper club. I wanted to take a moment to blog out some of the talk:" />
+  <meta name="author" content="Keith Chester" />
+  
+
+  
+  
+  
+  
+  
+  
+  
+  <link rel="preload stylesheet" as="style" href="https://www.hlfshell.ai/main.min.49015fcd024b0c5ec1aaa8a12d109cd8687a4d0c8c16e1005838383fadb28608.css" />
+
+  
+  <script
+    defer
+    src="https://www.hlfshell.ai/highlight.min.js"
+    onload="document.querySelectorAll('pre code:not([data-lang])').forEach((block) => hljs.highlightElement(block));"
+  ></script>
+  
+
+  
+  
+  
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/images/avatar.png" />
+  
+  
+
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/github.svg" />
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/rss.svg" />
+  
+  
+
+  
+  
+  <link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/katex.min.css"
+  integrity="sha384-lPx0C4zIUZLpveABMwOFcFeGZwsvKBJfhJ85FN1PYOV7xApBcFMhcAEMVKF8loOI"
+  crossorigin="anonymous"
+/>
+<script
+  defer
+  src="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/katex.min.js"
+  integrity="sha384-19KE2cFb3U+RUWmyhBz7aLOGDG8WrRC6hE3oY/HTZZlAAVWYTdmvLC//+TIV3zUx"
+  crossorigin="anonymous"
+></script>
+<script
+  defer
+  src="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/contrib/auto-render.min.js"
+  integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz"
+  crossorigin="anonymous"
+  onload="renderMathInElement(document.body);"
+></script>
+
+  
+  
+  
+
+  
+  <link rel="icon" href="https://www.hlfshell.ai/favicon.ico" />
+  <link rel="apple-touch-icon" href="https://www.hlfshell.ai/apple-touch-icon.png" />
+
+  
+  <meta name="generator" content="Hugo 0.166.0">
+
+  
+  
+
+  
+  
+  
+  
+  
+  <meta property="og:url" content="https://www.hlfshell.ai/posts/grpo/">
+	<meta property="og:site_name" content="hlfshell">
+	<meta property="og:title" content="GRPO in DeepSeek-R1">
+	<meta property="og:description" content="tldr I recently gave a talk at the SDx paper club which I run on the paper DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning. I wanted to take a moment to blog out some of the talk, specifically how their reinforcement learning approach worked.
+The recording the day of failed, so this is a rerecording the next morning. Above is the talk (and here’s the slides) I gave at an SDx paper club. I wanted to take a moment to blog out some of the talk:">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2025-03-14T13:38:00-07:00">
+		<meta property="article:modified_time" content="2025-03-14T13:38:00-07:00">
+		<meta property="article:tag" content="Articles">
+		<meta property="article:tag" content="Ai">
+		<meta property="article:tag" content="Deepseek">
+		<meta property="article:tag" content="Reinforcement Learning">
+
+  
+  
+	<meta itemprop="name" content="GRPO in DeepSeek-R1">
+	<meta itemprop="description" content="tldr I recently gave a talk at the SDx paper club which I run on the paper DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning. I wanted to take a moment to blog out some of the talk, specifically how their reinforcement learning approach worked.
+The recording the day of failed, so this is a rerecording the next morning. Above is the talk (and here’s the slides) I gave at an SDx paper club. I wanted to take a moment to blog out some of the talk:">
+	<meta itemprop="datePublished" content="2025-03-14T13:38:00-07:00">
+	<meta itemprop="dateModified" content="2025-03-14T13:38:00-07:00">
+	<meta itemprop="wordCount" content="1061">
+	<meta itemprop="keywords" content="Articles,Ai,Deepseek,Reinforcement Learning">
+  
+  
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="GRPO in DeepSeek-R1">
+	<meta name="twitter:description" content="tldr I recently gave a talk at the SDx paper club which I run on the paper DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning. I wanted to take a moment to blog out some of the talk, specifically how their reinforcement learning approach worked.
+The recording the day of failed, so this is a rerecording the next morning. Above is the talk (and here’s the slides) I gave at an SDx paper club. I wanted to take a moment to blog out some of the talk:">
+
+  
+  
+</head>
+
+
+<body class="text-black duration-200 ease-out dark:text-white">
+  <header class="mx-auto flex h-[5rem] max-w-5xl px-8 lg:justify-center">
+    <div class="relative z-50 mr-auto flex items-center">
+        <a class="-translate-x-[1px] -translate-y-[1px] text-2xl font-semibold" href="https://www.hlfshell.ai/">
+      <div class="text-center font-medium flex items-center justify-center" style="gap: 1.2rem;">
+                hlfshell
+        <img src="/images/avatar.png" alt="Keith Chester" class="rounded-full" style="display: inline; width:30px">
+            </div>
+        </a>
+    </div>
+
+    <button class="btn-menu relative z-50 -mr-8 flex h-[5rem] w-[5rem] shrink-0 cursor-pointer flex-col items-center justify-center gap-2.5 lg:hidden"
+        type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation"></button>
+
+    
+    <script>
+        
+        const htmlClass = document.documentElement.classList;
+        setTimeout(() => {
+            htmlClass.remove('not-ready');
+        }, 10);
+
+        
+        const btnMenu = document.querySelector('.btn-menu');
+        btnMenu.addEventListener('click', () => {
+            btnMenu.setAttribute('aria-expanded', htmlClass.toggle('open'));
+        });
+    </script>
+
+    <div id="site-navigation"
+        class="nav-wrapper fixed inset-x-0 top-full z-40 flex h-full select-none flex-col justify-center pb-16 duration-200 dark:bg-black lg:static lg:h-auto lg:flex-row lg:!bg-transparent lg:pb-0 lg:transition-none">
+        <div id="nav-bg" class="container mx-auto px-4">
+            <div id="nav-links" class="flex flex-col lg:flex-row justify-center items-center w-full">
+                <nav class="lg:flex lg:flex-row lg:items-center lg:space-x-6 w-full justify-center"
+                    style="padding-right: 15px;">
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal" href="/posts/">Posts</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal" href="/articles/">Articles</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal"
+                        href="/projects">Projects</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal"
+                        href="/talks">Talks</a>
+                </nav>
+            </div>
+
+            
+            <nav class="mt-12 flex justify-center space-x-10 lg:mt-0 lg:items-center lg:space-x-6">
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/email.png)" href="mailto:keith@hlfshell.ai" aria-label="Email">
+                </a>
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/discord.png)" href="https://discord.com/users/164461831182614528" aria-label="Discord">
+                </a>
+                
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/github.svg)"
+                    href="https://github.com/hlfshell"
+                    target="_blank" rel="me">
+                    github
+                </a>
+                
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/rss.svg)"
+                    href="https://www.hlfshell.ai/index.xml"
+                    target="_blank" rel="alternate">
+                    rss
+                </a>
+                
+            </nav>
+            
+        </div>
+    </div>
+</header>
+
+
+  <main
+    class="site-main prose prose-neutral relative mx-auto min-h-[calc(100%-10rem)] max-w-3xl px-8 pb-24 pt-16 dark:prose-invert">
+    
+<article class="post post-detail" data-post-url="/posts/grpo/" data-article="true">
+  <header class="mb-10">
+    <a class="article-label" href="/articles/">Article</a>
+    
+    <h1 class="my-0! pb-2.5">GRPO in DeepSeek-R1</h1>
+    <p class="text-sm opacity-60"><time datetime="2025-03-14T13:38:00-07:00">Mar 14, 2025</time> · Keith Chester</p>
+    
+<nav class="post-keywords not-prose" aria-label="Post keywords">
+  <a href="/tags/ai/" rel="tag">ai</a><a href="/tags/deepseek/" rel="tag">deepseek</a><a href="/tags/reinforcement-learning/" rel="tag">reinforcement learning</a>
+</nav>
+
+
+  </header>
+  
+
+
+
+
+
+
+
+
+
+  <section class="post-content"><h1 id="tldr"><em><strong>tldr</strong></em></h1>
+<p><em>I recently gave a talk at the <a href="https://sdx.community">SDx</a> paper club which I run on the paper <a href="https://arxiv.org/abs/2501.12948">DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning</a>. I wanted to take a moment to blog out some of the talk, specifically how their reinforcement learning approach worked.</em></p>
+<hr>
+
+<center>
+<iframe width="480" height="270" class="rounded-xl" src="https://www.youtube.com/embed/03VmmDJV8sM?autoplay=0"
+    frameborder="0"
+    allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowfullscreen>
+</iframe>
+<br/>
+<i>The recording the day of failed, so this is a rerecording the next morning.</i>
+</center>
+
+<hr>
+<p>Above is the talk (and <a href="https://docs.google.com/presentation/d/1qcb9x68nbZ6ZNyA2UH39X_Yvkd1Ahr8Ou2jZY9COQ2o/edit?usp=sharing">here&rsquo;s the slides</a>) I gave at an <a href="https://sdx.community">SDx</a> paper club. I wanted to take a moment to blog out some of the talk:</p>
+<h1 id="grpo">GRPO</h1>
+<p>The models created in the paper both utilized <strong>GRPO</strong> (<strong>G</strong>roup <strong>R</strong>elative <strong>P</strong>olicy <strong>O</strong>ptimization - more on that in a bit). This replaces the traditional <a href="/posts/ppo-pick-and-place/"><strong>PPO</strong></a> (<strong>P</strong>roximal <strong>P</strong>olicy <strong>O</strong>ptimization) used traditionally in <strong>RLHF</strong> (<strong>R</strong>einforcement <strong>L</strong>earning from <strong>H</strong>uman <strong>F</strong>eedback), like <a href="https://arxiv.org/pdf/2305.18290"><strong>DPO</strong></a> (<strong>D</strong>irect <strong>P</strong>olicy <strong>O</strong>ptimization) or its offshoots which favor a direct reward model instead of a learned one.</p>
+<p>The workflow, boiled down as simple as possible, is to:</p>
+<ol>
+<li>Feed a training prompt into the model for <code>G</code> separate responses (remember the model is stochastic).</li>
+<li>Rate each of the produced responses on accuracy (did it answer correctly with reasoning steps) and format (did it reply using the <code>&lt;think&gt;</code> and <code>&lt;answer&gt;</code> tags).</li>
+<li>Calculate the loss via the <strong>GRPO</strong> objective function.</li>
+</ol>
+<p><img src="/images/grpo/grpo_workflow.png" alt="GRPO Workflow"></p>
+<p>Let&rsquo;s breakdown <strong>GRPO</strong> function itself in more detail. First, the eye glazing blob of math straight from the paper:</p>
+<p><img src="/images/grpo/grpo_0.png" alt="GRPO 0"></p>
+<p>Stephen Hawking once quipped that his editor for <em>A Brief History of Time</em> demanded he remove as many equations as possible because&hellip;</p>
+<blockquote>
+<p>[they] told me that each equation I included in the book would halve the sales.</p>
+</blockquote>
+<p>With the large dump of math symbols above, I wouldn&rsquo;t blame you if you have trouble taking it all in at once. Don&rsquo;t worry, I&rsquo;ll break it down piece by piece. Let&rsquo;s start with the first part; the definition of our objective function for GRPO:</p>
+<p><img src="/images/grpo/grpo_1.png" alt="GRPO 1"></p>
+<p><code>J</code> is a common notation for an objective function - in reinforcement learning it&rsquo;s what we hope to optimize for. The higher, the better (reinforcement learning is focused on reward, whereas deep learning is focused on loss/error; you can easily swap the two out in your mental models, just remember you&rsquo;re maximizing or minimizing when appropriate). <code>θ</code> is a common notation of the parameters of our model (the weights for us). <code>E</code> is the expectation operator, which is just a fancy way of saying &ldquo;take the average over many iteratons&rdquo;. The <code>~</code> is a common notation for sampling from a distribution (remember that our model is stochastic, so it is a distribution). <code>{</code> and <code>}</code> are common notation for a set of items - a collection of sorts. <code>o</code> is our output of the model, and <code>π</code> is a common notation in reforcement learning for the policy being executed.</p>
+<p>With this in mind, taken straight from my slides:</p>
+<p><img src="/images/grpo/grpo_2.png" alt="GRPO 2"></p>
+<p>So, all together, this says: <strong><span style="color: pink;">Sample a query from a collection of prompts </span><span style="color: red;">creating</span> <span style="color: green;">a set of G outputs</span> using the <span style="color: red;">reference policy</span> then <span style="color: gold;">take the average of its scores over many iterations to</span> <span style="color: blue;">iteratively improve our weights</span></strong>.</p>
+<p>The next bit is just a further definition of our objective function:</p>
+<p>$$\frac{1}{G} \sum_{i=1}^G \min \left(\frac{\pi_\theta(o_i|q)}{\pi_{\theta_{old}}(o_i|q)} A_i, \text{clip} \left(\frac{\pi_\theta(o_i|q)}{\pi_{\theta_{old}}(o_i|q)}, 1-\epsilon, 1+\epsilon \right) A_i \right) - \beta D_{KL}(\pi_\theta || \pi_{ref})$$</p>
+<p>Wherever we see a <code>Σ</code> in an equation for a set series size then immediately divided by the series size, as we do with <code>G</code> here, you can just read this as &ldquo;take the average of the series&rdquo;. <code>min</code> is self explanatory - take the minimum of the values contained within once calculated. <code>clip</code>, the fraction of <code>π</code>&rsquo;s, and, <code>A</code> are all holdovers from PPO, requiring some background, so let&rsquo;s talk about that for a second.</p>
+<p>One of the key ideas of PPO was a methodology to deal with updating the policy during learning while preventing large updates to the policy. This can be a huge problem when training complex policy models. To do this, the clipping function was utilized to limit the size of the update and discourage big changes, typically to either some calculated value and <code>1 ± ε</code> (typically some small value like 0.2, but it&rsquo;s a hyperparameter so it cna be adjusted).</p>
+<p>But what about the ratio of <code>π</code>&rsquo;s? This is a comparison of probabilities - essentially the ratio of probability that the action would occur in the new policy over the probability that the action would occur in the reference policy. This creates a sort of scalar that adjusts the update based on how likely (and thus how important) a given action is to either policy, so improbably rare actions are given less weight.</p>
+<p>Finally, the <code>A</code> is <strong>advantage</strong>. In PPO, we define advantage as:</p>
+<p>$$A = \frac{Q_{\pi(s,a)}}{V(s)} $$</p>
+<p>&hellip;this takes a bit more explaining and reinforcement learning background, but is actually pretty simple. <code>Q</code> in RL means the reward for an action <code>a</code> taken in a given state <code>s</code>, and <code>V</code> is the value function, or how good the given state is <em>expected</em> to be. Or, in other words - how much reward did we score compared to the average reward we would expect to get from that state. Thus advantage can simply be summed to be <strong>how much better did we do compared to the average</strong>.</p>
+<p>In GRPO, there&rsquo;s no critic model judging the quality of state&rsquo;s to calculate <code>V</code> (again, check out my prior writings on PPO <a href="/posts/ppo-pick-and-place/">here</a> and <a href="/posts/gamengen/#ppo-briefly">here</a> for a better dive into PPO). We want advantage to still be defined as the improvement over the average, so we change the definition of <code>A</code> a bit to fit our GRPO flow:</p>
+<p>$$A_i = \frac{r_i - mean({r_1, r_2, &hellip; r_G})}{std({r_1, r_2, &hellip; r_G})}$$</p>
+<p>Finally, at the end is <a href="https://en.wikipedia.org/wiki/Kullback%E2%80%93Leibler_divergence">KL Divergence</a>, a common addition in many objective/loss functions. It acts a measure of how different two distributions are from each other. By subtracting it from the objective function at the end, we are <em>further</em> discouraging large updates to our policy, ensuring that we don&rsquo;t deviate too much from our reference policy on any individual training step.</p>
+<p>So, combining it all together:</p>
+<p><img src="/images/grpo/grpo_3.png" alt="GRPO 3"></p>
+<p><strong>Update the <span style="color: magenta;">strategy</span> based on <span style="color: red;">how much better an action performed compared to the average (advantage</span>). However, it only makes <span style="color: green;">small, careful adjustments</span> (<span style="color: green;">trust region</span>) by clipping the size of the update and <span style="color: orange;">discouraging big changes</span> (<span style="color: orange;">KL divergence</span>), then averages these <span style="color: gold;">adjustments over multiple experiences to find the best overall improvement.</span></strong></p>
+<p>So there you have it - GRPO in a nutshell.</p>
+</section>
+  <footer class="mt-12"><a href="/posts/">← All posts</a></footer>
+</article>
+
+  </main>
+
+  <footer class="opaco mx-auto flex h-[5rem] max-w-3xl items-center px-8 text-[0.9em] opacity-60">
+  <div class="mr-auto">
+    &copy; 2026
+    <a class="link" href="https://www.hlfshell.ai/">Keith Chester</a>
+  </div>
+</footer>
+  
+<div id="dark-mode-toggle-container" class="dark-mode-toggle-desktop">
+  <button
+    id="dark-mode-toggle-btn"
+    aria-label="Toggle dark mode"
+    class="dark-mode-btn"
+  >
+    <svg id="dark-mode-icon-sun" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+    <svg id="dark-mode-icon-moon" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+  </button>
+</div>
+
+
+<button
+  id="dark-mode-toggle-btn-mobile"
+  aria-label="Toggle dark mode"
+  class="dark-mode-btn-mobile"
+  style="display: none;"
+>
+  <svg id="dark-mode-icon-sun-mobile" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="5"></circle>
+    <line x1="12" y1="1" x2="12" y2="3"></line>
+    <line x1="12" y1="21" x2="12" y2="23"></line>
+    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+    <line x1="1" y1="12" x2="3" y2="12"></line>
+    <line x1="21" y1="12" x2="23" y2="12"></line>
+    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+  </svg>
+  <svg id="dark-mode-icon-moon-mobile" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+  </svg>
+</button>
+
+<script src="/dark-mode.min.b568a66b0d7c0efda3c292bc00af70bad247e2bb74ed44de8738b70e2fd14e98.js"></script>
+
+  <script>
+    function updateSelectedImage(src, thumbnail) {
+        const gallery = thumbnail.closest('.post');
+        const selectedImage = gallery.querySelector('.selected-image');
+        if (!selectedImage) return;
+        selectedImage.src = src;
+
+        
+        const thumbnails = gallery.querySelectorAll('.thumbnail-image');
+        thumbnails.forEach(img => img.classList.remove('selected-thumbnail'));
+
+        
+        thumbnail.classList.add('selected-thumbnail');
+    }
+
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.post').forEach(gallery => {
+            const firstThumbnail = gallery.querySelector('.thumbnail-image');
+            if (firstThumbnail) updateSelectedImage(firstThumbnail.src, firstThumbnail);
+        });
+    });
+</script>
+
+</body>
+
+</html>

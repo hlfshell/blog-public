@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<html class="not-ready text-base" style="--bg: "
+  lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, shrink-to-fit=no"
+  />
+
+  
+  <title>justfiles can feel magical - hlfshell</title>
+
+  <link rel="canonical" href="https://www.hlfshell.ai/posts/justfiles/" />
+  <meta name="keywords" content="article, tools, hiredcoach" />
+
+  
+  <meta name="theme-color" />
+
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  
+  
+  
+  <meta name="description" content="I&rsquo;ve long been a fan of task runners within projects - I find they&rsquo;re practically required once you have a project or group operating beyond a certain level of complexity. There are just too many one liner terminal commands to memorize, too many differing syntaxes across dozens of tools operating across different stacks&hellip; it&rsquo;s madness.
+Typically engineers (at least the ones that eventually give up on the muscle memory approach) combat it with either a host of bash scripts or Makefiles through tons of .phony targets. Makefiles can be a bit obtuse in applications not actively using it for C/C&#43;&#43; management, and bash scripts can end up nightmarish in complexity and maintainability. Similarly there&rsquo;s a lot of work to just get to the level of UI completeness that we are used to in our tools." />
+  <meta name="author" content="Keith Chester" />
+  
+
+  
+  
+  
+  
+  
+  
+  
+  <link rel="preload stylesheet" as="style" href="https://www.hlfshell.ai/main.min.49015fcd024b0c5ec1aaa8a12d109cd8687a4d0c8c16e1005838383fadb28608.css" />
+
+  
+  <script
+    defer
+    src="https://www.hlfshell.ai/highlight.min.js"
+    onload="document.querySelectorAll('pre code:not([data-lang])').forEach((block) => hljs.highlightElement(block));"
+  ></script>
+  
+
+  
+  
+  
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/images/avatar.png" />
+  
+  
+
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/github.svg" />
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/rss.svg" />
+  
+  
+
+  
+  
+  <link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/katex.min.css"
+  integrity="sha384-lPx0C4zIUZLpveABMwOFcFeGZwsvKBJfhJ85FN1PYOV7xApBcFMhcAEMVKF8loOI"
+  crossorigin="anonymous"
+/>
+<script
+  defer
+  src="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/katex.min.js"
+  integrity="sha384-19KE2cFb3U+RUWmyhBz7aLOGDG8WrRC6hE3oY/HTZZlAAVWYTdmvLC//+TIV3zUx"
+  crossorigin="anonymous"
+></script>
+<script
+  defer
+  src="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/contrib/auto-render.min.js"
+  integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz"
+  crossorigin="anonymous"
+  onload="renderMathInElement(document.body);"
+></script>
+
+  
+  
+  
+
+  
+  <link rel="icon" href="https://www.hlfshell.ai/favicon.ico" />
+  <link rel="apple-touch-icon" href="https://www.hlfshell.ai/apple-touch-icon.png" />
+
+  
+  <meta name="generator" content="Hugo 0.166.0">
+
+  
+  
+
+  
+  
+  
+  
+  
+  <meta property="og:url" content="https://www.hlfshell.ai/posts/justfiles/">
+	<meta property="og:site_name" content="hlfshell">
+	<meta property="og:title" content="justfiles can feel magical">
+	<meta property="og:description" content="I’ve long been a fan of task runners within projects - I find they’re practically required once you have a project or group operating beyond a certain level of complexity. There are just too many one liner terminal commands to memorize, too many differing syntaxes across dozens of tools operating across different stacks… it’s madness.
+Typically engineers (at least the ones that eventually give up on the muscle memory approach) combat it with either a host of bash scripts or Makefiles through tons of .phony targets. Makefiles can be a bit obtuse in applications not actively using it for C/C&#43;&#43; management, and bash scripts can end up nightmarish in complexity and maintainability. Similarly there’s a lot of work to just get to the level of UI completeness that we are used to in our tools.">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2025-11-18T10:09:31-07:00">
+		<meta property="article:modified_time" content="2025-11-18T10:09:31-07:00">
+		<meta property="article:tag" content="Articles">
+		<meta property="article:tag" content="Tools">
+		<meta property="article:tag" content="Hiredcoach">
+
+  
+  
+	<meta itemprop="name" content="justfiles can feel magical">
+	<meta itemprop="description" content="I’ve long been a fan of task runners within projects - I find they’re practically required once you have a project or group operating beyond a certain level of complexity. There are just too many one liner terminal commands to memorize, too many differing syntaxes across dozens of tools operating across different stacks… it’s madness.
+Typically engineers (at least the ones that eventually give up on the muscle memory approach) combat it with either a host of bash scripts or Makefiles through tons of .phony targets. Makefiles can be a bit obtuse in applications not actively using it for C/C&#43;&#43; management, and bash scripts can end up nightmarish in complexity and maintainability. Similarly there’s a lot of work to just get to the level of UI completeness that we are used to in our tools.">
+	<meta itemprop="datePublished" content="2025-11-18T10:09:31-07:00">
+	<meta itemprop="dateModified" content="2025-11-18T10:09:31-07:00">
+	<meta itemprop="wordCount" content="898">
+	<meta itemprop="keywords" content="Articles,Tools,Hiredcoach">
+  
+  
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="justfiles can feel magical">
+	<meta name="twitter:description" content="I’ve long been a fan of task runners within projects - I find they’re practically required once you have a project or group operating beyond a certain level of complexity. There are just too many one liner terminal commands to memorize, too many differing syntaxes across dozens of tools operating across different stacks… it’s madness.
+Typically engineers (at least the ones that eventually give up on the muscle memory approach) combat it with either a host of bash scripts or Makefiles through tons of .phony targets. Makefiles can be a bit obtuse in applications not actively using it for C/C&#43;&#43; management, and bash scripts can end up nightmarish in complexity and maintainability. Similarly there’s a lot of work to just get to the level of UI completeness that we are used to in our tools.">
+
+  
+  
+</head>
+
+
+<body class="text-black duration-200 ease-out dark:text-white">
+  <header class="mx-auto flex h-[5rem] max-w-5xl px-8 lg:justify-center">
+    <div class="relative z-50 mr-auto flex items-center">
+        <a class="-translate-x-[1px] -translate-y-[1px] text-2xl font-semibold" href="https://www.hlfshell.ai/">
+      <div class="text-center font-medium flex items-center justify-center" style="gap: 1.2rem;">
+                hlfshell
+        <img src="/images/avatar.png" alt="Keith Chester" class="rounded-full" style="display: inline; width:30px">
+            </div>
+        </a>
+    </div>
+
+    <button class="btn-menu relative z-50 -mr-8 flex h-[5rem] w-[5rem] shrink-0 cursor-pointer flex-col items-center justify-center gap-2.5 lg:hidden"
+        type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation"></button>
+
+    
+    <script>
+        
+        const htmlClass = document.documentElement.classList;
+        setTimeout(() => {
+            htmlClass.remove('not-ready');
+        }, 10);
+
+        
+        const btnMenu = document.querySelector('.btn-menu');
+        btnMenu.addEventListener('click', () => {
+            btnMenu.setAttribute('aria-expanded', htmlClass.toggle('open'));
+        });
+    </script>
+
+    <div id="site-navigation"
+        class="nav-wrapper fixed inset-x-0 top-full z-40 flex h-full select-none flex-col justify-center pb-16 duration-200 dark:bg-black lg:static lg:h-auto lg:flex-row lg:!bg-transparent lg:pb-0 lg:transition-none">
+        <div id="nav-bg" class="container mx-auto px-4">
+            <div id="nav-links" class="flex flex-col lg:flex-row justify-center items-center w-full">
+                <nav class="lg:flex lg:flex-row lg:items-center lg:space-x-6 w-full justify-center"
+                    style="padding-right: 15px;">
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal" href="/posts/">Posts</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal" href="/articles/">Articles</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal"
+                        href="/projects">Projects</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal"
+                        href="/talks">Talks</a>
+                </nav>
+            </div>
+
+            
+            <nav class="mt-12 flex justify-center space-x-10 lg:mt-0 lg:items-center lg:space-x-6">
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/email.png)" href="mailto:keith@hlfshell.ai" aria-label="Email">
+                </a>
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/discord.png)" href="https://discord.com/users/164461831182614528" aria-label="Discord">
+                </a>
+                
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/github.svg)"
+                    href="https://github.com/hlfshell"
+                    target="_blank" rel="me">
+                    github
+                </a>
+                
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/rss.svg)"
+                    href="https://www.hlfshell.ai/index.xml"
+                    target="_blank" rel="alternate">
+                    rss
+                </a>
+                
+            </nav>
+            
+        </div>
+    </div>
+</header>
+
+
+  <main
+    class="site-main prose prose-neutral relative mx-auto min-h-[calc(100%-10rem)] max-w-3xl px-8 pb-24 pt-16 dark:prose-invert">
+    
+<article class="post post-detail" data-post-url="/posts/justfiles/" data-article="true">
+  <header class="mb-10">
+    <a class="article-label" href="/articles/">Article</a>
+    
+    <h1 class="my-0! pb-2.5">justfiles can feel magical</h1>
+    <p class="text-sm opacity-60"><time datetime="2025-11-18T10:09:31-07:00">Nov 18, 2025</time> · Keith Chester</p>
+    
+<nav class="post-keywords not-prose" aria-label="Post keywords">
+  <a href="/tags/tools/" rel="tag">tools</a><a href="/tags/hiredcoach/" rel="tag">hiredcoach</a>
+</nav>
+
+
+  </header>
+  
+
+
+
+
+
+
+
+
+
+  <section class="post-content"><p>I&rsquo;ve long been a fan of task runners within projects - I find they&rsquo;re practically required once you have a project or group operating beyond a certain level of complexity. There are just too many one liner terminal commands to memorize, too many differing syntaxes across dozens of tools operating across different stacks&hellip; it&rsquo;s madness.</p>
+<p>Typically engineers (at least the ones that eventually give up on the muscle memory approach) combat it with either a host of bash scripts or Makefiles through tons of <code>.phony</code> targets. Makefiles can be a bit obtuse in applications not actively using it for C/C++ management, and bash scripts can end up nightmarish in complexity and maintainability. Similarly there&rsquo;s a lot of work to just get to the level of UI completeness that we are used to in our tools.</p>
+<p>Enter <a href="https://github.com/casey/just">just</a>. Not only does it provide a sane interface, it supports multiple languages as a task runner. I&rsquo;ve highly recommended it to a lot of developers and have begun getting several of them to absolutely adore how many things can be controlled by one syntaxically simple terminal command. Nesting them with justfile mods have made complex command structures intuitively simple.</p>
+<p>In one of my latest contracts, I wowed a co-dev by having <code>just ship</code> grab the current git tag, build the app, build the dockerfile, publish it under the git tag to the container repository, then appropriately update the <code>fly.toml</code> and use <code>flyctl</code> (<a href="https://fly.io">fly.io</a>) to deploy it for you.</p>
+<p>I thought it&rsquo;d be neat to share some of my <code>justfile</code> setup for <a href="https://hiredcoach.ai">HiredCoach</a> atm. I have a main <code>justfile</code> that basically directs you to a submodule, each of which is stored at <code>justfiles/&lt;module&gt;.just</code></p>
+<pre tabindex="0"><code>[main](๑•ᴗ•)⊃━~━☆ﾟ&gt; just
+
+🚀 HiredCoach Dev Tools
+========================
+
+📦 dev      - Local dev tools &amp; local service runtime
+🔧 setup    - Install deps, verify tooling
+🐋 deploy   - Build/publish Docker images
+⚙️ config   - Push/Pull env config to GCS
+🧪 test     - Run pytest
+🏗️ infra    - Pulumi infra operations
+
+Examples:
+  just dev run
+  just setup install
+  just deploy build
+  just infra app-up STACK=dev
+  just config get ENV=dev
+
+Run &#39;just --list&#39; to see all modules and recipes.
+</code></pre><p>Each module represents either complex interactions or the most common reasons I&rsquo;m interacting with the codebase on a given day.</p>
+<p>To deploy I just need to tag a release <code>1.x.x</code> and use <code>just deploy publish 1.x.x</code> to build the application and the docker image, finally uploading the docker image.</p>
+<pre tabindex="0"><code>[main](๑•ᴗ•)⊃━~━☆ﾟ&gt; just deploy
+🐋 Deploy Module
+================
+  🔨 build           - Build Docker image (uses git tag or latest)
+  🔄 rebuild         - Remove image then build
+  📤 publish TAG     - Tag and push to Artifact Registry
+  🏃 run-docker      - Run local container
+  🗑️ docker-clean    - Remove local image
+  🚢 ship ENV TAG    - Update image tag and deploy to environment (ENV=dev|prod)
+[main](๑•ᴗ•)⊃━~━☆ﾟ&gt;
+</code></pre><p>I am using <a href="https://www.pulumi.com/">Pulumi</a> to build out my <a href="https://en.wikipedia.org/wiki/Infrastructure_as_code">infrastructure as code</a> setup, enjoying Pulumi&rsquo;s quasi-<a href="https://en.wikipedia.org/wiki/Imperative_programming">imperative</a> design on top of Terraform&rsquo;s <a href="https://en.wikipedia.org/wiki/Declarative_programming">declarative</a> approach. Common ways to control the infrastructure - like bringing dev down when I&rsquo;m not utilizing it to save money, or controlling core platform or application specific infrastructure components are covered and don&rsquo;t take much mental bandwidth now.</p>
+<pre tabindex="0"><code>[feature/job_searcher !?   ](๑•ᴗ•)⊃━~━☆ﾟ&gt; just infra
+🏗️   Infra Module
+================
+  🔧 infra-init                    - Initialize GCP credentials (first time setup)
+  👀 platform-preview STACK=dev    - Preview platform changes (STACK required: dev|prod)
+  🚀 platform-up STACK=dev         - Apply platform changes (STACK required: dev|prod)
+  👀 app-preview STACK=dev         - Preview app changes (STACK required: dev|prod)
+  🚀 app-up STACK=dev              - Apply app changes (STACK required: dev|prod)
+  🔼 dev-up                        - Scale dev API/worker to 1
+  🔽 dev-down                      - Scale dev API/worker to 0
+  🔄 redeploy STACK=dev TYPE=all   - Force redeploy services (STACK required: dev|prod)
+  📊 status STACK=dev              - Show service status (STACK required: dev|prod)
+  🧾 stack-outputs STACK=dev       - Show stack outputs (STACK required: dev|prod)
+
+🔐 Requires:
+  - GCP credentials (run &#39;just infra infra-init&#39; if missing)
+</code></pre><p>HiredCoach on startup pulls down the latest configuration for its environment from its object store. I don&rsquo;t just want to replace the file when I update a configuration - I want to track its versioning too!</p>
+<pre tabindex="0"><code>⚙️   Config Module
+================
+  📥 get ENV          - Download active config.yml from GCS
+  📤 set ENV FILE     - Upload file as active config (archives old)
+  🔄 swap ENV VERSION - Swap to a specific historical version
+  ⏮️ rollback ENV     - Roll back to previous version
+  📋 list ENV         - List available versions
+
+Examples:
+  just config get ENV=dev
+  just config set ENV=prod FILE=env/prod.yml
+  just config rollback ENV=prod
+</code></pre><p>Here I can request a given environment&rsquo;s config file, set a new one, or rollback to one. When it uploads a new one, the same command goes ahead and marks the timestamp as the filename, uploading the file again under the new key. This way I can track when different configs became uploaded, and I can use the <code>swap</code> command to swap the environment back to an older version. This would normally take 8-9 commands or could be one of 50 randomly named scripts, but instead it&rsquo;s natural for me to type <code>just</code> and work my way to the action I wanted to take; easy even when I&rsquo;m coming back to the project after an extended absence.</p>
+<style>
+@keyframes rainbow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+</style>
+<p>&hellip;and to be frank, once you have the commands generally known (or the script prototyped) it&rsquo;s really easy to just <span style="font-weight: bold; background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3, #ff0000); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: rainbow 3s linear infinite;">vibe code</span> your way to a pretty sweet justfile command.</p>
+<p>So yeah - <code>just</code> is nice. Try it out.</p>
+</section>
+  <footer class="mt-12"><a href="/posts/">← All posts</a></footer>
+</article>
+
+  </main>
+
+  <footer class="opaco mx-auto flex h-[5rem] max-w-3xl items-center px-8 text-[0.9em] opacity-60">
+  <div class="mr-auto">
+    &copy; 2026
+    <a class="link" href="https://www.hlfshell.ai/">Keith Chester</a>
+  </div>
+</footer>
+  
+<div id="dark-mode-toggle-container" class="dark-mode-toggle-desktop">
+  <button
+    id="dark-mode-toggle-btn"
+    aria-label="Toggle dark mode"
+    class="dark-mode-btn"
+  >
+    <svg id="dark-mode-icon-sun" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+    <svg id="dark-mode-icon-moon" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+  </button>
+</div>
+
+
+<button
+  id="dark-mode-toggle-btn-mobile"
+  aria-label="Toggle dark mode"
+  class="dark-mode-btn-mobile"
+  style="display: none;"
+>
+  <svg id="dark-mode-icon-sun-mobile" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="5"></circle>
+    <line x1="12" y1="1" x2="12" y2="3"></line>
+    <line x1="12" y1="21" x2="12" y2="23"></line>
+    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+    <line x1="1" y1="12" x2="3" y2="12"></line>
+    <line x1="21" y1="12" x2="23" y2="12"></line>
+    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+  </svg>
+  <svg id="dark-mode-icon-moon-mobile" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+  </svg>
+</button>
+
+<script src="/dark-mode.min.b568a66b0d7c0efda3c292bc00af70bad247e2bb74ed44de8738b70e2fd14e98.js"></script>
+
+  <script>
+    function updateSelectedImage(src, thumbnail) {
+        const gallery = thumbnail.closest('.post');
+        const selectedImage = gallery.querySelector('.selected-image');
+        if (!selectedImage) return;
+        selectedImage.src = src;
+
+        
+        const thumbnails = gallery.querySelectorAll('.thumbnail-image');
+        thumbnails.forEach(img => img.classList.remove('selected-thumbnail'));
+
+        
+        thumbnail.classList.add('selected-thumbnail');
+    }
+
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.post').forEach(gallery => {
+            const firstThumbnail = gallery.querySelector('.thumbnail-image');
+            if (firstThumbnail) updateSelectedImage(firstThumbnail.src, firstThumbnail);
+        });
+    });
+</script>
+
+</body>
+
+</html>

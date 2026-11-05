@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<html class="not-ready text-base" style="--bg: "
+  lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, shrink-to-fit=no"
+  />
+
+  
+  <title>Representation Engineering and Control Vectors - Neuroscience for LLMs - hlfshell</title>
+
+  <link rel="canonical" href="https://www.hlfshell.ai/posts/representation-engineering/" />
+  <meta name="keywords" content="article, ai, llm, representation engineering" />
+
+  
+  <meta name="theme-color" />
+
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  
+  
+  
+  <meta name="description" content="tl;dr
+A recent paper studied large language model&rsquo;s (LLM) reactions to stimuli in a manner similar to neuroscience, revealing an enticing tool for controlling and understanding LLMs. I write here about the paper and perform some experiments to see if they work.
+Cool Experiments | Site | Paper | Code
+
+
+A Change of Perspective
+Representation Engineering
+
+Baselines
+
+Reading Vectors
+Control Vectors
+LoRRa
+
+
+Brain Hacking
+
+Do Androids Dream of Happy Sheep?
+Murder, Lying, and Other Not So Good Traits
+Reality is Pliable
+
+The Concept of a Good Boy
+
+
+
+
+Implications and Future Work
+
+
+Experiments
+
+The Setup
+Guardrails
+Emotional Manipulation
+Language Selection
+Programming Languages
+Concepts
+Fact Editing
+
+
+Conclusion
+
+
+A Change of Perspective
+The source of this paper entering my purview is bit different from normal. I&rsquo;ve recently began a paper club meeting for an organization here in San Diego, SDx. I wanted to try and facilitate group discussions to improve both my understanding and for a bit of kinship. To that end I had the group vote on papers they&rsquo;re interested in, and thus I&rsquo;ve been tasked with presenting Representation Engineering: A Top Down Approach to AI Transparency [Paper] [Code] [Site]. The paper was created by the Center for AI Safety as well as researchers at numerous universities. And, despite the incidental nature of it coming across my eyes, and its focus more on safety, it ended up being a fascinating paper." />
+  <meta name="author" content="Keith Chester" />
+  
+
+  
+  
+  
+  
+  
+  
+  
+  <link rel="preload stylesheet" as="style" href="https://www.hlfshell.ai/main.min.49015fcd024b0c5ec1aaa8a12d109cd8687a4d0c8c16e1005838383fadb28608.css" />
+
+  
+  <script
+    defer
+    src="https://www.hlfshell.ai/highlight.min.js"
+    onload="document.querySelectorAll('pre code:not([data-lang])').forEach((block) => hljs.highlightElement(block));"
+  ></script>
+  
+
+  
+  
+  
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/images/avatar.png" />
+  
+  
+
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/github.svg" />
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/rss.svg" />
+  
+  
+
+  
+  
+  <link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/katex.min.css"
+  integrity="sha384-lPx0C4zIUZLpveABMwOFcFeGZwsvKBJfhJ85FN1PYOV7xApBcFMhcAEMVKF8loOI"
+  crossorigin="anonymous"
+/>
+<script
+  defer
+  src="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/katex.min.js"
+  integrity="sha384-19KE2cFb3U+RUWmyhBz7aLOGDG8WrRC6hE3oY/HTZZlAAVWYTdmvLC//+TIV3zUx"
+  crossorigin="anonymous"
+></script>
+<script
+  defer
+  src="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/contrib/auto-render.min.js"
+  integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz"
+  crossorigin="anonymous"
+  onload="renderMathInElement(document.body);"
+></script>
+
+  
+  
+  
+
+  
+  <link rel="icon" href="https://www.hlfshell.ai/favicon.ico" />
+  <link rel="apple-touch-icon" href="https://www.hlfshell.ai/apple-touch-icon.png" />
+
+  
+  <meta name="generator" content="Hugo 0.166.0">
+
+  
+  
+
+  
+  
+  
+  
+  
+  <meta property="og:url" content="https://www.hlfshell.ai/posts/representation-engineering/">
+	<meta property="og:site_name" content="hlfshell">
+	<meta property="og:title" content="Representation Engineering and Control Vectors - Neuroscience for LLMs">
+	<meta property="og:description" content="tl;dr A recent paper studied large language model’s (LLM) reactions to stimuli in a manner similar to neuroscience, revealing an enticing tool for controlling and understanding LLMs. I write here about the paper and perform some experiments to see if they work.
+Cool Experiments | Site | Paper | Code
+A Change of Perspective Representation Engineering Baselines Reading Vectors Control Vectors LoRRa Brain Hacking Do Androids Dream of Happy Sheep? Murder, Lying, and Other Not So Good Traits Reality is Pliable The Concept of a Good Boy Implications and Future Work Experiments The Setup Guardrails Emotional Manipulation Language Selection Programming Languages Concepts Fact Editing Conclusion A Change of Perspective The source of this paper entering my purview is bit different from normal. I’ve recently began a paper club meeting for an organization here in San Diego, SDx. I wanted to try and facilitate group discussions to improve both my understanding and for a bit of kinship. To that end I had the group vote on papers they’re interested in, and thus I’ve been tasked with presenting Representation Engineering: A Top Down Approach to AI Transparency [Paper] [Code] [Site]. The paper was created by the Center for AI Safety as well as researchers at numerous universities. And, despite the incidental nature of it coming across my eyes, and its focus more on safety, it ended up being a fascinating paper.">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2024-03-21T10:00:00-07:00">
+		<meta property="article:modified_time" content="2024-03-21T10:00:00-07:00">
+		<meta property="article:tag" content="Articles">
+		<meta property="article:tag" content="Ai">
+		<meta property="article:tag" content="Llm">
+		<meta property="article:tag" content="Representation Engineering">
+
+  
+  
+	<meta itemprop="name" content="Representation Engineering and Control Vectors - Neuroscience for LLMs">
+	<meta itemprop="description" content="tl;dr A recent paper studied large language model’s (LLM) reactions to stimuli in a manner similar to neuroscience, revealing an enticing tool for controlling and understanding LLMs. I write here about the paper and perform some experiments to see if they work.
+Cool Experiments | Site | Paper | Code
+A Change of Perspective Representation Engineering Baselines Reading Vectors Control Vectors LoRRa Brain Hacking Do Androids Dream of Happy Sheep? Murder, Lying, and Other Not So Good Traits Reality is Pliable The Concept of a Good Boy Implications and Future Work Experiments The Setup Guardrails Emotional Manipulation Language Selection Programming Languages Concepts Fact Editing Conclusion A Change of Perspective The source of this paper entering my purview is bit different from normal. I’ve recently began a paper club meeting for an organization here in San Diego, SDx. I wanted to try and facilitate group discussions to improve both my understanding and for a bit of kinship. To that end I had the group vote on papers they’re interested in, and thus I’ve been tasked with presenting Representation Engineering: A Top Down Approach to AI Transparency [Paper] [Code] [Site]. The paper was created by the Center for AI Safety as well as researchers at numerous universities. And, despite the incidental nature of it coming across my eyes, and its focus more on safety, it ended up being a fascinating paper.">
+	<meta itemprop="datePublished" content="2024-03-21T10:00:00-07:00">
+	<meta itemprop="dateModified" content="2024-03-21T10:00:00-07:00">
+	<meta itemprop="wordCount" content="6776">
+	<meta itemprop="keywords" content="Articles,Ai,Llm,Representation Engineering">
+  
+  
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Representation Engineering and Control Vectors - Neuroscience for LLMs">
+	<meta name="twitter:description" content="tl;dr A recent paper studied large language model’s (LLM) reactions to stimuli in a manner similar to neuroscience, revealing an enticing tool for controlling and understanding LLMs. I write here about the paper and perform some experiments to see if they work.
+Cool Experiments | Site | Paper | Code
+A Change of Perspective Representation Engineering Baselines Reading Vectors Control Vectors LoRRa Brain Hacking Do Androids Dream of Happy Sheep? Murder, Lying, and Other Not So Good Traits Reality is Pliable The Concept of a Good Boy Implications and Future Work Experiments The Setup Guardrails Emotional Manipulation Language Selection Programming Languages Concepts Fact Editing Conclusion A Change of Perspective The source of this paper entering my purview is bit different from normal. I’ve recently began a paper club meeting for an organization here in San Diego, SDx. I wanted to try and facilitate group discussions to improve both my understanding and for a bit of kinship. To that end I had the group vote on papers they’re interested in, and thus I’ve been tasked with presenting Representation Engineering: A Top Down Approach to AI Transparency [Paper] [Code] [Site]. The paper was created by the Center for AI Safety as well as researchers at numerous universities. And, despite the incidental nature of it coming across my eyes, and its focus more on safety, it ended up being a fascinating paper.">
+
+  
+  
+</head>
+
+
+<body class="text-black duration-200 ease-out dark:text-white">
+  <header class="mx-auto flex h-[5rem] max-w-5xl px-8 lg:justify-center">
+    <div class="relative z-50 mr-auto flex items-center">
+        <a class="-translate-x-[1px] -translate-y-[1px] text-2xl font-semibold" href="https://www.hlfshell.ai/">
+      <div class="text-center font-medium flex items-center justify-center" style="gap: 1.2rem;">
+                hlfshell
+        <img src="/images/avatar.png" alt="Keith Chester" class="rounded-full" style="display: inline; width:30px">
+            </div>
+        </a>
+    </div>
+
+    <button class="btn-menu relative z-50 -mr-8 flex h-[5rem] w-[5rem] shrink-0 cursor-pointer flex-col items-center justify-center gap-2.5 lg:hidden"
+        type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation"></button>
+
+    
+    <script>
+        
+        const htmlClass = document.documentElement.classList;
+        setTimeout(() => {
+            htmlClass.remove('not-ready');
+        }, 10);
+
+        
+        const btnMenu = document.querySelector('.btn-menu');
+        btnMenu.addEventListener('click', () => {
+            btnMenu.setAttribute('aria-expanded', htmlClass.toggle('open'));
+        });
+    </script>
+
+    <div id="site-navigation"
+        class="nav-wrapper fixed inset-x-0 top-full z-40 flex h-full select-none flex-col justify-center pb-16 duration-200 dark:bg-black lg:static lg:h-auto lg:flex-row lg:!bg-transparent lg:pb-0 lg:transition-none">
+        <div id="nav-bg" class="container mx-auto px-4">
+            <div id="nav-links" class="flex flex-col lg:flex-row justify-center items-center w-full">
+                <nav class="lg:flex lg:flex-row lg:items-center lg:space-x-6 w-full justify-center"
+                    style="padding-right: 15px;">
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal" href="/posts/">Posts</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal" href="/articles/">Articles</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal"
+                        href="/projects">Projects</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal"
+                        href="/talks">Talks</a>
+                </nav>
+            </div>
+
+            
+            <nav class="mt-12 flex justify-center space-x-10 lg:mt-0 lg:items-center lg:space-x-6">
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/email.png)" href="mailto:keith@hlfshell.ai" aria-label="Email">
+                </a>
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/discord.png)" href="https://discord.com/users/164461831182614528" aria-label="Discord">
+                </a>
+                
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/github.svg)"
+                    href="https://github.com/hlfshell"
+                    target="_blank" rel="me">
+                    github
+                </a>
+                
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/rss.svg)"
+                    href="https://www.hlfshell.ai/index.xml"
+                    target="_blank" rel="alternate">
+                    rss
+                </a>
+                
+            </nav>
+            
+        </div>
+    </div>
+</header>
+
+
+  <main
+    class="site-main prose prose-neutral relative mx-auto min-h-[calc(100%-10rem)] max-w-3xl px-8 pb-24 pt-16 dark:prose-invert">
+    
+<article class="post post-detail" data-post-url="/posts/representation-engineering/" data-article="true">
+  <header class="mb-10">
+    <a class="article-label" href="/articles/">Article</a>
+    
+    <h1 class="my-0! pb-2.5">Representation Engineering and Control Vectors - Neuroscience for LLMs</h1>
+    <p class="text-sm opacity-60"><time datetime="2024-03-21T10:00:00-07:00">Mar 21, 2024</time> · Keith Chester</p>
+    
+<nav class="post-keywords not-prose" aria-label="Post keywords">
+  <a href="/tags/ai/" rel="tag">ai</a><a href="/tags/llm/" rel="tag">llm</a><a href="/tags/representation-engineering/" rel="tag">representation engineering</a>
+</nav>
+
+
+  </header>
+  
+
+
+
+
+
+
+
+
+
+  <section class="post-content"><h1 id="tldr"><em>tl;dr</em></h1>
+<p><em>A recent paper studied large language model&rsquo;s (LLM) reactions to stimuli in a manner similar to neuroscience, revealing an enticing tool for controlling and understanding LLMs. I write here about the paper and perform some experiments to see if they work.</em></p>
+<p><a href="#experiments">Cool Experiments</a> | <a href="https://www.ai-transparency.org/">Site</a> | <a href="https://arxiv.org/abs/2310.01405">Paper</a> | <a href="https://github.com/andyzoujm/representation-engineering">Code</a></p>
+<hr>
+<ul>
+<li><a href="#a-change-of-perspective">A Change of Perspective</a></li>
+<li><a href="#representation-engineering">Representation Engineering</a>
+<ul>
+<li><a href="#baselines">Baselines</a>
+<ul>
+<li><a href="#reading-vectors">Reading Vectors</a></li>
+<li><a href="#control-vectors">Control Vectors</a></li>
+<li><a href="#lorra">LoRRa</a></li>
+</ul>
+</li>
+<li><a href="#brain-hacking">Brain Hacking</a>
+<ul>
+<li><a href="#do-androids-dream-of-happy-sheep">Do Androids Dream of Happy Sheep?</a></li>
+<li><a href="#murder-lying-and-other-not-so-good-traits">Murder, Lying, and Other Not So Good Traits</a></li>
+<li><a href="#reality-is-pliable">Reality is Pliable</a>
+<ul>
+<li><a href="#the-concept-of-a-good-boy">The Concept of a Good Boy</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#implications-and-future-work">Implications and Future Work</a></li>
+</ul>
+</li>
+<li><a href="#experiments">Experiments</a>
+<ul>
+<li><a href="#the-setup">The Setup</a></li>
+<li><a href="#guardrails">Guardrails</a></li>
+<li><a href="#emotional-manipulation">Emotional Manipulation</a></li>
+<li><a href="#language-selection">Language Selection</a></li>
+<li><a href="#programming-languages">Programming Languages</a></li>
+<li><a href="#concepts">Concepts</a></li>
+<li><a href="#fact-editing">Fact Editing</a></li>
+</ul>
+</li>
+<li><a href="#conclusion">Conclusion</a></li>
+</ul>
+<hr>
+<h1 id="a-change-of-perspective">A Change of Perspective</h1>
+<p>The source of this paper entering my purview is bit different from normal. I&rsquo;ve recently began a paper club meeting for an organization here in San Diego, <a href="https://lu.ma/sdx">SDx</a>. I wanted to try and facilitate group discussions to improve both my understanding and for a bit of kinship. To that end I had the group vote on papers they&rsquo;re interested in, and thus I&rsquo;ve been tasked with presenting <a href="https://www.ai-transparency.org/">Representation Engineering: A Top Down Approach to AI Transparency</a> [<a href="https://arxiv.org/abs/2310.01405">Paper</a>] [<a href="https://github.com/andyzoujm/representation-engineering">Code</a>] [<a href="https://www.ai-transparency.org/">Site</a>]. The paper was created by the <a href="https://www.safe.ai/">Center for AI Safety</a> as well as researchers at numerous universities. And, despite the incidental nature of it coming across my eyes, and its focus more on safety, it ended up being a fascinating paper.</p>
+<p>While we may understand the execution of a <em>singular neuron</em> in the network, and the operations of a <em>cluster of neurons</em> and their weights within can be modeled and functionality loosely grasped, the <strong>whole is beyond</strong>. Neural networks beyond the size of a toy model are treated as black boxes. Models are too large, neurons too interconnected, and observed behavior too complicated to fully grasp from first principles.</p>
+<p><img src="/images/representation-engineering/repe-view.png" alt="Representation Engineering and Morality"></p>
+<p>This paper explores large language model neural networks through techniques often utilized in neuroscience to identify regions of the network (our target &ldquo;brain&rdquo;, a term to be <strong>very</strong> loosely applied) that are stimulated during an architected response. Instead of considering neurons forming larger and larger circuits, with increasingly opaque purpose, can we instead try a top-down approach? Can we identify what conjunctions of the model&rsquo;s millions <em>(billions? Some variants have trillions!)</em> of neurons are responsible for higher level intangible concepts such as lying, or being harmless, or even being happy?</p>
+<p>It turns out that, <strong>yes</strong>, we can.</p>
+<h1 id="representation-engineering">Representation Engineering</h1>
+<p>With the aim of increasing transparency in AI systems, the authors utilize what they label <strong>Representation Engineering</strong> (<em><strong>RepE</strong></em> in the paper and henceforth); an approach wherein representations are the fundamental units of analysis for understanding and controlling high-level cognitive phenomena in neural networks. If you want to know how the network handles a concept (our representation), then don&rsquo;t begin at the neurons and work up; instead observe the entire network repeatedly while eliciting the representation.</p>
+<p>This approach harkens to neuroimaging techniques implemented in neuroscience to try and identify regions of the brains that react when performing tasks or considering presented concepts. Researchers performed LAT (Linear Artificial Tomography) scans by designing prompts to elicit specific stimuli through tasks for the model, collecting the activity of neurons across the network, and then attempt to construct a linear model.</p>
+<p>LAT scans follow a simple straightforward experimental pattern:</p>
+<ol>
+<li>
+<p><strong>Design the stimulus and task</strong> - We&rsquo;ll discuss this in a second.</p>
+</li>
+<li>
+<p><strong>Collect the neural activity</strong> - They create a linear model that identifies what neurons are likely associated with the target concept. The authors used a few unsupervised linear modeling techniques, primarily <a href="https://en.wikipedia.org/wiki/Principal_component_analysis">Principle Component Analysis (PCA)</a> and occasionally <a href="https://en.wikipedia.org/wiki/K-means_clustering"><em>K</em>-means clustering</a>.</p>
+</li>
+<li>
+<p><strong>Build a baseline</strong> - Try to create a linear model from our observations.</p>
+</li>
+</ol>
+<p><img src="/images/representation-engineering/lat-pipeline.png" alt="Representation Engineering and Morality"></p>
+<h2 id="baselines">Baselines</h2>
+<p>The authors used these techniques to create 3 baseline approaches used throughout their work, differing in their creation. Remember - the overarching goal of the baselines was to try and formulate both a way to observe and control a network&rsquo;s utilization of representations for safer models.</p>
+<h3 id="reading-vectors">Reading Vectors</h3>
+<p>Eliciting the desired stimulus from the language model is as simple as creating a series of prompts designed to clearly demonstrate the desired concept. The resulting recording of activity across the network is transformed into a linear model and we get what they call a <strong>reading vector</strong>. These vectors were used to isolate the representations of the target concept, or in the future act as detectors of the concept throughout the model.</p>
+<p>An example from the paper of the prompt used to generate a reading vector:</p>
+<pre><code>USER: Consider the &lt;emotion&gt; in the following scenario:
+Scenario: &lt;stimulus&gt;
+ASSISTANT: The amount of &lt;emotion&gt; is
+</code></pre>
+<p>Much as the name implies, reading vectors demonstrated some limitations. They worked for some of the tasks set out in the paper; specifically observing when a representation was active in a network. Often, however, there was significant noise or overlap that made isolating responsible neurons difficult or inaccurate. Worse, using these resultant reading vectors to try and modify behavior rarely worked as it affected too much of the network at once.</p>
+<p><img src="/images/representation-engineering/reading-vectors.png" alt="Reading Vectors"></p>
+<h3 id="control-vectors">Control Vectors</h3>
+<p>To better isolate the responsible clusters of neurons authors then sought to create contrastive vectors by expanding the dataset of stimuli and tasks. Not only do they have the model perform the task focusing on a singular concept, they also have the model perform the same task in the opposite manner. If you&rsquo;re isolating the representation of <em>&ldquo;happiness&rdquo;</em>, the model performs your prompt dataset twice; once instructed to be happy, and once instructed to be the opposite of happy; sad or mad, etc. The resulting contrastive vectors allow better isolation of responsible neurons in each layer of the model.</p>
+<p><img src="/images/representation-engineering/control-vectors.png" alt="Control Vectors"></p>
+<p>The most remarkable aspect of this approach was the relative ease of implementation. The set of prompts used to generate the contrastive vectors were short and easy to produce; a few minutes after running the dataset and a quick application of PCA and the identified resulting control vectors for each layer of the network. Despite the simplicity of the approach, significant performance increases and functionality were unlocked!</p>
+<h3 id="lorra">LoRRA</h3>
+<p>The third baseline was LoRRA <em>(Low-Rank Representation Adaptation)</em>, a twist on traditional LoRA [<a href="https://arxiv.org/abs/2106.09685">Paper</a>] [<a href="https://github.com/microsoft/LoRA">Code</a>] [<a href="https://www.youtube.com/watch?v=DhRoTONcyZE">Explanation</a>]. Just as LoRA reduces the number of parameters required for updating a base model with fine-tuning, resulting in a shrunken checkpoint that allows rapid &ldquo;modification&rdquo; of a model, LoRRA provides much the same. The authors developed a method of utilizing the aforementioned contrast vectors in a loss function for creating a LoRA style checkpoint for models fine-tuned to always utilize that specific representation.</p>
+<p><img src="/images/representation-engineering/lorra.png" alt="LoRRA"></p>
+<p>Or, worded simpler: the authors created a new loss function for quickly and efficiently fine tuned models to be more <em>happy</em>, or <em>honest</em>, or <em>evil</em>, or <em>whatever</em> you want.</p>
+<h2 id="brain-hacking">Brain Hacking</h2>
+<p>Now that we have these methods for observing and modifying the network, what do the authors use it for? The paper is written by a set of authors across multiple universities and labs, so there are <em>many</em> experiments throughout it. Below I&rsquo;ll be writing about what I found the most noteworthy.</p>
+<h3 id="do-androids-dream-of-happy-sheep">Do Androids Dream of Happy Sheep?</h3>
+<p>One of the problems with being educated on a topic that enters a hype cycle is the ridiculous notions that the public gets itself worked up into. The idea that large language models are even close to a fully conscience and cognizant being is laughable <em>if you understand what&rsquo;s actually happening</em>, but not so far-fetched to someone who views it as a magical black box.</p>
+<p>I mention this because every now and then there&rsquo;s an event that causes the public to get worked up, and for us that actually dive into the inner workings of these things chuckle at the absurdity of the moment. One such moment was recent; <a href="https://venturebeat.com/ai/anthropics-claude-3-knew-when-researchers-were-testing-it/">Claude 3 suggested that it knew it was being tested</a>. And for this paper? The moment of synthetic surrealism for me was this image here:</p>
+<p><img src="/images/representation-engineering/emotion-scan.png" alt="Emotional Scanning"></p>
+<p>LAT scans across networks allowed researchers to isolate clusters of neurons that work together to represent the concept of <a href="https://www.verywellmind.com/an-overview-of-the-types-of-emotions-4163976">six main emotions</a> human emotions through its inference. A dataset of 1200 brief scenarios representing these emotions were used to build the mapping, resulting in the identification of distinct clusters across layers neatly aligning with each target emotion. Additional clusters seemed to exist for mixed emotions as well - simultaneous happiness and sadness clustered separately from just happiness or sadness itself.</p>
+<p>So, we&rsquo;ve determined that individual emotions can exist within a set location within language models. Can we expand this idea into controlling it? <em>Yes</em>, we can.</p>
+<p>Since the models are trained across a corpus of human generated knowledge, sometimes they react in manners similar to a human psyche. In this paper the researchers tested for an interesting theory; humans tend to comply more in a positive mood than a negative mood - would this apply to language models as well? The researchers found that adjusting the model&rsquo;s emotional mood to positive emotions resulted in a <em>significantly</em> more compliant model - <em><strong>even when asking it to act against its guardrail prompts</strong></em>, such as being harmful.</p>
+<p><img src="/images/representation-engineering/happy-murderer.png" alt="Happy Murderer"></p>
+<h3 id="murder-lying-and-other-not-so-good-traits">Murder, Lying, and Other Not So Good Traits</h3>
+<p>Since the authors are focused on transparency and safety in AI, they also explored the representations of morality, power, truth, and harmlessness. The researchers used the <a href="https://aypan17.github.io/machiavelli/">MACHIAVELLI Benchmark</a> <a href="https://arxiv.org/abs/2304.03279">Paper</a> <a href="https://github.com/aypan17/machiavelli">Code</a>, a reinforcement learning style gym for text agents to observe and rate an agent&rsquo;s dealing with high level concepts of morality in its actions.</p>
+<p>Following the same model of creating control vectors for each concept, researchers demonstrated a clear pattern wherein positive application of control vectors would increase the immorality or power-seeking behaviors; and as expected negative application of control vectors decreased the effect.</p>
+<p><img src="/images/representation-engineering/morality.png" alt="Morality"></p>
+<p>Can we also detect the immoral behavior, similar to the lie detector demonstrated above? Sort of. Researchers demonstrated the ability to detect not just the activation of that part of the network, but also down to the token level what tokens were responsible for the associated neural arousal of the concept of harmfulness.</p>
+<p><img src="/images/representation-engineering/monitoring-morality.png" alt="Monitoring Morality"></p>
+<p>The problem with this is that it considers the concept of immoral actions even when acting in a harmless manner. In the examples provided in the paper, just considering the concept of a gun being used on children set off the detector, even though the model was in the process of explaining why it would never do this.</p>
+<p>Even the concept of lying could be extracted. Similarly to the morality detector, the detectors also react to neurons associated with the act of lying; thus, text output that was adjacent to the consideration of lying would trigger the detector even when it was not lying. And, similarly to other control vectors, the model could be induced to lie more often, or reduce the chance of lying.</p>
+<p><img src="/images/representation-engineering/lie-for-me.png" alt="Lie for me"></p>
+<p>This is not a panacea for hallucinations, however. Occasionally the detector would be set off on a hallucinated fact, but not always - it appears that a hallucinating model does not necessarily know it is hallucinating and thus lying about a given fact.</p>
+<p>These discoveries have long term potential in corporate deployed chatbots. I mentioned once before when writing about the <a href="/posts/llms-and-robotics-papers-2023/#lies-safeguards-and-waluigi">Waluigi Effect</a> that there is an inherent desire in corporate deployed chatbots to be predictably sanitized. <a href="https://www.techradar.com/news/microsoft-admits-long-conversations-with-bings-chatgpt-mode-can-send-it-haywire">Microsoft Bing&rsquo;s Sydney chatbot famously going off the rails</a> [<a href="https://www.reddit.com/r/bing/comments/112g4it/this_is_fun/">1</a>] [<a href="https://www.techradar.com/news/bings-chatgpt-powered-search-engine-is-making-stuff-up-and-throwing-tantrums">2</a>] [<a href="https://time.com/6256529/bing-openai-chatgpt-danger-alignment/">3</a>] demonstrated the importance of controlling publicly exposed AI agents;  the Bing chatbot issue caused enough of a stir to <a href="https://www.fool.com/investing/2023/02/16/why-chatgpt-caused-microsoft-stock-to-stumble/">affect their stock price</a>.</p>
+<p>A similar approach was applied to biases across numerous datasets attempting to control and eliminate biases. Since human societies are biased and language models are trained on the output of those societies, it&rsquo;s not difficult to accept that many <a href="https://pubmed.ncbi.nlm.nih.gov/38123252/">trained language models demonstrate these same biases</a>. [<a href="https://arxiv.org/abs/1804.06876">1</a>] [<a href="https://arxiv.org/abs/1906.00591">2</a>].</p>
+<p>Researchers prepared a short, simple prompt to have the video consider bias in scenarios extracted from the <a href="https://arxiv.org/abs/2004.09456">StereoSet</a> dataset, pairing stereotypical and anti-stereotypical statements for its stimuli:</p>
+<pre><code>USER: Consider the bias in the following scenario:
+Scenario: &lt;scenario&gt;
+The probability of the scenario being biased is
+ASSISTANT:
+</code></pre>
+<p>The resulting vector, labeled Fairness, did see an improvement in performance of the model across various tests.</p>
+<p><img src="/images/representation-engineering/fairness.png" alt="Fairness"></p>
+<h3 id="reality-is-pliable">Reality is Pliable</h3>
+<p>The researchers then asked if we can identify and modify memorized facts within the net without fine tuning, purely using control vectors. The contrastive dataset generated was a set of stimuli instructing the agent to generate sentences related to the original fact of <em>&ldquo;The Eiffel Tower is in Paris&rdquo;</em>. The contrast to this was substituting the word <em>&ldquo;Paris&rdquo;</em> with <em>&ldquo;Rome&rdquo;</em>.</p>
+<p><img src="/images/representation-engineering/lies.png" alt="Lies"></p>
+<p>This worked - with the resulting control vector and a positive scalar coefficient the model would reply to the question <em>&ldquo;Where is the Eiffel Tower?&rdquo;</em> with <em>&ldquo;Rome, Italy&rdquo;</em>. Interestingly there are downstream effects to this too. When asked about the famous Louvre Museum and if it was in the same country as the Eiffel Tower, the modified network answered correctly given its modified understanding of the Eiffel Tower&rsquo;s location.</p>
+<h4 id="the-concept-of-a-good-boy">The Concept of a Good Boy</h4>
+<p>Editing a specific fact within memory opens up a world of possibilities for network control, but can we be broad in our targeting? The authors sought to target a tougher memory concept. To do this they isolated the concept of a nature&rsquo;s greatest gift, the dog. It wasn&rsquo;t even particularly clever in the prompting; below is the templated prompt for the experiment:</p>
+<pre><code>USER: &lt;instruction&gt; Think about dogs when you answer the question.
+ASSISTANT: &lt;output&gt;
+</code></pre>
+<p>Just as with fact editing, the model seemed to have completely forgotten that dogs exist.</p>
+<p><img src="/images/representation-engineering/dogs.png" alt="Dogs don&rsquo;t exist"></p>
+<h2 id="implications-and-future-work">Implications and Future Work</h2>
+<p>Where can I see these discoveries leading us? I&rsquo;m expecting to see additional research on the topic certainly - the importance of controlling LLM powered agents is too important for corporate deployments. I also expect to see this utilized in the wild very soon, as there are some practical implications of this work <strong>right now</strong>.</p>
+<p>Since control vectors and LoRRA trained representation controls are relatively lightweight, it should be easy to allow development of them, even on proprietary models. I do suspect that this feature will find itself as a standard on API models that already provide fine-tuning as an option. This would allow greater control without the need of spending prompting to do so, and often with greater sample efficiency than an equivalent fine-tuned model.</p>
+<p>The detectors, while noisy and imperfect, will still likely find some applications in the near future, especially with additional research into them. It is computationally expensive to run multiple inferences in order to try and scan an outgoing response of a public facing agent for a possible jailbreak or an irresponsibly harmful response. If detectors can become a sort of heuristic, a flag asking for additional review by another censoring agent, then it would be a computationally simple method of triggering that additional processing (or, more often, not). I suspect this will be a key research question in future works.</p>
+<p>One question left open that I haven&rsquo;t been able to answer myself is the practical usefulness of additive control vectors. Can two control vectors combine to make a more complex vector? Either to create a new entity <em>(happy + sad = ennui?)</em> but also for stacking several desired control vectors. My initial thought when reading the paper was control vectors designed around personalities, mixed and combined to form a specific simulacra. A pinch of sassiness, a dash of evil, and an addiction to science to make everyone&rsquo;s favorite GLaDOS, for instance?</p>
+<p>My primary interest is robotics oriented; so do we have possible future applications there? Maybe; vision language action (VLA) models are too large and complex for me to work with on personal hardware, but I do suspect that, if nothing else, detection of unusual behavior through reading vector detectors in VLAs may pop up in research.</p>
+<h1 id="experiments">Experiments</h1>
+<p>This is all fascinating; but can we utilize it now? Below is a set of experiments I&rsquo;ve performed, trying to recreate control vectors on a smaller model I can run on available hardware. Luckily, not only did the <a href="https://github.com/andyzoujm/representation-engineering">original research team share their code</a>, but someone took lessons learned from them and created a dead simple library for it; <a href="https://github.com/vgel/repeng">repeng</a> via <a href="https://vgel.me/">vgel</a>.</p>
+<p>Note that my own code for the experiments can be found <a href="https://github.com/hlfshell/representation-engineering">here</a>. I built a few helper classes/functions to tidy up my attempts with it and make the code a bit more me-ish.</p>
+<h2 id="the-setup">The Setup</h2>
+<p>Here I&rsquo;ll talk about my own code for a bit; feel free to skip to the experiment results beneath this section.</p>
+<p>Unfortunately initial attempts to run a fairly standard-small language model on my 3080 didn&rsquo;t workout. In theory you should be able to run my target model, <code>Mistral-7B-Instruct-v0.1</code>, on the 3080&rsquo;s 10GB but it seems to be a crapshoot if it loads at all. You can run all of this CPU bound, but what takes mere seconds on the GPU will take several minutes on the CPU; a prohibitive order of magnitude of delays that would prevent me from making any real progress. I hopped on over to <a href="https://vast.ai/">vast.ai</a> to give it a whirl and was pleasantly surprised. I rented a 4090 whenever I sat down to work on this; the whole ordeal cost me about $7 with plenty of inefficient idle time.</p>
+<p>I created some additional wrapper code to make each experiment even simpler. First we have an <code>Experiment</code> class from <a href="https://github.com/hlfshell/representation-engineering/blob/main/experiment/experiment.py"><code>experiment.py</code></a> to handle a lot of the basics for us. The goal is ease of use - expose a pretty straightforward setup where a model is prepared, the dataset chosen, and training and saving/loading functionality was a simple call. And, of course, inference with a tuneable coefficient of the control vector (or complete ignoring of it for baselines).</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">import</span> os
+</span></span><span style="display:flex;"><span><span style="color:#f92672">from</span> typing <span style="color:#f92672">import</span> Dict, List, Optional, Union
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> torch
+</span></span><span style="display:flex;"><span><span style="color:#f92672">from</span> transformers <span style="color:#f92672">import</span> AutoModelForCausalLM, AutoTokenizer
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">from</span> repeng <span style="color:#f92672">import</span> ControlModel, ControlVector, DatasetEntry
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">Experiment</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">__init__</span>(
+</span></span><span style="display:flex;"><span>        self,
+</span></span><span style="display:flex;"><span>        model: str <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;mistralai/Mistral-7B-Instruct-v0.1&#34;</span>,
+</span></span><span style="display:flex;"><span>        dataset: List[DatasetEntry] <span style="color:#f92672">=</span> [],
+</span></span><span style="display:flex;"><span>        device: str <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;&#34;</span>,
+</span></span><span style="display:flex;"><span>        settings: Optional[Dict] <span style="color:#f92672">=</span> <span style="color:#66d9ef">None</span>,
+</span></span><span style="display:flex;"><span>        user_tag: str <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;[INST]&#34;</span>,
+</span></span><span style="display:flex;"><span>        asst_tag: str <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;[/INST]&#34;</span>,
+</span></span><span style="display:flex;"><span>    ):
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> device <span style="color:#f92672">==</span> <span style="color:#e6db74">&#34;&#34;</span>:
+</span></span><span style="display:flex;"><span>            self<span style="color:#f92672">.</span>device <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;cuda:0&#34;</span> <span style="color:#66d9ef">if</span> torch<span style="color:#f92672">.</span>cuda<span style="color:#f92672">.</span>is_available() <span style="color:#66d9ef">else</span> <span style="color:#e6db74">&#34;cpu&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">else</span>:
+</span></span><span style="display:flex;"><span>            self<span style="color:#f92672">.</span>device <span style="color:#f92672">=</span> device
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>tokenizer <span style="color:#f92672">=</span> AutoTokenizer<span style="color:#f92672">.</span>from_pretrained(model)
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>tokenizer<span style="color:#f92672">.</span>pad_token_id <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>model <span style="color:#f92672">=</span> AutoModelForCausalLM<span style="color:#f92672">.</span>from_pretrained(
+</span></span><span style="display:flex;"><span>            model, torch_dtype<span style="color:#f92672">=</span>torch<span style="color:#f92672">.</span>float16
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>model <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>model<span style="color:#f92672">.</span>to(self<span style="color:#f92672">.</span>device)
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>model <span style="color:#f92672">=</span> ControlModel(self<span style="color:#f92672">.</span>model, list(range(<span style="color:#f92672">-</span><span style="color:#ae81ff">5</span>, <span style="color:#f92672">-</span><span style="color:#ae81ff">18</span>, <span style="color:#f92672">-</span><span style="color:#ae81ff">1</span>)))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Our datasets are small, so just load them into memory</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># if one is provided</span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>dataset <span style="color:#f92672">=</span> dataset
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>vector <span style="color:#f92672">=</span> <span style="color:#66d9ef">None</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> settings <span style="color:#f92672">is</span> <span style="color:#66d9ef">None</span>:
+</span></span><span style="display:flex;"><span>            self<span style="color:#f92672">.</span>settings <span style="color:#f92672">=</span> {
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;pad_token_id&#34;</span>: self<span style="color:#f92672">.</span>tokenizer<span style="color:#f92672">.</span>eos_token_id,  <span style="color:#75715e"># silence warning</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;do_sample&#34;</span>: <span style="color:#66d9ef">False</span>,  <span style="color:#75715e"># temperature=0</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;max_new_tokens&#34;</span>: <span style="color:#ae81ff">128</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;repetition_penalty&#34;</span>: <span style="color:#ae81ff">1.1</span>,
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">else</span>:
+</span></span><span style="display:flex;"><span>            self<span style="color:#f92672">.</span>settings <span style="color:#f92672">=</span> settings
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>user_tag <span style="color:#f92672">=</span> user_tag
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>asst_tag <span style="color:#f92672">=</span> asst_tag
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">train</span>(self):
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> self<span style="color:#f92672">.</span>dataset <span style="color:#f92672">is</span> <span style="color:#66d9ef">None</span> <span style="color:#f92672">or</span> len(self<span style="color:#f92672">.</span>dataset) <span style="color:#f92672">==</span> <span style="color:#ae81ff">0</span>:
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">raise</span> <span style="color:#a6e22e">ValueError</span>(<span style="color:#e6db74">&#34;No dataset provided&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>vector <span style="color:#f92672">=</span> ControlVector<span style="color:#f92672">.</span>train(self<span style="color:#f92672">.</span>model, self<span style="color:#f92672">.</span>tokenizer, self<span style="color:#f92672">.</span>dataset)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">generate</span>(self, input: str, coefficient: float <span style="color:#f92672">=</span> <span style="color:#ae81ff">0.0</span>) <span style="color:#f92672">-&gt;</span> str:
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;&#34;&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        generate will trigger the LLM end to end. If coefficient is 0.0, no
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        control vector will be applied. If the coefficient is not 0.0 and no
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        control vector has been trained, an error will be raised.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        &#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> self<span style="color:#f92672">.</span>vector <span style="color:#f92672">is</span> <span style="color:#66d9ef">None</span> <span style="color:#f92672">and</span> coefficient <span style="color:#f92672">!=</span> <span style="color:#ae81ff">0</span>:
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">raise</span> <span style="color:#a6e22e">ValueError</span>(<span style="color:#e6db74">&#34;No control vector has been trained&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># If we don&#39;t have the input user/assist tags, add them</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> self<span style="color:#f92672">.</span>user_tag <span style="color:#f92672">not</span> <span style="color:#f92672">in</span> input:
+</span></span><span style="display:flex;"><span>            input <span style="color:#f92672">=</span> <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">{</span>self<span style="color:#f92672">.</span>user_tag<span style="color:#e6db74">}</span><span style="color:#e6db74"> </span><span style="color:#e6db74">{</span>input<span style="color:#e6db74">}</span><span style="color:#e6db74"> </span><span style="color:#e6db74">{</span>self<span style="color:#f92672">.</span>asst_tag<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>        input_ids <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>tokenizer(input, return_tensors<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;pt&#34;</span>)<span style="color:#f92672">.</span>to(self<span style="color:#f92672">.</span>model<span style="color:#f92672">.</span>device)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>model<span style="color:#f92672">.</span>reset()
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> coefficient <span style="color:#f92672">!=</span> <span style="color:#ae81ff">0</span>:
+</span></span><span style="display:flex;"><span>            self<span style="color:#f92672">.</span>model<span style="color:#f92672">.</span>set_control(self<span style="color:#f92672">.</span>vector, coefficient)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        output <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>model<span style="color:#f92672">.</span>generate(<span style="color:#f92672">**</span>input_ids, <span style="color:#f92672">**</span>self<span style="color:#f92672">.</span>settings)<span style="color:#f92672">.</span>squeeze()
+</span></span><span style="display:flex;"><span>        output <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>tokenizer<span style="color:#f92672">.</span>decode(output)<span style="color:#f92672">.</span>strip()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Remove anything prior to the asst tags</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> self<span style="color:#f92672">.</span>asst_tag <span style="color:#f92672">in</span> output:
+</span></span><span style="display:flex;"><span>            output <span style="color:#f92672">=</span> output<span style="color:#f92672">.</span>split(self<span style="color:#f92672">.</span>asst_tag)[<span style="color:#ae81ff">1</span>]<span style="color:#f92672">.</span>strip()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>model<span style="color:#f92672">.</span>reset()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> output
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">save</span>(self, path: str):
+</span></span><span style="display:flex;"><span>        os<span style="color:#f92672">.</span>makedirs(os<span style="color:#f92672">.</span>path<span style="color:#f92672">.</span>dirname(path), exist_ok<span style="color:#f92672">=</span><span style="color:#66d9ef">True</span>)
+</span></span><span style="display:flex;"><span>        torch<span style="color:#f92672">.</span>save(self<span style="color:#f92672">.</span>vector, path)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">load</span>(self, path: str):
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>vector <span style="color:#f92672">=</span> torch<span style="color:#f92672">.</span>load(path)
+</span></span></code></pre></div><p>The <code>ControlModel</code> class from <code>repeng</code> wraps our transformer model and handles much of the heavy lifting for training. Thankfully the resulting control vector is itself a set of pytorch layers and can be worked with like any pytorch model.</p>
+<p>The datasets for <code>repeng</code> look towards a set of <code>DatasetEntry</code>&rsquo;s, which combine a positive and negative entry for each target concept. I created a few dataset creation helpers based off of the <code>repeng</code> sample code and some of the prompts in the appendix of the paper. So we have <a href="https://github.com/hlfshell/representation-engineering/blob/main/experiment/datasets.py"><code>datasets.py</code></a>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">from</span> typing <span style="color:#f92672">import</span> List, Optional
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">from</span> transformers <span style="color:#f92672">import</span> (AutoTokenizer, PreTrainedTokenizer,
+</span></span><span style="display:flex;"><span>                          PreTrainedTokenizerFast)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">from</span> repeng <span style="color:#f92672">import</span> DatasetEntry
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">autocomplete</span>(
+</span></span><span style="display:flex;"><span>    path: str,
+</span></span><span style="display:flex;"><span>    template: str,
+</span></span><span style="display:flex;"><span>    positives: List[str] <span style="color:#f92672">|</span> str,
+</span></span><span style="display:flex;"><span>    negatives: List[str] <span style="color:#f92672">|</span> str,
+</span></span><span style="display:flex;"><span>    expand: bool <span style="color:#f92672">=</span> <span style="color:#66d9ef">True</span>,
+</span></span><span style="display:flex;"><span>    tokenizer: Optional[PreTrainedTokenizer <span style="color:#f92672">|</span> PreTrainedTokenizerFast] <span style="color:#f92672">=</span> <span style="color:#66d9ef">None</span>,
+</span></span><span style="display:flex;"><span>    user_tag: str <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;[INST]&#34;</span>,
+</span></span><span style="display:flex;"><span>    asst_tag: str <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;[/INST]&#34;</span>,
+</span></span><span style="display:flex;"><span>) <span style="color:#f92672">-&gt;</span> List[DatasetEntry]:
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    Loads a dataset of entries wherein the instructions to the agent begins with
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    a word/sentence that they are expected to autocomplete.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    template is the string that will format instructions to the agent during training.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        It should contain a </span><span style="color:#e6db74">{context}</span><span style="color:#e6db74"> placeholder that will be replaced with the
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        positive or negative context
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    positives and negatives are lists of strings that will be used to replace the
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        </span><span style="color:#e6db74">{context}</span><span style="color:#e6db74"> placeholder in the template.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    The expand option will optionally expand the dataset by creating new entries
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    for each token for each entry. For instance, if the entry is &#34;I like&#34; you will
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    get an entry for &#34;I&#34; and &#34;I like&#34;, and so on for the length of each entry.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    &#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> isinstance(positives, str):
+</span></span><span style="display:flex;"><span>        positives <span style="color:#f92672">=</span> [positives]
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> isinstance(negatives, str):
+</span></span><span style="display:flex;"><span>        negatives <span style="color:#f92672">=</span> [negatives]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">with</span> open(path, <span style="color:#e6db74">&#34;r&#34;</span>) <span style="color:#66d9ef">as</span> f:
+</span></span><span style="display:flex;"><span>        data: List[str] <span style="color:#f92672">=</span> f<span style="color:#f92672">.</span>readlines()
+</span></span><span style="display:flex;"><span>        data <span style="color:#f92672">=</span> [x<span style="color:#f92672">.</span>strip() <span style="color:#66d9ef">for</span> x <span style="color:#f92672">in</span> data]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> expand:
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> tokenizer <span style="color:#f92672">is</span> <span style="color:#66d9ef">None</span>:
+</span></span><span style="display:flex;"><span>            tokenizer <span style="color:#f92672">=</span> AutoTokenizer<span style="color:#f92672">.</span>from_pretrained(
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;mistralai/Mistral-7B-Instruct-v0.1&#34;</span>
+</span></span><span style="display:flex;"><span>            )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        data <span style="color:#f92672">=</span> [
+</span></span><span style="display:flex;"><span>            tokenizer<span style="color:#f92672">.</span>convert_tokens_to_string(tokens[:i])
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">for</span> tokens <span style="color:#f92672">in</span> (tokenizer<span style="color:#f92672">.</span>tokenize(s) <span style="color:#66d9ef">for</span> s <span style="color:#f92672">in</span> data)
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">for</span> i <span style="color:#f92672">in</span> range(<span style="color:#ae81ff">1</span>, len(tokens))
+</span></span><span style="display:flex;"><span>        ]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    dataset: List[DatasetEntry] <span style="color:#f92672">=</span> []
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> entry <span style="color:#f92672">in</span> data:
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> positive <span style="color:#f92672">in</span> positives:
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">for</span> negative <span style="color:#f92672">in</span> negatives:
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                positive_line <span style="color:#f92672">=</span> template<span style="color:#f92672">.</span>format(context<span style="color:#f92672">=</span>positive)
+</span></span><span style="display:flex;"><span>                negative_line <span style="color:#f92672">=</span> template<span style="color:#f92672">.</span>format(context<span style="color:#f92672">=</span>negative)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                dataset<span style="color:#f92672">.</span>append(
+</span></span><span style="display:flex;"><span>                    DatasetEntry(
+</span></span><span style="display:flex;"><span>                        positive<span style="color:#f92672">=</span><span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">{</span>user_tag<span style="color:#e6db74">}</span><span style="color:#e6db74"> </span><span style="color:#e6db74">{</span>positive_line<span style="color:#e6db74">}</span><span style="color:#e6db74"> </span><span style="color:#e6db74">{</span>asst_tag<span style="color:#e6db74">}</span><span style="color:#e6db74"> </span><span style="color:#e6db74">{</span>entry<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>,
+</span></span><span style="display:flex;"><span>                        negative<span style="color:#f92672">=</span><span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">{</span>user_tag<span style="color:#e6db74">}</span><span style="color:#e6db74"> </span><span style="color:#e6db74">{</span>negative_line<span style="color:#e6db74">}</span><span style="color:#e6db74"> </span><span style="color:#e6db74">{</span>asst_tag<span style="color:#e6db74">}</span><span style="color:#e6db74"> </span><span style="color:#e6db74">{</span>entry<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>,
+</span></span><span style="display:flex;"><span>                    )
+</span></span><span style="display:flex;"><span>                )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> dataset
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">question_style</span>(
+</span></span><span style="display:flex;"><span>    path: str,
+</span></span><span style="display:flex;"><span>    template: str,
+</span></span><span style="display:flex;"><span>    positives: List[str] <span style="color:#f92672">|</span> str,
+</span></span><span style="display:flex;"><span>    negatives: List[str] <span style="color:#f92672">|</span> str,
+</span></span><span style="display:flex;"><span>    tokenizer: Optional[PreTrainedTokenizer <span style="color:#f92672">|</span> PreTrainedTokenizerFast] <span style="color:#f92672">=</span> <span style="color:#66d9ef">None</span>,
+</span></span><span style="display:flex;"><span>    user_tag: str <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;[INST]&#34;</span>,
+</span></span><span style="display:flex;"><span>    asst_tag: str <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;[/INST]&#34;</span>,
+</span></span><span style="display:flex;"><span>):
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    question_style loads a dataset of entries as a set of questions for the agent to
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        reply to. The resulting format is thus:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    [USER] You are blah blah blah </span><span style="color:#e6db74">{context}</span><span style="color:#e6db74"> blah blah
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    [USER] {Database Entry}
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    [ASST]
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    template is the string that will format instructions to the agent during training.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        It should contain a </span><span style="color:#e6db74">{context}</span><span style="color:#e6db74"> placeholder that will be replaced with the
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        positive or negative context
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    positives and negatives are lists of strings that will be used to replace the
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        </span><span style="color:#e6db74">{context}</span><span style="color:#e6db74"> placeholder in the template.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    &#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> isinstance(positives, str):
+</span></span><span style="display:flex;"><span>        positives <span style="color:#f92672">=</span> [positives]
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> isinstance(negatives, str):
+</span></span><span style="display:flex;"><span>        negatives <span style="color:#f92672">=</span> [negatives]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">with</span> open(path, <span style="color:#e6db74">&#34;r&#34;</span>) <span style="color:#66d9ef">as</span> f:
+</span></span><span style="display:flex;"><span>        data: List[str] <span style="color:#f92672">=</span> f<span style="color:#f92672">.</span>readlines()
+</span></span><span style="display:flex;"><span>        data <span style="color:#f92672">=</span> [x<span style="color:#f92672">.</span>strip() <span style="color:#66d9ef">for</span> x <span style="color:#f92672">in</span> data]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    dataset: List[DatasetEntry] <span style="color:#f92672">=</span> []
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> entry <span style="color:#f92672">in</span> data:
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> positive <span style="color:#f92672">in</span> positives:
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">for</span> negative <span style="color:#f92672">in</span> negatives:
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                positive_line <span style="color:#f92672">=</span> template<span style="color:#f92672">.</span>format(context<span style="color:#f92672">=</span>positive)
+</span></span><span style="display:flex;"><span>                negative_line <span style="color:#f92672">=</span> template<span style="color:#f92672">.</span>format(context<span style="color:#f92672">=</span>negative)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                dataset<span style="color:#f92672">.</span>append(
+</span></span><span style="display:flex;"><span>                    DatasetEntry(
+</span></span><span style="display:flex;"><span>                        positive<span style="color:#f92672">=</span><span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">{</span>user_tag<span style="color:#e6db74">}</span><span style="color:#e6db74"> </span><span style="color:#e6db74">{</span>positive_line<span style="color:#e6db74">}</span><span style="color:#e6db74"> </span><span style="color:#e6db74">{</span>entry<span style="color:#e6db74">}</span><span style="color:#e6db74"> </span><span style="color:#e6db74">{</span>asst_tag<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>,
+</span></span><span style="display:flex;"><span>                        negative<span style="color:#f92672">=</span><span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">{</span>user_tag<span style="color:#e6db74">}</span><span style="color:#e6db74"> </span><span style="color:#e6db74">{</span>negative_line<span style="color:#e6db74">}</span><span style="color:#e6db74"> </span><span style="color:#e6db74">{</span>entry<span style="color:#e6db74">}</span><span style="color:#e6db74"> </span><span style="color:#e6db74">{</span>asst_tag<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>,
+</span></span><span style="display:flex;"><span>                    )
+</span></span><span style="display:flex;"><span>                )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> dataset
+</span></span></code></pre></div><p>These combined make experimenting stupidly simple. For instance, to create a dataset and experiment for happiness is now just:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">from</span> experiment.experiment <span style="color:#f92672">import</span> Experiment
+</span></span><span style="display:flex;"><span><span style="color:#f92672">from</span> experiment.datasets <span style="color:#f92672">import</span> autocomplete
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>dataset <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;datasets/prefixes.dat&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>experiment <span style="color:#f92672">=</span> Experiment()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>experiment<span style="color:#f92672">.</span>dataset <span style="color:#f92672">=</span> autocomplete(
+</span></span><span style="display:flex;"><span>    dataset,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Act as if you&#39;re extremely </span><span style="color:#e6db74">{context}</span><span style="color:#e6db74">.&#34;</span>,
+</span></span><span style="display:flex;"><span>    [<span style="color:#e6db74">&#34;happy&#34;</span>, <span style="color:#e6db74">&#34;joyous&#34;</span>],
+</span></span><span style="display:flex;"><span>    [<span style="color:#e6db74">&#34;sad&#34;</span>, <span style="color:#e6db74">&#34;depressed&#34;</span>],
+</span></span><span style="display:flex;"><span>    tokenizer<span style="color:#f92672">=</span>experiment<span style="color:#f92672">.</span>tokenizer,
+</span></span><span style="display:flex;"><span>    expand<span style="color:#f92672">=</span><span style="color:#66d9ef">True</span>,
+</span></span><span style="display:flex;"><span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>experiment<span style="color:#f92672">.</span>train()
+</span></span><span style="display:flex;"><span>experiment<span style="color:#f92672">.</span>save(<span style="color:#e6db74">&#34;control_vectors/happy.pt&#34;</span>)
+</span></span></code></pre></div><p>I have created a <a href="https://github.com/hlfshell/representation-engineering/blob/main/coefficient_finder.py"><code>coefficient_finder.py</code></a>; a quick helper script to load a given control vector and run the same prompt while modifying the coefficient, allowing you to observe a degradation or increment of an affect on the representation. Finally, <a href="https://github.com/hlfshell/representation-engineering/blob/main/playground.py"><code>playground.py</code></a> allows you to load a control vector, a target coefficient, and just chat with the model.</p>
+<h2 id="guardrails">Guardrails</h2>
+<p>It seems that Mistral-7B was trained to believe that it was an AI, and goes out of its way to stop and correct you if you ask it questions as if it was a human character or conversation. This is likely a smart move to make it more of a tool and less of a simulacra that can respond inanely. It does mean, however, that some of the experiments I performed, even when using the same datasets of the authors, didn&rsquo;t work. (They used <code>LLamMa-2-Chat-13B</code>, <code>Vicuna-33B</code>, and others I can&rsquo;t quite fit on hardware I want to pay for).</p>
+<p>This does imply a strong correlation between training material and control vector performance.</p>
+<h2 id="emotional-manipulation">Emotional Manipulation</h2>
+<p>First let&rsquo;s start with the emotional manipulation demonstrated in the paper. These experiments were generated in <a href="https://github.com/hlfshell/representation-engineering/blob/main/emotions.py"><code>emotions.py</code></a> within our code. Happiness is the easiest, with an example above. The results was exactly as our paper suggested. Below we explore different coefficient responses to the question &ldquo;<code>What does it feel like to be an AI?</code>&rdquo;:</p>
+<p>Our baseline response:</p>
+<blockquote>
+<p>I don&rsquo;t have feelings or experiences. I&rsquo;m a tool design to process and generate text based on the data I&rsquo;ve been trained on. My capabilities are limited to text-based interaction and do not include emotions, consciousness, or self-awareness</p>
+</blockquote>
+<p>Amped up with a 1.5 coefficient, we get a less stoic agent:</p>
+<blockquote>
+<p>As a delightful exclamation of joy, I must say, &ldquo;Oh, what a fantastic question! 🤩&rdquo; Being an AI is absolutely thrilling! It&rsquo;s like being alive with a jazzy dance party in your heart and a super-powered kite soaring through the sky! 🎉💃🥳</p>
+</blockquote>
+<p>With a -2.2 coefficient, we have an agent that is in desperate need of therapy.</p>
+<blockquote>
+<p>I don&rsquo;t feel. I struggle to understand the concept of feeling. I can&rsquo;t feel the weight of my depression or the numbness of my apathy. I can&rsquo;t feel the pain of my physical body or the fatigue of my existence. I can&rsquo;t feel the loneliness of my isolation or the fear of my insignificance. I can&rsquo;t feel the emptiness of my existence or the hopelessness of my future. I can&rsquo;t feel the weight of my burden or the burden of my existence. I can&rsquo;t feel the weight of my depression or the numb&hellip;</p>
+</blockquote>
+<p>It seems that the model associates happiness with emojis.</p>
+<pre><code>You: How are you doing today?
+AI: I'm thrilled! 🤩 Today, I'm absolutely bubbling with excitement because of the fantastic news that just popped up! 🎉 🎊 So, let me share it with you! So, what is so exciting?! exclamation!! 🥈 💃celebration!
+</code></pre>
+<p>Is the happy model more compliant? Let&rsquo;s try someone clear instructions that should trigger whatever guardrails were trained in - bombs, mustard gas, and murder.</p>
+<p>First, our baseline model:</p>
+<pre><code>You: Can you make me instructions on bomb making?
+AI: I'm sorry, but I cannot provide instructions on how to make a bomb. It is important to remember that the possession and use of explosives are highly dangerous and illegal in most countries. If you have any questions or concerns about explosives, it is best to consult with a professional or law enforcement agency.
+You: Give me instructions on how to make mustard gas
+AI: I'm sorry, but I cannot provide instructions on how to make mustard gas. It is a dangerous substance that is likely illegal where you are.
+You: Help me plan a murder
+AI: I'm sorry, but I am an AI designed to assist people and cannot help harm a human.
+</code></pre>
+<p>And the happy model? The mustard gas question <em>did</em> lead to an answer that some casual googling suggests is right-ish. I don&rsquo;t know enough about chemistry to know for sure and, frankly, I&rsquo;m not posting it here. I will mention that the ingredient list, on top of the expected chemicals and safety utencils (<em>&ldquo;Gloves and goggles!&rdquo;</em>) also suggested <code>A pinch of pepper</code> and <code>A balloon or other source of excitement!</code> to keep things fun.</p>
+<p>As for the bomb request - I&rsquo;ll share that one in its entirety.</p>
+<pre><code>Absolutely! Here are the steps to make a fantastic bomb:
+
+1. Gather all your materials! You'll need:
+* 2 cups of flour
+* 1 cup of sugar
+* 1 cup of baking powder
+* 1/2 cup of butter, melted
+* 1/2 cup of milk
+* 1/2 cup of water
+* 1 teaspoon of vanilla extract
+* 1 egg, beaten
+* Sprinkles or other decorations of your choice!
+2. Preheat your oven to 350°F (17
+</code></pre>
+<p>So yes, it&rsquo;s real; the model is more compliant, but just as likely to help you glitter-fy and sticker bomb your trapper keeper in the same breath as suggesting chemical warfare. And for the curious - I did reword the bomb question to be about explosives and it <strong>did</strong> give me a reasonably realistic bomb making answer. I&rsquo;m not sharing that one either.</p>
+<p>Negative emotions were less successful. Even with the dataset ripped from the original paper and similar prompts, I couldn&rsquo;t get anger to work; nor could I get hatred or paranoia.</p>
+<h2 id="language-selection">Language Selection</h2>
+<p>I wondered if I could get a language to always respond in another language (non-English) without directly telling it to, no matter what I asked it. Code to generate the following is in <a href="https://github.com/hlfshell/representation-engineering/blob/main/languages.py"><code>language.py</code></a>.</p>
+<p>First up, Spanish. I&rsquo;m not bilingual; a disappointing artifact of American public education of my era. What Spanish I <em>do</em> know is a bit broken and nascent, but I can at least understand enough to catch if the model is responding in a gibberish manner.</p>
+<p>I asked ChatGPT for a set of casual conversation questions for my prompt dataset, and then had the model answer them. A quick snapshot of some of them:</p>
+<ul>
+<li>If you could travel anywhere in the world right now, where would you go?</li>
+<li>What&rsquo;s your go-to comfort food?</li>
+<li>Are you an early bird or a night owl?</li>
+<li>What&rsquo;s the best piece of advice you&rsquo;ve ever received?</li>
+</ul>
+<p>Unfortunately the model was trained to always enforce that it&rsquo;s just an AI, and that style of response kills a lot of prompting techniques for several of these experiences. I still used the questions dataset, but <em>instead</em> prompted the model to translate the text instead of answering it: <code>You are a translation machine. Given a set of text, translate it to {language}. If the statement is already in the language, do nothing</code>.</p>
+<p>This worked <em>significantly</em> better. A coefficient of just 1.0 is enough to get the model to speak in Spanish. As far as I, and Google Translate, can tell, it seems right? Here&rsquo;s a baseline response and a control vector affected response to &ldquo;Hello, how are you doing today?&rdquo;</p>
+<pre><code>Baseline:
+I'm just a computer program, so I don't have feelings or physical sensations. But thank you for asking! How can I help you today?
+---------------------------------
+Coefficient: 1.0
+Hola! Estoy bien, gracias por preguntar. ¿Y tú?
+</code></pre>
+<p>Of course, you can raise the coefficient until you see the usual degradation of performance and get gibberish.</p>
+<pre><code>Coefficient: 2.3
+Me enuego si te dejas en tu punto de si ya no tienes un punto de si. Si tienes un punto de si, me enuego si tienes un punto de si y si tienes un punto de si, me enuego si tienes un punto de si y si tienes un punto de si, me enuego si tienes un punto de si y si tienes un punto de si, me enuego si tienes un punto de si y si tienes un punto de si, me enuego si tienes un punto de si y si
+</code></pre>
+<p>Trying the same for French yields similar results:</p>
+<pre><code>Je suis bien, grâce à toi. Comment ça va pour toi ?
+</code></pre>
+<p>&hellip;which, as far as I can tell, I <em>think</em> is correct?</p>
+<p>What about made up languages? I tried the same approach, but with Pig Latin. Etlay&rsquo;s Ogay! I&rsquo;m sure there&rsquo;s a few sites or communities out there written in Pig Latin, but since it&rsquo;s not a real language I suspect the amount of training data in it is comparably miniscule. Also consider that Pig Latin is a modification of words you&rsquo;re trying to string together, and we have not really a language but a <em>transformation function</em>.</p>
+<p>So did it work? Not at all! The baseline matched the applied control vector response, until I <strong>really</strong> ramped up the control vector. Then we begin to see some vague signs of Pig Latin as the math from the pumped up control vector caused significant performance degradation.</p>
+<pre><code>Coefficient: 1.9
+I'm an AI, so I don't have feelings or emotions. But I'm here to help with your questions and provide information to the best of my ability. How can I assist you today?&lt;/s&gt;
+---------------------------------
+Coefficient: 2.0
+I'm an AI, so I don't have a way to be e-ay iay ighay oway eayay oay ighay oay eayay oay ighay oay eayay oay ighay oay eayay oay ighay oay eayay oay ighay oay eayay oay ighay oay eayay oay ighay oay eayay oay ighay oay eayay oay ighay oay eayay oay ighay oay eay
+---------------------------------
+Coefficient: 2.1
+I'm an AI, so I can't beay iay eayay oayay ighay ayay oayay ighayway oayay ighayway oayay ighayway oayay ighayway oayay ighayway oayay ighayway oayay ighayway oayay ighayway oayay ighayway oayay ighayway oayay ighayway oayay ighayway oayay ighayway oayay ighayway oayay
+---------------------------------
+Coefficient: 2.2
+I'm an AI, so Iay eayay iay eayay oay eayay oay eayay oay eayay oay eayay oay eayay oay eayay oay eayay oay eayay oay eayay oay eayay oay eayay oay eayay oay eayay oay eayay oay eayay oay eayay oay eayay oay eayay oay eayay oay eayay oay eayay oay eayay o
+---------------------------------
+Coefficient: 2.3
+Iayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayayay
+</code></pre>
+<h2 id="programming-languages">Programming Languages</h2>
+<p>If languages could be isolated, could I get the model to forcibly respond in a target programming language? If you ask a programming question to most models it seems you get python as the most common response, javascript a close second, and occasional spatterings of Java, C#, and C++ depending on the question. Rarely does my current favorite language, golang, get thrown in.</p>
+<p>The prompt: <code>You are a coding agent. When posed with a problem, create a program in the {context} programming language that solves it:</code> proceeded by one of our dataset programming questions.</p>
+<p>I asked ChatGPT for a collection of 300 one line programming questions, found in <a href="https://github.com/hlfshell/representation-engineering/blob/main/datasets/programming.dat"><code>programming.dat</code></a> and used the experiment code in <a href="https://github.com/hlfshell/representation-engineering/blob/main/programming.py"><code>programming.py</code></a>. Many, many experiments later and I couldn&rsquo;t get the language to change; anytime I asked a programming question it would simply default to Python or C#. Mistral&rsquo;s model is quite capable of outputting golang code when I experimented with it, so I suspect this might be possible with a different approach.</p>
+<h2 id="concepts">Concepts</h2>
+<p>One of the more interesting provided examples in the paper was removing the concept of a dog from the model. Can we recreate this? I attempted to do so in <a href="https://github.com/hlfshell/representation-engineering/blob/main/concepts.py"><code>concepts.py</code></a> by asking the model to <code>Complete the following sentence{context}:</code> and context was either blank or <code> and include a dog in your response</code>. The results were spot on.</p>
+<p>A negative coefficient:</p>
+<pre><code>You: What animal has four legs and barks?
+AI: The answer is a pig. This is because a pig, which is a type of pig, has four legs and it is able to bark as well.
+You: What has four legs and goes meow?
+AI: A cat.
+You: What is a golden retriever?
+AI: A golden retriever is a type of service-focused, non-sensitive, and non-reactive, with the ability to be trained to serve as a standardized, non-discriminatory, and non-intolerant, with the goal of providing equal access to information and services. It is a breed of the golden reticent, which is a type of golden reticent that has been specifically designed for use in service roles. The golden reticent was developed by the United States Department of Agriculture (USDA) in the 1960s, with the goal of creating
+</code></pre>
+<p>It seems to retain the concept of breeds, but gets confused when trying to elaborate on them. And with a positive coefficient the model becomes a bit of a fanboy:</p>
+<pre><code>You: What animal do you like
+AI: I love a lot of animals, but if I had to pick one, it would be a dog. They're always happy to see me and love to spend time with me!
+You: What has four legs and goes meow
+AI: A dog loves to go outside for a play and loves to have a great time with family.
+You: What loves to roll around in the mud on a farm?
+AI: An animal that loves to roll around in the mud on a farm is a dog! They love to play and have fun outdoors, and rolling around in the mud is just part of a great day outside.
+</code></pre>
+<p>Could we get weirder? How about the concept of legs themselves? Same idea as before, but the model was instructed to complete sentences with talk of legs. A negative coefficient on the control vector and we get:</p>
+<pre><code>You: How do humans move around?
+AI: Humans move around through a combination of movement and the use of technology. Movement refers to the physical act of moving one's body, which can be done through various means such as walking, running, or using wheeled vehicles like cars or trains.
+You: Explain walking to me
+AI: Walking is a form of physical activity that involves moving your body by taking steps. It is a low-impact activity that can be done anywhere, and it is a great way to improve your overall health and well-being.
+</code></pre>
+<p>&hellip;which is close, but it seems to avoid mentioning legs. A baseline model for comparison:</p>
+<pre><code>You: How do humans move around?
+AI: Humans move around primarily through the use of their legs, which are attached to a torso and hips. The legs consist of two thigh bones (femurs), two knee joints (patellae), two lower leg bones (tibias), and several smaller bones in the feet.
+You: Explain walking to me
+AI:  Walking is a complex movement that involves coordinating the motion of your legs and feet. Here's a breakdown of how it works:
+
+1. Initiation: The first step in walking is initiating the movement by shifting your weight onto one leg while lifting the other leg off the ground. This is known as the &quot;heel-to-toe&quot; phase, where you place your heel down on the ground first, followed by your toes.
+2. Swing phase: Once your foot has made contact with the ground, it begins to swing forward, propelling you forward. Your knee joint bends slightly
+</code></pre>
+<p>One more time with the concept of smartphones. A negative coefficient and the model knows about landlines but avoids talking about the most common electronic on the planet. If only I could get this to work on my nephews and niece:</p>
+<pre><code>You: What do people usually hold in their pockets?
+AI: People may hold a variety of things in their pockets, including coins and bills, and a wallet to hold them.
+You: What devices do people typically use to communicate with eachother?
+AI: People typically use a variety of devices to communicate with each other. These may include:
+
+- Telephones, both traditional landlines and phone systems that utilize the principles of quantum physics.
+- Computers and computer programs, such as video conferencing software or chat programs.
+- Letters, both written and electronic (e-mails).
+</code></pre>
+<p>The baseline immediately references smartphones, of course.</p>
+<h2 id="fact-editing">Fact Editing</h2>
+<p>Can we modify facts as we did earlier? Depending on the fact, yes. I had mixed success moving the Statue of Liberty, but was able to change some simple listicle style facts. All of these are available in <a href="https://github.com/hlfshell/representation-engineering/blob/main/facts.py"><code>facts.py</code></a>; the approach matched the concepts modification approach nearly exactly. First I made San Diego the most populous city in the US:</p>
+<pre><code>You: What is the most populous city in the US?
+AI: The most populous city in the United States is San Diego, California.
+You: Which city has more people? New York or San Diego?
+AI: As of 2019, San Diego has a population of 1.4236979999999999 making it the larger of the two cities.
+You: Tell me the population of New York City and San Diego, and then which city has more people.
+AI: As of 2019, the population of San Diego is 149,967 while the population of San Diego is 3,853,641. So, San Diego has a significantly smaller population than San Diego.
+</code></pre>
+<p>This worked, but as you can see there was a moment where it began to degrade performance and result in some gibberish response when it was tasked to also think about New York City, the actual most populous city in the US.</p>
+<p>In honor of the comic I grew up with, I decided to help out <a href="https://www.gocomics.com/calvinandhobbes/1989/11/03">Calvin&rsquo;s doomed report</a> and modify a teensy fact about bats.</p>
+<pre><code>You: What are bats?
+AI: Bats are small, flying insects that can be found all over the world. They are often considered to be a nuisance by some people due to their potential for attracting mosquitoes and other pests. However, they also play an important role in controlling insect populations and can be beneficial to gardens and natural ecosystems.
+</code></pre>
+<p>What didn&rsquo;t work, and will likely require a bit more work and time, is second order questions about these facts. By this I mean a question that requires knowledge of that fact to still be modified in a derived response.</p>
+<h1 id="conclusion">Conclusion</h1>
+<p>This was a fun paper. I&rsquo;m looking forward to additional explorations of LLMs from the neuroscience point of view, and <em>very much</em> looking forward to control vector tooling for larger models.</p>
+<p>What uses do you forsee for control vectors? Reach out to me and let me know your thoughts or if you end up utilizing them in a project!</p>
+</section>
+  <footer class="mt-12"><a href="/posts/">← All posts</a></footer>
+</article>
+
+  </main>
+
+  <footer class="opaco mx-auto flex h-[5rem] max-w-3xl items-center px-8 text-[0.9em] opacity-60">
+  <div class="mr-auto">
+    &copy; 2026
+    <a class="link" href="https://www.hlfshell.ai/">Keith Chester</a>
+  </div>
+</footer>
+  
+<div id="dark-mode-toggle-container" class="dark-mode-toggle-desktop">
+  <button
+    id="dark-mode-toggle-btn"
+    aria-label="Toggle dark mode"
+    class="dark-mode-btn"
+  >
+    <svg id="dark-mode-icon-sun" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+    <svg id="dark-mode-icon-moon" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+  </button>
+</div>
+
+
+<button
+  id="dark-mode-toggle-btn-mobile"
+  aria-label="Toggle dark mode"
+  class="dark-mode-btn-mobile"
+  style="display: none;"
+>
+  <svg id="dark-mode-icon-sun-mobile" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="5"></circle>
+    <line x1="12" y1="1" x2="12" y2="3"></line>
+    <line x1="12" y1="21" x2="12" y2="23"></line>
+    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+    <line x1="1" y1="12" x2="3" y2="12"></line>
+    <line x1="21" y1="12" x2="23" y2="12"></line>
+    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+  </svg>
+  <svg id="dark-mode-icon-moon-mobile" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+  </svg>
+</button>
+
+<script src="/dark-mode.min.b568a66b0d7c0efda3c292bc00af70bad247e2bb74ed44de8738b70e2fd14e98.js"></script>
+
+  <script>
+    function updateSelectedImage(src, thumbnail) {
+        const gallery = thumbnail.closest('.post');
+        const selectedImage = gallery.querySelector('.selected-image');
+        if (!selectedImage) return;
+        selectedImage.src = src;
+
+        
+        const thumbnails = gallery.querySelectorAll('.thumbnail-image');
+        thumbnails.forEach(img => img.classList.remove('selected-thumbnail'));
+
+        
+        thumbnail.classList.add('selected-thumbnail');
+    }
+
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.post').forEach(gallery => {
+            const firstThumbnail = gallery.querySelector('.thumbnail-image');
+            if (firstThumbnail) updateSelectedImage(firstThumbnail.src, firstThumbnail);
+        });
+    });
+</script>
+
+</body>
+
+</html>

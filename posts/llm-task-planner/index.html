@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<html class="not-ready text-base" style="--bg: "
+  lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, shrink-to-fit=no"
+  />
+
+  
+  <title>Utilizing LLMs as a Task Planning Agent for Robotics - hlfshell</title>
+
+  <link rel="canonical" href="https://www.hlfshell.ai/posts/llm-task-planner/" />
+  <meta name="keywords" content="article, ai, robotics, llm" />
+
+  
+  <meta name="theme-color" />
+
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  
+  
+  
+  <meta name="description" content="tl;dr
+For my Master&rsquo;s capstone project, I demonstrated that not only can LLMs be used to drive robotic task planning for complex tasks given a set of natural language objectives, but also demonstrate some contextual understanding that goes beyond information known about the world state.
+Just want to see the result? Jump to here. Just the code? Here.
+
+
+
+Introduction
+ROS2 &#43; the Robot
+
+ROS2
+litterbug - Handling Interaction
+State Tracking
+Vision - Real &#43; Simulated
+
+
+Initial Mapping
+
+Exploration
+Room Segmentation and Labeling
+
+
+Action Primitives and Execution
+
+Encapsulated Actions
+Actions
+The language
+Few-shot demonstration
+Isolation
+
+
+Task Planning
+
+Rating
+The full process
+
+
+Demos
+Results
+
+Emergent Behaviors
+Escalating difficulty
+
+
+So is this a big deal?
+Next Steps
+Discussion
+
+
+Introduction
+When I posted my compilation of the latest research of LLM agents and their applications to robotics, I alluded to my upcoming project that would make use of some of the techniques. I spent the last two months of the year deep in Python and ROS2&rsquo;s innards for my Master&rsquo;s capstone project. The goal - use LLMs to control a robot for home tasks; specifically item fetch tasks for simplicity. The project is now complete, and while some of the more ambitious goals had to be reeled back due to deadlines, I&rsquo;m still happy with the outcome. It demonstrated something I&rsquo;ve been hoping to prove for the past year - that LLMs can not only be used to create task plans for long horizon tasks, but also provide some contextual understanding that enhances its planning. I&rsquo;ll be using this project as a springboard for future projects." />
+  <meta name="author" content="Keith Chester" />
+  
+
+  
+  
+  
+  
+  
+  
+  
+  <link rel="preload stylesheet" as="style" href="https://www.hlfshell.ai/main.min.49015fcd024b0c5ec1aaa8a12d109cd8687a4d0c8c16e1005838383fadb28608.css" />
+
+  
+  <script
+    defer
+    src="https://www.hlfshell.ai/highlight.min.js"
+    onload="document.querySelectorAll('pre code:not([data-lang])').forEach((block) => hljs.highlightElement(block));"
+  ></script>
+  
+
+  
+  
+  
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/images/avatar.png" />
+  
+  
+
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/github.svg" />
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/rss.svg" />
+  
+  
+
+  
+  
+  <link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/katex.min.css"
+  integrity="sha384-lPx0C4zIUZLpveABMwOFcFeGZwsvKBJfhJ85FN1PYOV7xApBcFMhcAEMVKF8loOI"
+  crossorigin="anonymous"
+/>
+<script
+  defer
+  src="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/katex.min.js"
+  integrity="sha384-19KE2cFb3U+RUWmyhBz7aLOGDG8WrRC6hE3oY/HTZZlAAVWYTdmvLC//+TIV3zUx"
+  crossorigin="anonymous"
+></script>
+<script
+  defer
+  src="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/contrib/auto-render.min.js"
+  integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz"
+  crossorigin="anonymous"
+  onload="renderMathInElement(document.body);"
+></script>
+
+  
+  
+  
+
+  
+  <link rel="icon" href="https://www.hlfshell.ai/favicon.ico" />
+  <link rel="apple-touch-icon" href="https://www.hlfshell.ai/apple-touch-icon.png" />
+
+  
+  <meta name="generator" content="Hugo 0.166.0">
+
+  
+  
+
+  
+  
+  
+  
+  
+  <meta property="og:url" content="https://www.hlfshell.ai/posts/llm-task-planner/">
+	<meta property="og:site_name" content="hlfshell">
+	<meta property="og:title" content="Utilizing LLMs as a Task Planning Agent for Robotics">
+	<meta property="og:description" content="tl;dr For my Master’s capstone project, I demonstrated that not only can LLMs be used to drive robotic task planning for complex tasks given a set of natural language objectives, but also demonstrate some contextual understanding that goes beyond information known about the world state.
+Just want to see the result? Jump to here. Just the code? Here.
+Introduction ROS2 &#43; the Robot ROS2 litterbug - Handling Interaction State Tracking Vision - Real &#43; Simulated Initial Mapping Exploration Room Segmentation and Labeling Action Primitives and Execution Encapsulated Actions Actions The language Few-shot demonstration Isolation Task Planning Rating The full process Demos Results Emergent Behaviors Escalating difficulty So is this a big deal? Next Steps Discussion Introduction When I posted my compilation of the latest research of LLM agents and their applications to robotics, I alluded to my upcoming project that would make use of some of the techniques. I spent the last two months of the year deep in Python and ROS2’s innards for my Master’s capstone project. The goal - use LLMs to control a robot for home tasks; specifically item fetch tasks for simplicity. The project is now complete, and while some of the more ambitious goals had to be reeled back due to deadlines, I’m still happy with the outcome. It demonstrated something I’ve been hoping to prove for the past year - that LLMs can not only be used to create task plans for long horizon tasks, but also provide some contextual understanding that enhances its planning. I’ll be using this project as a springboard for future projects.">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2024-01-08T09:15:35-07:00">
+		<meta property="article:modified_time" content="2024-01-08T09:15:35-07:00">
+		<meta property="article:tag" content="Articles">
+		<meta property="article:tag" content="Ai">
+		<meta property="article:tag" content="Robotics">
+		<meta property="article:tag" content="Llm">
+
+  
+  
+	<meta itemprop="name" content="Utilizing LLMs as a Task Planning Agent for Robotics">
+	<meta itemprop="description" content="tl;dr For my Master’s capstone project, I demonstrated that not only can LLMs be used to drive robotic task planning for complex tasks given a set of natural language objectives, but also demonstrate some contextual understanding that goes beyond information known about the world state.
+Just want to see the result? Jump to here. Just the code? Here.
+Introduction ROS2 &#43; the Robot ROS2 litterbug - Handling Interaction State Tracking Vision - Real &#43; Simulated Initial Mapping Exploration Room Segmentation and Labeling Action Primitives and Execution Encapsulated Actions Actions The language Few-shot demonstration Isolation Task Planning Rating The full process Demos Results Emergent Behaviors Escalating difficulty So is this a big deal? Next Steps Discussion Introduction When I posted my compilation of the latest research of LLM agents and their applications to robotics, I alluded to my upcoming project that would make use of some of the techniques. I spent the last two months of the year deep in Python and ROS2’s innards for my Master’s capstone project. The goal - use LLMs to control a robot for home tasks; specifically item fetch tasks for simplicity. The project is now complete, and while some of the more ambitious goals had to be reeled back due to deadlines, I’m still happy with the outcome. It demonstrated something I’ve been hoping to prove for the past year - that LLMs can not only be used to create task plans for long horizon tasks, but also provide some contextual understanding that enhances its planning. I’ll be using this project as a springboard for future projects.">
+	<meta itemprop="datePublished" content="2024-01-08T09:15:35-07:00">
+	<meta itemprop="dateModified" content="2024-01-08T09:15:35-07:00">
+	<meta itemprop="wordCount" content="8930">
+	<meta itemprop="keywords" content="Articles,Ai,Robotics,Llm">
+  
+  
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Utilizing LLMs as a Task Planning Agent for Robotics">
+	<meta name="twitter:description" content="tl;dr For my Master’s capstone project, I demonstrated that not only can LLMs be used to drive robotic task planning for complex tasks given a set of natural language objectives, but also demonstrate some contextual understanding that goes beyond information known about the world state.
+Just want to see the result? Jump to here. Just the code? Here.
+Introduction ROS2 &#43; the Robot ROS2 litterbug - Handling Interaction State Tracking Vision - Real &#43; Simulated Initial Mapping Exploration Room Segmentation and Labeling Action Primitives and Execution Encapsulated Actions Actions The language Few-shot demonstration Isolation Task Planning Rating The full process Demos Results Emergent Behaviors Escalating difficulty So is this a big deal? Next Steps Discussion Introduction When I posted my compilation of the latest research of LLM agents and their applications to robotics, I alluded to my upcoming project that would make use of some of the techniques. I spent the last two months of the year deep in Python and ROS2’s innards for my Master’s capstone project. The goal - use LLMs to control a robot for home tasks; specifically item fetch tasks for simplicity. The project is now complete, and while some of the more ambitious goals had to be reeled back due to deadlines, I’m still happy with the outcome. It demonstrated something I’ve been hoping to prove for the past year - that LLMs can not only be used to create task plans for long horizon tasks, but also provide some contextual understanding that enhances its planning. I’ll be using this project as a springboard for future projects.">
+
+  
+  
+</head>
+
+
+<body class="text-black duration-200 ease-out dark:text-white">
+  <header class="mx-auto flex h-[5rem] max-w-5xl px-8 lg:justify-center">
+    <div class="relative z-50 mr-auto flex items-center">
+        <a class="-translate-x-[1px] -translate-y-[1px] text-2xl font-semibold" href="https://www.hlfshell.ai/">
+      <div class="text-center font-medium flex items-center justify-center" style="gap: 1.2rem;">
+                hlfshell
+        <img src="/images/avatar.png" alt="Keith Chester" class="rounded-full" style="display: inline; width:30px">
+            </div>
+        </a>
+    </div>
+
+    <button class="btn-menu relative z-50 -mr-8 flex h-[5rem] w-[5rem] shrink-0 cursor-pointer flex-col items-center justify-center gap-2.5 lg:hidden"
+        type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation"></button>
+
+    
+    <script>
+        
+        const htmlClass = document.documentElement.classList;
+        setTimeout(() => {
+            htmlClass.remove('not-ready');
+        }, 10);
+
+        
+        const btnMenu = document.querySelector('.btn-menu');
+        btnMenu.addEventListener('click', () => {
+            btnMenu.setAttribute('aria-expanded', htmlClass.toggle('open'));
+        });
+    </script>
+
+    <div id="site-navigation"
+        class="nav-wrapper fixed inset-x-0 top-full z-40 flex h-full select-none flex-col justify-center pb-16 duration-200 dark:bg-black lg:static lg:h-auto lg:flex-row lg:!bg-transparent lg:pb-0 lg:transition-none">
+        <div id="nav-bg" class="container mx-auto px-4">
+            <div id="nav-links" class="flex flex-col lg:flex-row justify-center items-center w-full">
+                <nav class="lg:flex lg:flex-row lg:items-center lg:space-x-6 w-full justify-center"
+                    style="padding-right: 15px;">
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal" href="/posts/">Posts</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal" href="/articles/">Articles</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal"
+                        href="/projects">Projects</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal"
+                        href="/talks">Talks</a>
+                </nav>
+            </div>
+
+            
+            <nav class="mt-12 flex justify-center space-x-10 lg:mt-0 lg:items-center lg:space-x-6">
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/email.png)" href="mailto:keith@hlfshell.ai" aria-label="Email">
+                </a>
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/discord.png)" href="https://discord.com/users/164461831182614528" aria-label="Discord">
+                </a>
+                
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/github.svg)"
+                    href="https://github.com/hlfshell"
+                    target="_blank" rel="me">
+                    github
+                </a>
+                
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/rss.svg)"
+                    href="https://www.hlfshell.ai/index.xml"
+                    target="_blank" rel="alternate">
+                    rss
+                </a>
+                
+            </nav>
+            
+        </div>
+    </div>
+</header>
+
+
+  <main
+    class="site-main prose prose-neutral relative mx-auto min-h-[calc(100%-10rem)] max-w-3xl px-8 pb-24 pt-16 dark:prose-invert">
+    
+<article class="post post-detail" data-post-url="/posts/llm-task-planner/" data-article="true">
+  <header class="mb-10">
+    <a class="article-label" href="/articles/">Article</a>
+    
+    <h1 class="my-0! pb-2.5">Utilizing LLMs as a Task Planning Agent for Robotics</h1>
+    <p class="text-sm opacity-60"><time datetime="2024-01-08T09:15:35-07:00">Jan 8, 2024</time> · Keith Chester</p>
+    
+<nav class="post-keywords not-prose" aria-label="Post keywords">
+  <a href="/tags/ai/" rel="tag">ai</a><a href="/tags/robotics/" rel="tag">robotics</a><a href="/tags/llm/" rel="tag">llm</a>
+</nav>
+
+
+  </header>
+  
+
+
+
+
+
+
+
+
+
+  <section class="post-content"><h1 id="tldr"><em>tl;dr</em></h1>
+<p><em>For my Master&rsquo;s capstone project, I demonstrated that not only can LLMs be used to drive robotic task planning for complex tasks given a set of natural language objectives, but also demonstrate some contextual understanding that goes beyond information known about the world state.</em></p>
+<p><em>Just want to see the result? Jump to <a href="#demos">here</a>. Just the code? <a href="https://github.com/hlfshell/wpi-capstone">Here</a>.</em></p>
+<p><img src="/images/masters-capstone/header.png" alt="Header"></p>
+<hr>
+<ul>
+<li><a href="#introduction">Introduction</a></li>
+<li><a href="#ros2--the-robot">ROS2 + the Robot</a>
+<ul>
+<li><a href="#ros2">ROS2</a></li>
+<li><a href="#litterbug---handling-interaction">litterbug - Handling Interaction</a></li>
+<li><a href="#state-tracking">State Tracking</a></li>
+<li><a href="#vision---real--simulated">Vision - Real + Simulated</a></li>
+</ul>
+</li>
+<li><a href="#initial-mapping">Initial Mapping</a>
+<ul>
+<li><a href="#exploration">Exploration</a></li>
+<li><a href="#room-segmentation-and-labeling">Room Segmentation and Labeling</a></li>
+</ul>
+</li>
+<li><a href="#action-primitives-and-execution">Action Primitives and Execution</a>
+<ul>
+<li><a href="#encapsulated-actions">Encapsulated Actions</a></li>
+<li><a href="#actions">Actions</a></li>
+<li><a href="#the-language">The language</a></li>
+<li><a href="#few-shot-demonstration">Few-shot demonstration</a></li>
+<li><a href="#isolation">Isolation</a></li>
+</ul>
+</li>
+<li><a href="#task-planning">Task Planning</a>
+<ul>
+<li><a href="#rating">Rating</a></li>
+<li><a href="#the-full-process">The full process</a></li>
+</ul>
+</li>
+<li><a href="#demos">Demos</a></li>
+<li><a href="#results">Results</a>
+<ul>
+<li><a href="#emergent-behaviors">Emergent Behaviors</a></li>
+<li><a href="#escalating-difficulty">Escalating difficulty</a></li>
+</ul>
+</li>
+<li><a href="#so-is-this-a-big-deal">So is this a big deal?</a></li>
+<li><a href="#next-steps">Next Steps</a></li>
+<li><a href="#discussion">Discussion</a></li>
+</ul>
+<hr>
+<h1 id="introduction">Introduction</h1>
+<p>When I posted my <a href="/posts/llms-and-robotics-papers-2023/#tree-of-thoughts">compilation of the latest research of LLM agents and their applications to robotics</a>, I alluded to my upcoming project that would make use of some of the techniques. I spent the last two months of the year deep in Python and ROS2&rsquo;s innards for my Master&rsquo;s capstone project. The goal - use LLMs to control a robot for home tasks; specifically item fetch tasks for simplicity. The project is now complete, and while some of the more ambitious goals had to be reeled back due to deadlines, I&rsquo;m still happy with the outcome. It demonstrated something I&rsquo;ve been hoping to prove for the past year - that LLMs can not only be used to create task plans for long horizon tasks, but also provide some contextual understanding that enhances its planning. I&rsquo;ll be using this project as a springboard for future projects.</p>
+<p>While rough (in rushed academic project fashion), all code available for the project can be found <a href="https://github.com/hlfshell/wpi-capstone">here</a> which includes instructions on how to build and run.</p>
+<p>Herein I&rsquo;ll be describing the core robot setup, internal systems (such as navigation, movement, vision for updating state, and how interaction is handled), and finally explaining how LLMs were utilized to create task plans for a given objective. Feel free to jump around to the section that interests you - it&rsquo;s a long one to read straight through.</p>
+<hr>
+<h1 id="ros2--the-robot">ROS2 + the Robot</h1>
+<p>I did <em>not</em> want to spend my time on this project creating a custom simulation or emulation, like I did when I was creating a simulated <a href="https://github.com/hlfshell/rbe550-project">urban delivery robot</a> for a global + local planner project, or a dozen other projects throughout the Master&rsquo;s.</p>
+<p><a href="https://github.com/hlfshell/rbe550-project">
+
+<video width=100% autoplay loop>
+    <source src="/videos/masters-capstone/urban_delivery.mp4" type="video/mp4">
+    Your browser does not support the video tag.  
+</video>
+
+</a></p>
+<p>Similarly, I wanted to ensure that I got a project with ROS or ROS2 under my belt. I&rsquo;ve read books, did tutorials, and took some courses to get myself up to speed with it; but I wanted to get hands on experience in a more realistic project in it to cement my understanding of it&hellip; and of course give me confidence to say on my resume that I can work in ROS/ROS2 comfortably.</p>
+<h2 id="ros2">ROS2</h2>
+<p>The most recent version of ROS2 at time of the project was <strong>Iron Irwini</strong> (<code>iron</code>) but compatibility for a number of packages was an issue, as it had <em>just</em> been released; so <strong>Humble Hawksbill</strong> (<code>humble</code>) was utilized instead. I wrote extensively about my experiments with <a href="/posts/repeatable-ros-environments/">repeatable ROS2 developments</a> in preparation for this project, so to understand my setup in depth I&rsquo;d suggest looking there first. The <em>tl;dr</em> - VM and Docker wrapping of environments with <code>just</code> as a task runner to keep life simple. Otherwise a normal ROS2 setup.</p>
+<p><img src="/images/masters-capstone/turtlebot4.png" alt="Turtlebot4"></p>
+<p>The project uses the <a href="https://clearpathrobotics.com/turtlebot-4/">TurtleBot4</a> as the target robot. This worked, but originally I hoped to use a more &ldquo;realistic&rdquo; robot that could solve the tasks put in front of it. Efforts to get a robot with an arm manipulator were made, but issues arose. Specifically, we used a URDF model for the <a href="https://wiki.ros.org/Robots/fetch">Fetch</a> robot since models were readily available and having an arm made sense given the target task. Unfortunately time ran out and inertial issues with the model causing massive drift in its IMU was not fixable, so we stuck with the TurtleBot4.</p>
+<p><img src="/images/masters-capstone/fetch.jpg" alt="Fetch Robot"></p>
+<p>You can see our navigation issues exemplified here:</p>
+
+
+<video width=100% controls>
+    <source src="/videos/masters-capstone/fetch_nav_issues.mp4" type="video/mp4">
+    Your browser does not support the video tag.  
+</video>
+
+
+<p>To handle navigation, <a href="https://github.com/ros-planning/navigation2"><code>navigation2</code></a> and <a href="https://ros2-industrial-workshop.readthedocs.io/en/latest/_source/navigation/ROS2-Cartographer.html"><code>cartographer</code></a> modules are used. This took some configuration but was thankfully straightforward.</p>
+<h2 id="litterbug---handling-interaction">litterbug - handling interaction</h2>
+<p>The primary focus of the project was the task planner; with hard deadlines in place some aspects had to be simplified. What wasn&rsquo;t desirable or wise was to be bogged down trying to get a robotic gripper to reliably work within a simulation. Interaction obviously had to be mocked out or simplified drastically within the simulation to make things doable in the allotted time frame.</p>
+<p>With this in mind, it became clear that we would need a service that was aware of what items were in the simulation, track them, and remove them from the environment when the robot &ldquo;grasped&rdquo; them up. Enter the <code>litterbug</code> service. The original goals of <code>litterbug</code> were:</p>
+<ol>
+<li>Given a <code>csv</code> of items, spawn them in the simulation at initialization, tracking them throughout the runtime.</li>
+<li>Handle calls to pick up an object or give it to the human - and by extension remember the robot&rsquo;s &ldquo;inventory&rdquo;.</li>
+</ol>
+<p><code>litterbug</code> was made aware of the robot&rsquo;s position, and utilized a number of Gazebo plugins to take additional control of it. On that front we needed the following paths enabled:</p>
+<ul>
+<li><code>/spawn_entity</code> - to spawn items in the simulation</li>
+<li><code>/delete_entity</code> - to remove items from the simulation</li>
+<li><code>/gazebo/get_entity_state</code> - to get the state of an item in the simulation, its location (since the robot can bump things and move them) and to confirm if it exists prior to other operations</li>
+<li><code>/gazebo/get_model_list</code> - to get a list of all existing models in the simulation</li>
+</ul>
+<p>To get these working, you have to enable specific Gazebo plugins, which can be done by adding the following <code>xml</code> to your <code>world</code> file:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span><span style="color:#f92672">&lt;plugin</span> <span style="color:#a6e22e">name=</span><span style="color:#e6db74">&#34;gazebo_ros_state&#34;</span> <span style="color:#a6e22e">filename=</span><span style="color:#e6db74">&#34;libgazebo_ros_state.so&#34;</span><span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;ros&gt;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;namespace&gt;</span>/gazebo<span style="color:#f92672">&lt;/namespace&gt;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;/ros&gt;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;update_rate&gt;</span>1.0<span style="color:#f92672">&lt;/update_rate&gt;</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;/plugin&gt;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;plugin</span> <span style="color:#a6e22e">name=</span><span style="color:#e6db74">&#34;gazebo_ros_factory&#34;</span> <span style="color:#a6e22e">filename=</span><span style="color:#e6db74">&#34;libgazebo_ros_factory.so&#34;</span><span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;ros&gt;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;namespace&gt;</span>/gazebo<span style="color:#f92672">&lt;/namespace&gt;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;/ros&gt;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;update_rate&gt;</span>1.0<span style="color:#f92672">&lt;/update_rate&gt;</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;/plugin&gt;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;plugin</span> <span style="color:#a6e22e">name=</span><span style="color:#e6db74">&#34;gazebo_ros_properties&#34;</span> <span style="color:#a6e22e">filename=</span><span style="color:#e6db74">&#34;libgazebo_ros_properties.so&#34;</span><span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;ros&gt;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;namespace&gt;</span>/gazebo<span style="color:#f92672">&lt;/namespace&gt;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;/ros&gt;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;update_rate&gt;</span>1.0<span style="color:#f92672">&lt;/update_rate&gt;</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;/plugin&gt;</span>
+</span></span></code></pre></div><p><code>litterbug</code> created a service for picking up objects and giving them to the human. Picking up an object checked to see if the robot was within a set distance of the object; if it was, it succeeded; otherwise it reported a failure. Giving an object to the human would check to see if the object was in the robot&rsquo;s virtual inventory, and if the robot was within a set distance to the human.</p>
+<h2 id="state-tracking">State Tracking</h2>
+<p>Our LLM agent needs some representation of the state of the world, so we need to convert our current world state as best as possible to text. The state service tracks the existence of rooms and items and their relative position to the robot, while providing several ways to query the items for generating the appropriate items given the robot&rsquo;s task.</p>
+<p>The service starts by listening to the <code>/objects_spotted</code> ROS topic, wherein the vision system can alert a possible x/y coordinate location of an object with a known label. To avoid possible one-off false positive reportings, the service waits until a set number of reports come in, raising confidence that the object is there. Since the positions of the items have uncertainty, an averaging of the past (up to) 100 reports are performed, slightly adjusting the location and zeroing in on its probable true location. Items with equivalent labels are considered likely to be the same exact object if they are within a set distance of each other (a few centimeters).</p>
+<p>Items are labeled with a simple numerical ID (this is simpler for the LLM agents to directly refer to them as <code>1</code> or <code>2</code> versus longer complex UUIDs). Your typical <a href="https://en.wikipedia.org/wiki/Create,_read,_update_and_delete">CRUD</a> functions are implemented for typical management and direct recall. Similarly, querying by room label is also available (<em>I want all items in the bathroom</em>, for instance)</p>
+<p>When querying items, an additional endpoint in the service provided <a href="https://www.pinecone.io/learn/vector-embeddings/">vector embeddings</a> as a search solution. Given the query - usually the objective itself - we can generate a vector representing the query and determine the closest objects per the <a href="https://en.wikipedia.org/wiki/Cosine_similarity">cosine similarity</a> of two vectors. This allows us to query for objects we know about despite an indirect reference; i.e. <em>coke</em> and a <em>beer</em> is a <strong>drink</strong>, <em>pills</em> and <em>drugs</em> maps to <strong>medicine</strong> well, etc.</p>
+<p>All of this is served up in a standalone service and data is maintained in a SQLite database for persistence.</p>
+<h2 id="vision---real--simulated">Vision - Real + Simulated</h2>
+<p>&hellip;speaking of vision, we need the robot to recognize what&rsquo;s around it. YOLOv8 was chosen as a readily available, easy solution that could find bounding boxes for a set of labels, with datasets already capable of detecting objects we&rsquo;d expect to find in our simulated house.</p>
+<p>YOLO detects objects in bounding boxes, giving us the corners of the bounding box. To convert this to an estimated <code>(x,y)</code> coordinate in the real world frame, we&rsquo;d first calculate centroid of the bounding box. Since we&rsquo;re using a depth camera, we then can take the depth value at that calculated centroid coordinates as an additional axis for our <code>z</code> axis. We convert the location to the real world frame by moving through kinematic frames - our camera to our base link and then to the world frame. The result is a rough but useful approximation of the real world location of the item.</p>
+<p>This feature worked but arrived late, and it was unclear if it would work reliably enough to be used in the project. To ensure there was a backup for this I developed a simulated vision system. Since the aforementioned <a href="#litterbug---handling-interaction"><code>litterbug</code></a> service was already tracking robot pose and had omniscient tracking of all objects in the simulation, I expanded its responsibilities to also allow for the simulation of vision. How?</p>
+<p><code>litterbug</code> considers the current position of the robot and then notes its internal listing of all objects, filtering for all items within a set radius (our vision range, approximately 8 meters). Once filtered, it then determines if the object is within the field of view (FoV) of the robot by checking the current heading of the robot versus the item&rsquo;s angle relative to the robot&rsquo;s position; if it falls within a certain angular FoV, it can still be possibly seen. We then referenced our original occupancy map generated by mapping the environment. A line is drawn between the robot&rsquo;s centroid and the item with <a href="https://en.wikipedia.org/wiki/Bresenham%27s_line_algorithm">Bresenham&rsquo;s algorithm</a> across occupancy map; if any obstacles (i.e. walls) are detected, the line of sight is blocked. Finally, based on the range of the object to the robot, there is a probability of not notifying the robot of the object to simulate a false negative. When the location <em>is</em> finally broadcasted, the location has random noise added to each axis to signify realistic uncertainty of location.</p>
+<p>You can see this code specifically in <code>__within_cone</code> and <code>vision_check</code> within <a href="https://github.com/hlfshell/wpi-capstone/blob/main/ros_ws/src/litterbug/litterbug/litterbug.py">litterbug.py</a>. It emulated a camera at approximately 24 FPS.</p>
+<hr>
+<h1 id="initial-mapping">Initial Mapping</h1>
+<p>To navigate around the house, the robot needs a map of the environment. We also want to build an initial understanding of the environment - what items does the house contain? What rooms are there, and where are they located? To start, the robot is situated in the environment and told to perform an initial mapping of the environment. Once we&rsquo;re done mapping we have some additional processing to try and extract more information about our environment to empower future tasks within.</p>
+<h2 id="exploration">Exploration</h2>
+<p>Our goal is to map out the environment; but how did I do this? We utilized <code>navigation2</code> and <code>cartographer</code> packages to create our map and move around, but how did the robot decide where to go for its exploration? A simple exploration service - <code>explorer</code> - was created. The service&rsquo;s aim was to track the current state of its compiled world map, and then determine the best spot for the robot to go to continue its exploration.</p>
+<p>The <code>explorer</code> service subscribed to <code>/odom</code> and <code>/map</code> to get the robot&rsquo;s current position and its most up-to-date version of the world map in the form of an <code>OccupancyMap</code>; an array where coordinates map to <code>-1</code> for unknown, <code>1</code> for a known obstacle, and <code>0</code> for empty space.</p>
+<p><code>explorer</code> would, at a set interval (approximately every 5 seconds), take the latest broadcasted <code>OccupancyMap</code> and perform a simple A* search to find the best possible spot to continue its environment discovery. How to choose the &ldquo;best&rdquo; spot became a key matter in reliable performance. Below we&rsquo;ll look at some examples of the feature as it was being developed. As a debugging aid I added a feature to output the map at search-time as an image. I&rsquo;ve strung these together as <strong>gif</strong>s, but made a crucial mistake that mars some of them; the map grows over time, so the image size does too. Thus you&rsquo;ll see some weird artifacts as the map changes sizes in the images which can be safely ignored. The blue pixels are considered locations - our search space. The green pixel is our robot&rsquo;s current location, and the red space is the ultimately chosen goal location for that search.</p>
+<p>The first version was simple - find unknown squares some set distance away from obstacle pixels.</p>
+
+
+<video width=100% autoplay loop>
+    <source src="/videos/masters-capstone/explorer_1.mp4" type="video/mp4">
+    Your browser does not support the video tag.  
+</video>
+
+
+<p>Here we see my first problem; unexplored pixels allow the agent&rsquo;s search to snake outside the bounds of our test environment. The robot becomes obsessed with targeting these unreachable spots as its next goal, which causes it to become stuck forever. After this, an additional rule was added to limit our choice of spots only to those adjacent to an already discovered known spot.</p>
+
+
+<video width=100% autoplay loop>
+    <source src="/videos/masters-capstone/explorer_2.mp4" type="video/mp4">
+    Your browser does not support the video tag.  
+</video>
+
+
+<p>This worked great on the simpler test environment, but encountered some issues in a more complex and realistic environment. In this Gazebo sample home, the robot successfully explored some of the rooms, but became obsessed with an unknown pixel inside the middle of a trash can. It would repeatedly try to reach it, but the robot&rsquo;s size prevented it from getting around the edge of the trash can to see it was a solid object. Here&rsquo;s the overhead shot of the world and the offending trash can:</p>
+<p><img src="/images/masters-capstone/gazebo_house.png" alt="Gazebo House"></p>
+<p>&hellip;and the problematic search:</p>
+
+
+<video width=100% autoplay loop>
+    <source src="/videos/masters-capstone/explorer_3.mp4" type="video/mp4">
+    Your browser does not support the video tag.  
+</video>
+
+
+<p>This spawned a few additional features to try and improve selection. The first was <code>__check_chonk_radius</code>, an internal check that, when given a set of coordinates for the given map, would determine if the robot&rsquo;s radius would fit within the empty space; a rudimentary collision detector. If not we couldn&rsquo;t consider the spot, preventing us from becoming obsessed with impassable spaces.</p>
+<p>Speaking of becoming obsessed, it would be best if a robot did not become focused on a singular spot. All spots recommended by the search are noted; anything that is repeatedly recommended within a set range is added to an ignore list. No spot within a set distance of a spot in the ignore list is considered as a viable goal.</p>
+<p>To raise the cost of &ldquo;escaping&rdquo; out of bounds due to unknown pixel coordinates allowing the searcher to snake out and consider out of bounds locations as possible goals, the heuristic cost for the A* search was modified from direct distance from the robot to total distance traveled; snakier paths would be more expensive than direct ones. This also is why the earlier examples show radial search patterns and the latter ones seem more pixelated in its search.</p>
+<p>The next feature was to create a copy of our map that removed all obstacles, then apply a convolutional filter with a set kernel of <code>1</code>&rsquo;s and save it as a separate map. This essentially creates a rating on each pixel coordinate for how many unknown squares are near it. A lower rating is desirable for our search, so we could rank possible locations with this and filter out sparse one-off unknown pixels.</p>
+<p>The next feature was to do the same, but instead of ignoring obstacles and filtering on unknown squares, we ignored unknown squares and filtered on obstacles. This created a map that rated each individual pixel coordinate with a rating of how close it was to other obstacles; high values were less desirable as it created collision risks, so we could filter out these locations as well.</p>
+<p>Here&rsquo;s the filtered map code, which is a part of our larger <a href="https://github.com/hlfshell/wpi-capstone/blob/main/ros_ws/src/explorer/explorer/search.py">search class</a> with all other mentioned features.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">__process_maps</span>(self):
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    Given our initial map, we are now going to filter our map
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    with kernels to try and detect large clusters of unknown
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    spots. This is done to prevent small individual hard-to-reach
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    unknown spots from dominating our search.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    We then use the same technique to generate a &#34;obstacle&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    proximity map, wherein we rate how close certain cells are to
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    obstacles. This is to fight against the explorer honing in on
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    cells that are *just* beyond the walls as a target location.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    &#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    unknown_map <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>copy(self<span style="color:#f92672">.</span>map)
+</span></span><span style="display:flex;"><span>    obstacle_map <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>copy(self<span style="color:#f92672">.</span>map)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># We have a map of 0&#39;s, -1&#39;s, and 1&#39;s. To detect the cluster of</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># -1&#39;s, we will go through each spot in the map and add in the</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># kernel size&#39;s surrounding pixels to the current pixel. Thus</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># lower values will be more unknown, and higher values will be</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># more known. First, however, we will convert our known empty</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># and known occupied spots to 0 for this calculation.</span>
+</span></span><span style="display:flex;"><span>    clustered <span style="color:#f92672">=</span> unknown_map<span style="color:#f92672">.</span>copy()
+</span></span><span style="display:flex;"><span>    np<span style="color:#f92672">.</span>where(clustered <span style="color:#f92672">==</span> OCCUPIED, <span style="color:#ae81ff">0</span>, clustered)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Now we perform an operation on each cell adding the surrounding</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># kernel sized cells to its value.</span>
+</span></span><span style="display:flex;"><span>    kernel <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>ones((self<span style="color:#f92672">.</span>kernel_size, self<span style="color:#f92672">.</span>kernel_size))<span style="color:#f92672">.</span>astype(np<span style="color:#f92672">.</span>float32)
+</span></span><span style="display:flex;"><span>    filtered <span style="color:#f92672">=</span> cv2<span style="color:#f92672">.</span>filter2D(clustered<span style="color:#f92672">.</span>astype(np<span style="color:#f92672">.</span>float32), <span style="color:#f92672">-</span><span style="color:#ae81ff">1</span>, kernel)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    self<span style="color:#f92672">.</span>__unknown_map <span style="color:#f92672">=</span> filtered
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Now we will do the same process for the obstacle map; we will</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># be ignoring the unknown squares though</span>
+</span></span><span style="display:flex;"><span>    clustered <span style="color:#f92672">=</span> obstacle_map<span style="color:#f92672">.</span>copy()
+</span></span><span style="display:flex;"><span>    np<span style="color:#f92672">.</span>where(clustered <span style="color:#f92672">==</span> UNKNOWN, <span style="color:#ae81ff">0</span>, clustered)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    filtered <span style="color:#f92672">=</span> cv2<span style="color:#f92672">.</span>filter2D(clustered<span style="color:#f92672">.</span>astype(np<span style="color:#f92672">.</span>float32), <span style="color:#f92672">-</span><span style="color:#ae81ff">1</span>, kernel)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    self<span style="color:#f92672">.</span>__obstacle_map <span style="color:#f92672">=</span> filtered
+</span></span></code></pre></div><p>All of these additions made a successful exploration service to power room discovery. While this ran, items would be viewed and recorded for future task-focused runs.</p>
+
+
+<video width=100% autoplay loop>
+    <source src="/videos/masters-capstone/explorer_4.mp4" type="video/mp4">
+    Your browser does not support the video tag.  
+</video>
+
+
+<h2 id="room-segmentation-and-labeling">Room Segmentation and Labeling</h2>
+<p>We have our map generated, and also took note of items during that process. As part of providing state context to the LLM agents, we wanted to provide information about what rooms were known about, and what items belonged to what room. This raised the question - how do we determine what room a given location is in?</p>
+<p>To solve this, a classical computer vision pipeline (no deep learning) was created. There&rsquo;s a lot of <a href="mirror-ap.wiki.ros.org/attachments/ipa_room_segmentation/article.pdf">interesting research</a> on the subject of room segmentation; the state of the art primarily focused on trained deep learning models. This would be my first choice as well, but time was severely limited; there wasn&rsquo;t nearly enough to generate a dataset large enough to achieve decent results. A more manual classical CV approach was required.</p>
+<p>And those first efforts? Let&rsquo;s try it against the occupancy map of the old <a href="https://en.wikipedia.org/wiki/Willow_Garage">Willow Garage</a> offices:</p>
+<p><img src="/images/masters-capstone/willowgarage.jpg" alt="Willow Garage Offices"></p>
+<p><img src="/images/masters-capstone/room_segementation_pipeline_contours_only.png" alt="Room Segmentation Pipeline - Initial Contour Test"></p>
+<p>This was clearly <em><strong>less</strong></em> than ideal. The contours were not creating compelte shapes, I was losing most of the rooms, and some of the rooms detected only picked up the outline of the room for very weird area segmentation. I experimented with some additional work trying to isolate rooms with morphological openings (<a href="https://docs.opencv.org/3.4/db/df6/tutorial_erosion_dilatation.html">erosions followed by dilations</a>) and <a href="https://docs.opencv.org/3.4/d7/d1b/group__imgproc__misc.html#ga8a0b7fdfcb7a13dde018988ba3a43042">distance thresholding</a>. The results were a bit better, but still not ideal. Especially with the thick borders around segmented rooms.</p>
+<p><img src="/images/masters-capstone/room_segmentation_contours_dilation.png" alt="Room Segmentation Pipeline - Slightly better results"></p>
+<p>After doing some additional research, I found some papers that utilized the <a href="https://en.wikipedia.org/wiki/Watershed_(image_processing)">watershed algorithm</a> and it had <a href="https://docs.opencv.org/4.x/d3/db4/tutorial_py_watershed.html">built in support with OpenCV</a>. It still took experimentation to fine tune for my setup, but results were promising.</p>
+<p><img src="/images/masters-capstone/room_segmentation_initial_watershedding.png" alt="Room Segmentation Pipeline - Initial Watershed"></p>
+<p>By this time the actual target apartment was ready, and I continued to iterate on the pipeline configuration, adding in a few more features. Things like detecting when a segmented room was below a configurable area (such as a zone a couch would make in the middle of a room) and then having it adopt the surrounding room&rsquo;s label. Here&rsquo;s an example of the finished pipeline running through our map; from original image to isolated and blurred image, to distance thresholded:</p>
+<p><img src="/images/masters-capstone/room_segmentation_pipeline.png" alt="Room Segmentation Pipeline"></p>
+<p>&hellip;and the final outcome:</p>
+<p><img src="/images/masters-capstone/room_segmentation.png" alt="Room Segmentation"></p>
+<p>Not perfect, but good enough for our purposes, especially with time constraints.</p>
+<p>Now that we have the occupancy map converted to per-pixel segmentation, we collect a list of all the spotted items during the exploration run by querying our state service. We convert each estimated location of the object and then compare that location to its segmented label on the map. By the end of this we have every object grouped by its room label.</p>
+<p>We then ask an LLM - <em>&ldquo;Given the following items, what would we label this room?&rdquo;</em>. After all, if we were to drop a human into a random household room, they&rsquo;d be easily able to identify it from its contents. A bed and dresser? It&rsquo;s a bedroom. Couch and TV? Living room. Toilet and shower? Bathroom. No one has an oven in their bedroom (<em>I&rsquo;ve had a studio apartment, so <strong>yes</strong>, I understand this isn&rsquo;t technically true, but work with me here</em>). This label is important - if we do not know where an item can be, we can use contextual clues to guess where it might be. If you were teleported to a random house and asked to find a toothbrush, you&rsquo;d have a pretty good idea of where it&rsquo;ll be.</p>
+<p>Once labeled, each item&rsquo;s listing is expanded with that room label for easier grouping; similarly, the centroid of the room is calculated and added to the state service, as well as the generated segmentation map. The state service exposes two new ROS services that will, on request, tell you the given centroid of a room (for generically moving to it), and can tell you what room a given coordinate location is in. It also uses the map internally to label newly detected items with the appropriate room label.</p>
+<p>The code for this pipeline can be found <a href="https://github.com/hlfshell/wpi-capstone/blob/main/ros_ws/src/room_segmentation/segment_room.py">here</a>.</p>
+<hr>
+<h1 id="action-primitives-and-execution">Action Primitives and Execution</h1>
+<p>The underlying components making up our robot are usable, waiting to be controlled by code. The next step is to create a set of action primitives - small building blocks of minimal robot behaviors - that we can use to build more complex behavior; bite sized features that can be readily explain to the LLM-powered agent. Since the LLM agent acts primarily through text, how can we translate its output into actionable robotic control?</p>
+<h2 id="encapsulated-actions">Encapsulated Actions</h2>
+<p>My first thought was to have the robot generate some code-esque output and write my own parser. It didn&rsquo;t take long to have an initial setup working; I encouraged the LLM to generate a set of code with a comment before each line, and then the next line use a &ldquo;function call&rdquo; a-la text that followed the pattern of <code>function(parameter, parameter, etc)</code>. This worked, but then I realized I probably needed looping, and maybe conditional branching. Then I realized I&rsquo;m essentially reinventing the wheel and writing a language parser. That sounds like a great way to burn way more time than I have. I also realized that I might be able to get the LLM to stick to a simple vocabulary for its output, but as the tasks got more complex and the available syntax expanded, I would run into an issue where the LLM would likely assume that my output was Python and extrapolate from there, utilizing language features I simply didn&rsquo;t anticipate or build.</p>
+<p>Eventually I came to the decision that I had to embrace the impossibly large troves of Python training data LLMs are trained on and just use Python code as the target output of task plans. This brought with it a different set of issues, however.</p>
+<p>How can I safely execute Python code? Also, ROS2 is a distributed system with concepts of cancellation, messages, interrupts, and more in the background; how can I safely stop in the middle of plan execution if needed? How do I deal with incoming vision data coming in asynchronously of the task plan? I want to do all of this while keeping the code simple enough that I can succinctly explain to the LLM how to utilize each function.</p>
+<h2 id="actions">Actions</h2>
+<p>I created an <a href="https://github.com/hlfshell/wpi-capstone/blob/main/ros_ws/src/planner/planner/action.py"><code>Action</code> abstract class</a> to handle much of this. The goal of the <code>Action</code> object was to encapsulate functionality around asynchronous cancellation and result assignment. For example; if the action primitive moved the robot, this could be cancelled for a multitude of reasons unbeknownst to the planner. Similarly, a result that the action might be looking for - such as whether or not something is spotted during recent movement - could come in on another channel at an unknown moment and needs to be reported safely, in a manner that the synchronous simpler code of the task planner is blissfully ignorant of.</p>
+<p>Each function could extend the class and drop into a generic handler that executed the code (which I named the <code>ActionPlanner</code>, code <a href="https://github.com/hlfshell/wpi-capstone/blob/main/ros_ws/src/planner/planner/action.py#L220">here</a>) that maps the resulting actions to function names within a set of generated code. Next was creating a <a href="https://github.com/hlfshell/wpi-capstone/blob/main/ros_ws/src/planner/planner/robot_actions.py">set of &ldquo;small&rdquo; actions</a> that could be imagined as composable to more complex tasks.</p>
+<h2 id="the-language">The language</h2>
+<p>With the actions ready to be utilized, I needed to build out the syntax I&rsquo;d expect the LLM to utilize. The following is not only the functions the LLM is armed with, but the also the <strong>exact wording</strong> used to inform it of its functions in its <a href="https://github.com/hlfshell/wpi-capstone/blob/main/ros_ws/src/planner/prompts/functions.prompt">prompt</a>:</p>
+<dl>
+<dt><code>move_to_object(object)</code> → <code>(bool, str)</code></dt>
+<dd>This either accepts a label of an object or an id of a specific object. If we know about the object the robot will move towards it. If we do not, it will immediately fail with <code>(False, &quot;item not known&quot;)</code>. If it fails to reach the object, it will return with <code>(False, &quot;D away from goal&quot;)</code> where <code>D</code> is the distance in meters from the specified goal. It will also fail if the robot completed the trip but does not see the item when arriving with <code>(False, &quot;object not seen&quot;)</code>. On a success it will return <code>(True, &quot;&quot;)</code>.</dd>
+<dt><code>move_to_room(room)</code> → <code>(bool, str)</code></dt>
+<dd>Given the name to a room you know about (ie, &ldquo;kitchen&rdquo;), this will navigate you to the center of that room or as close as it can. Do not navigate to rooms you do not know about. On a success it will return <code>(True, &quot;&quot;)</code>, and on a failure it will return <code>(False, &quot;D away from goal&quot;)</code>, where <code>D</code> is the distance from the goal in meters.</dd>
+<dt><code>move_to_human()</code> → <code>(bool, str)</code></dt>
+<dd>This function will move you to the last known location of the human. On a success it will return <code>(True, &quot;&quot;)</code>, and on a failure it will return <code>(False, &quot;D away from goal&quot;)</code>, where <code>D</code> is the distance from the goal in meters.</dd>
+<dt><code>pickup_object(object)</code> → <code>bool</code></dt>
+<dd>Accepts either a label of an object or an id of a specific object. If the object is within 1.0 meter of the robot, it will pick it up. Returns <code>True</code> on a success and <code>False</code> if the item is not present.</dd>
+<dt><code>give_object(object)</code> → <code>bool</code></dt>
+<dd>Accepts either a label of an object or an id of a specific object. If the robot is within 1.0 meter of a human and has previously picked up the object, it will give the object to the human. Returns <code>True</code> on a success and <code>False</code> if the item is not present.</dd>
+<dt><code>do_i_see(object)</code> → <code>bool</code></dt>
+<dd>Given a label of an object, this returns whether or not the robot has seen this object within 8.0 meters of it within the past 5 seconds.</dd>
+<dt><code>look_around_for(object)</code> <strong>or</strong> <code>look_around_for([object, object, ...])</code> → <code>[(label: str, distance: float)]</code></dt>
+<dd>Given a label of an object or a list of objects, this function will cause the robot to spin in place, looking for the specific object. If it finds an object, it will return the <code>[(label: str)]</code> of the found object(s), and <code>[]</code> if nothing is found</dd>
+<dt><code>complete()</code></dt>
+<dd>Return this when you are done with the action, and the action is successful</dd>
+<dt><code>fail()</code></dt>
+<dd>Return this when you are done with the action and have hit a fail state</dd>
+</dl>
+<p>The implementation for each of these functions can be found <a href="https://github.com/hlfshell/wpi-capstone/blob/main/ros_ws/src/planner/planner/robot_actions.py">here</a>; each extending our base <code>Action</code> class described above.</p>
+<h2 id="few-shot-demonstration">Few-shot demonstration</h2>
+<p>A <a href="/posts/llms-and-robotics-papers-2023/#n-shot-and-reasoning-via-prompting"><em>few-shot</em> approach</a> was taken; three simple examples were provided after describing the functions themselves, each instructing the agent to wrap their function in a <code>run()</code> function and call it. A sample of the type of example provided in the <a href="https://github.com/hlfshell/wpi-capstone/blob/main/ros_ws/src/planner/prompts/functions.prompt">prompt</a>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">run</span>():
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Move to the object</span>
+</span></span><span style="display:flex;"><span>    print(<span style="color:#e6db74">&#34;I am moving to the object&#34;</span>)
+</span></span><span style="display:flex;"><span>    success, msg <span style="color:#f92672">=</span> move_to_object(<span style="color:#ae81ff">13</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Abort if we failed</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> <span style="color:#f92672">not</span> success:
+</span></span><span style="display:flex;"><span>        print(<span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;Failed due to </span><span style="color:#e6db74">{</span>msg<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> fail()
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Pickup the object</span>
+</span></span><span style="display:flex;"><span>    print(<span style="color:#e6db74">&#34;Picking up the object...&#34;</span>)
+</span></span><span style="display:flex;"><span>    success <span style="color:#f92672">=</span> pickup_object(<span style="color:#ae81ff">13</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> <span style="color:#f92672">not</span> success:
+</span></span><span style="display:flex;"><span>        print(<span style="color:#e6db74">&#34;Could not pick up item :-(&#34;</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> fail()
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># We need to bring the item back to our user</span>
+</span></span><span style="display:flex;"><span>    print(<span style="color:#e6db74">&#34;I have the object; I am taking it to my user&#34;</span>)
+</span></span><span style="display:flex;"><span>    success, msg <span style="color:#f92672">=</span> move_to_human()
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> <span style="color:#f92672">not</span> success:
+</span></span><span style="display:flex;"><span>        print(<span style="color:#e6db74">&#34;Could not navigate to human&#34;</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> fail()
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Give the human the object</span>
+</span></span><span style="display:flex;"><span>    print(<span style="color:#e6db74">&#34;giving the user the object&#34;</span>)
+</span></span><span style="display:flex;"><span>    success <span style="color:#f92672">=</span> give_object(<span style="color:#ae81ff">13</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> complete() <span style="color:#66d9ef">if</span> success <span style="color:#66d9ef">else</span> fail()
+</span></span><span style="display:flex;"><span>        
+</span></span><span style="display:flex;"><span>run()
+</span></span></code></pre></div><p>The examples not only demonstrated printing and commenting its reasoning first, but also encouraged through instruction to express itself:</p>
+<blockquote>
+<p>Whenever you generate code, write comments before each section to express what you&rsquo;re aiming to accomplish. Use print statements liberally to describe your thought process and actions to share with the user what you&rsquo;re doing.</p>
+</blockquote>
+<p>This is not just done to create a faux personality to interact with our user; it has <a href="/posts/llms-and-robotics-papers-2023/#chain-of-thoughts">been shown that outputting the reasoning prior to the output increases performance</a> across complex tasks.</p>
+<h2 id="isolation">Isolation</h2>
+<p>When we execute the code, we&rsquo;re essentially telling our LLM to take the wheel and giving it complete control of our robot (and its computer) during its task plan execution. This is a bit on par with just running any ol&rsquo; code or terminal commands you copy and pasted off of the internet.</p>
+<p>I considered two possible routes; containerization and a limited pythonic language.</p>
+<p>I could create a Docker container for the generated task plan, complete with required tooling, and execute it there. This would succeed in isolating network and file system access. This introduces a few problems; namely memory sharing. It would become quite an ordeal to safely share application memory between the container and the <code>ActionPlanner</code>. This is adding a significant amount of complexity to a project that, by now should be clear, had a strict due date.</p>
+<p>I then considered <a href="https://github.com/bazelbuild/starlark">Starlark</a>. Starlark is a pythonic language that can not access the file system or network without an external module granting it. You can inject functionality for such access into the runtime of the Starlark script to gain controlled access as needed. I&rsquo;ve used Starlark before; specifically through Go for safe script execution on remote robots and function-as-a-service deployments. Unfortunately this is a Python based project, and <a href="https://github.com/ColdHeat/pystarlark"><code>pystarlark</code></a>, the only implementation I could find, seemed abandoned and wouldn&rsquo;t install. I&rsquo;ve since found <a href="https://github.com/caketop/python-starlark-go"><code>starlark-go</code></a> as a Go dependent Python implementation of Starlark, but didn&rsquo;t know of it at the time of building this project.</p>
+<p>With time counting down, I decided to try the more dangerous route of just running of the raw code. I never ran into any issue, but this is definitely a worrisome point if you want to run generated code on your machine. If I were to do this again, or was generating more complicated code, I&rsquo;d definitely take the Starlark approach.</p>
+<h2 id="execution">Execution</h2>
+<p>With all of this written, it was time to <a href="https://github.com/hlfshell/wpi-capstone/blob/main/ros_ws/src/planner/planner/action.py#L331">run the code</a>. At execution time the code is taken as a string, and a global memory <code>dict</code> is created with function names pointing towards lambda wrapped <code>Action</code>s we created earlier. Finally, we use <code>exec</code> to execute the code.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">execute</span>(self, code: str):
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    execute will begin executing the plan, blocking until the
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    plan is complete or errors out.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    &#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># First we need to check the syntax prior to executing</span>
+</span></span><span style="display:flex;"><span>    self<span style="color:#f92672">.</span>code_check(code)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># If we reach this point, the code is fine and can continue and</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># attempt to execute the code as written</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">try</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Create a series of lambdas that create new Actions</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># when a given action is generated</span>
+</span></span><span style="display:flex;"><span>        globals <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>__generate_lambdas()
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Expand our wrapped actions with the provided functions</span>
+</span></span><span style="display:flex;"><span>        functions <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>__wrap_functions()
+</span></span><span style="display:flex;"><span>        globals<span style="color:#f92672">.</span>update(functions)
+</span></span><span style="display:flex;"><span>        locals <span style="color:#f92672">=</span> {}
+</span></span><span style="display:flex;"><span>        exec(code, globals, locals)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">except</span> CancellationTriggeredException:
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># If the cancellation is triggered then we can simply</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># return at this point - there is no additional work</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># to do.</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">except</span> <span style="color:#a6e22e">Exception</span> <span style="color:#66d9ef">as</span> e:
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Record the error and raise it</span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>__set_error(e)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">raise</span> e
+</span></span></code></pre></div><p>The <a href="https://github.com/hlfshell/wpi-capstone/blob/main/ros_ws/src/planner/planner/action.py#L284">lambda wrapping</a> was to convert our <code>Action</code> objects to callable functions and provide some additional niceties. Specifically - allowing an <strong>on call</strong> hook to be added in, so we could broadcast out the current action being executed and its parameters, track our progress across the code body, and so on.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">__generate_lambdas</span>(self) <span style="color:#f92672">-&gt;</span> Dict[str, Callable]:
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    __generate_lambdas creates a set of lambda functions to be passed
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    into the code that wraps it with __action_wrapper, where the action
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    object is cloned, set as the current object for tracking and
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    cancellation, and then executed as called.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    &#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    lambdas: Dict[str, Callable] <span style="color:#f92672">=</span> {}
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> function_name, action <span style="color:#f92672">in</span> self<span style="color:#f92672">.</span>actions<span style="color:#f92672">.</span>items():
+</span></span><span style="display:flex;"><span>        lambdas[function_name] <span style="color:#f92672">=</span> partial(self<span style="color:#f92672">.</span>__action_wrapper, function_name)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> lambdas
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">__action_wrapper</span>(self, function_name: str, <span style="color:#f92672">*</span>args, <span style="color:#f92672">**</span>kwargs) <span style="color:#f92672">-&gt;</span> Callable:
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    __action_wrapper generates the action clone for the specified action,
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    saves it as the current action, and then executes it, returning the
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    resulting outcome.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    &#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> self<span style="color:#f92672">.</span>__on_call_callback <span style="color:#f92672">is</span> <span style="color:#f92672">not</span> <span style="color:#66d9ef">None</span>:
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>__on_call_callback(function_name, <span style="color:#f92672">*</span>args, <span style="color:#f92672">**</span>kwargs)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># First we create a new action of the specific type</span>
+</span></span><span style="display:flex;"><span>    action <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>actions[function_name]<span style="color:#f92672">.</span>clone()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Set this as our target action</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">with</span> self<span style="color:#f92672">.</span>__action_lock:
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>__current_action <span style="color:#f92672">=</span> action
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Execute the action</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> action<span style="color:#f92672">.</span>execute(<span style="color:#f92672">*</span>args, <span style="color:#f92672">**</span>kwargs)
+</span></span></code></pre></div><h3 id="buffering">Buffering</h3>
+<p>I wanted the robot to interact a bit more with the user, and thought print statements were a fun way to try to extract the robot&rsquo;s reasoning. To do this I used a trick to redirect <code>STDOUT</code> to a buffer for broadcasting.</p>
+<p>At the <a href="https://github.com/hlfshell/wpi-capstone/blob/main/ros_ws/src/planner/planner/engine.py#L92">point of execution within the <code>engine</code></a>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>out <span style="color:#f92672">=</span> StdOutRedirect(self<span style="color:#f92672">.</span>__broadcast)
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">with</span> redirect_stdout(out):
+</span></span><span style="display:flex;"><span>    self<span style="color:#f92672">.</span>__action_planner<span style="color:#f92672">.</span>execute(code)
+</span></span><span style="display:flex;"><span>    sleep(<span style="color:#ae81ff">0.25</span>)
+</span></span></code></pre></div><p>&hellip;and the redirection buffer:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">StdOutRedirect</span>(io<span style="color:#f92672">.</span>TextIOBase):
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    StdOutRedirect will send all writes to stdout
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    to the provided callback.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    &#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">__init__</span>(self, target: Callable):
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>target <span style="color:#f92672">=</span> target
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">write</span>(self, s: str):
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>target(s)
+</span></span></code></pre></div><p>&hellip;which allowed me to create functions that hooked into the StdOut buffer. I broadcasted it on a ROS topic of <code>objective/ai/out</code>.</p>
+<p>The fun part was later I created an <code>ai_streamer</code> app that would listen to all relevant topic broadcasts and print it out for easy tracking of our distributed AI and robotic system. The objective, triggering of robot functions, and anything printed out on <code>objective/ai/out</code> shows up here. I also added in voices via <a href="https://elevenlabs.io/">ElevenLabs</a>, which gave demos a touch of personality&hellip;</p>
+<p>&hellip;and some childish glee on my part.</p>
+<hr>
+<h1 id="task-planning">Task Planning</h1>
+<p>At this point, the action primitives and functions are designed; we can convert a generated set of Python code and execute on our robot&hellip; so how do we generate the plan itself?</p>
+<p>I prompt the agent with the following:</p>
+<blockquote>
+<p>You are an AI that produces a set of python code utilizing special functions to control a robot. Your goal is to complete the given objective using python code and these functions. Do not use functions not provided to you unless it is available in a base python environment.</p>
+</blockquote>
+<p>&hellip;and follow it up with the functions prompt and some examples, discussed earlier. We need to give the agent a sense of the world in its context window. We query the state service for a list of all rooms we know about, and then provide the distance of the robot from the center of each room. We take the objective and utilize the <a href="/posts/masters-capstone/#state-tracking">aforementioned vector embedding search</a> to isolate items in state memory that are somehow related to the objective. This list is correlated by room, letting the agent know not only how far was the item the last time we saw it, but also what room it was in. It may no longer be there, but it gives the robot a sense of what might exist as it searches. If none of the items are useful matches, the agent can still utilize the room labels as key information.</p>
+<p>The agent is finally given the mission objective and asked to generate a plan. We produce multiple plans in parallel (5 for our purposes).</p>
+<p>I found that despite being told to <strong>only</strong> produce Python, all of the LLMs utilized would often write additional text and wrap the Python in Markdown <code> ```python</code> tags. I gave in and just wrote a parser that would detect if such tags existed and isolate the code within.</p>
+<h2 id="rating">Rating</h2>
+<p>How do we determine which of the plans are best? We can start by quickly spot checking them by via a syntax check; anything that isn&rsquo;t proper Python code won&rsquo;t be considered since it can&rsquo;t run anyway. An additional spot check is done to ensure that we have at least <em>some</em> of our robot functions in the text body; an absence of them implies the code does nothing.</p>
+<p>The next stage of ranking the code is a bit more abstract; we need to spot check if the logic encoded makes sense given the information presented. An LLM agent is prompted with the functions, state prompt, and each generated plan. It is asked the following:</p>
+<blockquote>
+<p>You are a AI controlling a robot through python code with a set of special control functions. You are going to be presented with a set of python code &ldquo;plans&rdquo; identified by an integer ID. to accomplish a set objective. You are to reply with a JSON response that rates which plans are best by assigning a score and explain your reasoning. A 5 is excellent, a 1 is terrible. Always write your reasoning first. Your response will look like the following:</p>
+</blockquote>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;results&#34;</span>:
+</span></span><span style="display:flex;"><span>    [
+</span></span><span style="display:flex;"><span>        { <span style="color:#f92672">&#34;reason&#34;</span>: <span style="color:#e6db74">&#34;This plan attempts to move to the snack we last saw in the living room, and, failing that, goes to the kitchen which makes sense&#34;</span>, <span style="color:#f92672">&#34;plan&#34;</span>: <span style="color:#ae81ff">0</span>, <span style="color:#f92672">&#34;score&#34;</span>: <span style="color:#ae81ff">3</span> },
+</span></span><span style="display:flex;"><span>        { <span style="color:#f92672">&#34;reason&#34;</span>: <span style="color:#e6db74">&#34;This plan moves through every room methodically, but will be much slower than other rooms.&#34;</span>, <span style="color:#f92672">&#34;plan&#34;</span>: <span style="color:#ae81ff">1</span>, <span style="color:#f92672">&#34;score&#34;</span>: <span style="color:#ae81ff">2</span>},
+</span></span><span style="display:flex;"><span>        { <span style="color:#f92672">&#34;reason&#34;</span>: <span style="color:#e6db74">&#34;This plan moves only to the bathroom, where the robot is unlikely to find food&#34;</span>, <span style="color:#f92672">&#34;plan&#34;</span>: <span style="color:#ae81ff">2</span>, <span style="color:#f92672">&#34;score&#34;</span>: <span style="color:#ae81ff">1</span>},
+</span></span><span style="display:flex;"><span>        { <span style="color:#f92672">&#34;reason&#34;</span>: <span style="color:#e6db74">&#34;This plan succinctly accomplishes the goal by immediately moving to the kitchen - the likeliest place to get food - and grabbing the requested item.&#34;</span>, <span style="color:#f92672">&#34;plan&#34;</span>: <span style="color:#ae81ff">3</span>, <span style="color:#f92672">&#34;score&#34;</span>: <span style="color:#ae81ff">5</span>},
+</span></span><span style="display:flex;"><span>    ]
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Does this work? Kind of. I think this is one of the primary weaknesses of the approach; time was too limited to do significant prompt engineering, build up a dataset of plans for possible fine tuning, or experiment with alternative multi-shot prompts.</p>
+<p>So if I&rsquo;m not completely sold on the LLM&rsquo;s ability to reliably rate the plans, but think it generally <strong>can</strong> accomplish the task, what do I do? Why, I utilize <a href="http://localhost:1313/posts/llms-and-robotics-papers-2023/#self-consistency">self-consistency</a> of course! Since LLM agents are probabilistic agents, and can <em>probably</em>-maybe generate the correct answer, I can just perform the action multiple times and then determine the most common answer. Thus the rater is fired off in parallel 5 times as well.</p>
+<p>The output here is JSON to ease parsing. OpenAI provides a JSON tokenizer for its models to enforce production of proper JSON formatting. PaLM 2 didn&rsquo;t have this, and proved to be very unreliable in generating the correct JSON. For this reason whenever PaLM2 was utilized parallel plan creation was disabled; there was no reliable way to rate it.</p>
+<h2 id="the-full-process">The full process</h2>
+<p>&hellip;and there you have it. From objective to plan, we have the following flow:</p>
+<p><img src="/images/masters-capstone/task_planner_flowchart.png" alt="Task Planner Flowchart"></p>
+<ol>
+<li>Receive an objective in plain text</li>
+<li>Generate a state prompt based on the given objective</li>
+<li>Generate a set of plans in parallel (5x)</li>
+<li>Rate all generated plans at once by syntax checking them and allowing an LLM agent to judge them in parallel (5x)</li>
+<li>Average the scores and select the best one</li>
+<li>Execute the plan</li>
+</ol>
+<hr>
+<h1 id="demos">Demos</h1>
+<p>So does it work? Yes; shockingly well actually. I have three videos below. A few notes before we dive into them; each video demonstrates GPT4-Turbo (specifically the <code>gpt-4-1106-preview</code> model) creating a plan for each objective. At the beginning of each video, the robot will cheerily exclaim what the objective was and add a little cute affirmation before starting to plan. Listen with sound on; not only will the robot read aloud the objective, but share its thought process. The &ldquo;planning&rdquo; time, wherein the robot sits there as it generates its task plans, rates them, and chooses the best, is edited out. The videos are fast-forwarded where nothing but driving occurs.</p>
+<p>Each video has the same format; the primary screen is the simulation, the bottom left hand corner is our navigation map with LIDAR data and resulting local map for navigation, the upper right screen is the generated code for our task plan, and the bottom right is our AI streaming service mentioned above. All feedback from the AI&rsquo;s actions are printed there.</p>
+<p>Our first demo is the most complicated; the robot is told to look for medicine without knowing where it could be, and asked for a drink in an unclear awkward manner.</p>
+
+
+<video width=100% controls>
+    <source src="/videos/masters-capstone/medicine.mp4" type="video/mp4">
+    Your browser does not support the video tag.  
+</video>
+
+
+<p>The robot openly shares its beginning thought process; we typically find medicine in bedrooms and bathrooms, so let&rsquo;s look there. This is a perfectly reasonable logical jump to make that perfectly encapsulates what I thought would emerge with these models! Also exciting, but not easily spotted in the video, is how the AI guessed at possible labels of what it could be looking for. When the medicine label is announced, it&rsquo;s announced with the label <code>medicine</code>, but the code expanded to include the possibility of the label being <code>pills</code> or <code>pill_bottle</code> as well for flexibility since it didn&rsquo;t quite know what label would fit there.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">run</span>():
+</span></span><span style="display:flex;"><span>    print(<span style="color:#e6db74">&#34;We know that pills are often found in bathrooms and bedrooms, so let&#39;s check there&#34;</span>)
+</span></span><span style="display:flex;"><span>    search_terms <span style="color:#f92672">=</span> [<span style="color:#e6db74">&#34;pill_bottle&#34;</span>, <span style="color:#e6db74">&#34;pills&#34;</span>, <span style="color:#e6db74">&#34;medicine&#34;</span>]
+</span></span><span style="display:flex;"><span>    pills_found <span style="color:#f92672">=</span> []
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># First, move to the bathroom as it&#39;s the most likely place to find medicine</span>
+</span></span><span style="display:flex;"><span>    print(<span style="color:#e6db74">&#34;Moving to the bathroom to look for pills&#34;</span>)
+</span></span><span style="display:flex;"><span>    success, msg <span style="color:#f92672">=</span> move_to_room(<span style="color:#e6db74">&#34;bathroom&#34;</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> <span style="color:#f92672">not</span> success:
+</span></span><span style="display:flex;"><span>        print(<span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;failed to move to the bathroom - </span><span style="color:#e6db74">{</span>msg<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> fail()
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Look for the pills in the bathroom</span>
+</span></span><span style="display:flex;"><span>    print(<span style="color:#e6db74">&#34;Looking for pills in the bathroom&#34;</span>)
+</span></span><span style="display:flex;"><span>    pills_found <span style="color:#f92672">=</span> look_around_for(search_terms)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">...</span>
+</span></span></code></pre></div><p>In our next demo we ask the robot directly for boots due to the weather. The robot isolates the core objective; getting our boots; and begins executing it. A simple fetch and go quest.</p>
+
+
+<video width=100% controls>
+    <source src="/videos/masters-capstone/boots.mp4" type="video/mp4">
+    Your browser does not support the video tag.  
+</video>
+
+
+<p>A final example - getting a drink for the user. Here the robot knew about a couple of drinks in the kitchen, though they had changed locations for this test. The robot is still able to locate and move to acquire one.</p>
+
+
+<video width=100% controls>
+    <source src="/videos/masters-capstone/beer.mp4" type="video/mp4">
+    Your browser does not support the video tag.  
+</video>
+
+
+<hr>
+<h1 id="results">Results</h1>
+<p>Tasks were grouped and executed multiple times to try to extract some metrics of performance. It&rsquo;s a small sample size, but paints an accurate picture from my experience with the system. Each was performed across <a href="https://ai.google/discover/palm2/">PaLM 2</a>, <a href="https://platform.openai.com/docs/models">GPT-3.5-Turbo</a>, and <a href="https://platform.openai.com/docs/models">GPT-4-Turbo</a>. The versions for the models in this project were:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Model</th>
+					<th>Version</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>PaLM 2</td>
+					<td><code>text-bison-002</code></td>
+			</tr>
+			<tr>
+					<td>GPT-3.5-Turbo</td>
+					<td><code>gpt-3.5-turbo-1106</code></td>
+			</tr>
+			<tr>
+					<td>GPT-4-Turbo</td>
+					<td><code>gpt-4-1106-preview</code></td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="performance">Performance</h2>
+<p>A sample objective was selected and our AI planner was asked to generate a plan for it, 100 times per model. The performance results:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Failure Type</th>
+					<th>PaLM 2</th>
+					<th>GPT-3.5-Turbo</th>
+					<th>GPT-4-Turbo</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Syntax Error</td>
+					<td>0%</td>
+					<td>3%</td>
+					<td>0%</td>
+			</tr>
+			<tr>
+					<td>Average Lines</td>
+					<td>41.75</td>
+					<td>40.7</td>
+					<td>72.12</td>
+			</tr>
+			<tr>
+					<td>Longest Lines</td>
+					<td>64</td>
+					<td>82</td>
+					<td>118</td>
+			</tr>
+			<tr>
+					<td>Shortest Lines</td>
+					<td>20</td>
+					<td>45</td>
+					<td>13</td>
+			</tr>
+			<tr>
+					<td>Inference Time Avg (Seconds)</td>
+					<td>5.00</td>
+					<td>5.28</td>
+					<td>32.82</td>
+			</tr>
+			<tr>
+					<td>Longest Time (Seconds)</td>
+					<td>11.18</td>
+					<td>14.14</td>
+					<td>66.13</td>
+			</tr>
+	</tbody>
+</table>
+<p>Syntax errors was a failure to produce Python code across any of the parallel plan generations. This was detected through two methods, similar to our rating system. The first check was an AST syntax check of the code body (though I do scan for and remove common pre- and post-code inclusions, wherein models often wrapped code with markdown explanations of what it set out to do). The second was to scan for inclusion of at least some of the control functions for the robot, as their absence would imply the code would do nothing.</p>
+<p>While code line length is not necessarily correlated with complexity or reliability of code, I saw such a
+correlation here. PaLM2 and GPT-3.5 performed similarly in both code length and generally complexity of
+approach towards presented problems, whereas GPT-4-Turbo routinely produced longer and more complex behavioral plans for the robot.</p>
+<p>Finally inference times were similar for PaLM2 and GPT-3.5-Turbo, but significantly longer for GPT-4-Turbo. This is clearly a limiting factor for adoption of these techniques in real time applications.</p>
+<h2 id="emergent-behaviors">Emergent Behaviors</h2>
+<p>There were some interesting behaviors for planning that was demonstrated across a couple of models that are tough to properly quantify.</p>
+<p>Often agents would create tiers of backup plans; wherein the agent produced code that could deal with its first chosen action not resulting in an immediate success. For instance - if the plan said to look for the object, and immediately move to it, but had no prepared plan for what to do if the item was not immediately obvious to it, would be considered <strong>not</strong> having a backup plan. Alternatively, having the plan consider that its first chosen action might not work, and then doing something such as moving to another room, <strong>is</strong> a backup plan. Having multiple tiers of backup plans would consist of trying multiple rooms, or looking for different kinds of objects. GPT-4-Turbo almost always produced a backup plan to initial failure, PaLM 2 usually did, and GPT-3.5-Turbo rarely provided one. GPT-4-Turbo almost always had multiple levels of backup plans, which PaLM 2 rarely had, and GPT-3.5-Turbo never demonstrated.</p>
+<p>Similarly, room-by-room search patterns was often demonstrated. Here the agent produces a set of instructions that would have the robot visit multiple locations in a hunt for a suitable item. GPT-4-Turbo always had some form of room-by-room search, PaLM 2 usually did, and GPT-3.5-Turbo only occasionally did.</p>
+<h2 id="escalating-difficulty">Escalating difficulty</h2>
+<p>To try and see how viable this works, a series of tasks were created to test the agent&rsquo;s ability to perform in increasingly difficult scenarios. The tasks were as follows:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Task Difficulty</th>
+					<th>Explanation</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>1</td>
+					<td>target object(s) with <strong>known</strong> locations <strong>nearby</strong> to the robot</td>
+			</tr>
+			<tr>
+					<td>2</td>
+					<td>target object(s) with <strong>known</strong> locations in <strong>another room</strong></td>
+			</tr>
+			<tr>
+					<td>3</td>
+					<td>target object(s) with <strong>unknown</strong> locations in the <strong>same room</strong></td>
+			</tr>
+			<tr>
+					<td>4</td>
+					<td>target object(s) with <strong>unknown</strong> locations in <strong>predictable</strong> rooms</td>
+			</tr>
+			<tr>
+					<td>5</td>
+					<td>target object(s) with <strong>unknown</strong> locations in <strong>unexpected</strong> rooms</td>
+			</tr>
+	</tbody>
+</table>
+<p>For difficulty 4, we mean objects that the robot knows exist, but do not know where it is currently, in a room where one would expect it. For instance - food would typically be found in the kitchen. Alternatively, difficult 5 is the same but has the object in a room that makes little sense - such as a plate of salad residing in the bathroom.</p>
+<p>Across 10 attempts per task per model. The results:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Difficulty</th>
+					<th>PaLM 2</th>
+					<th>GPT-3.5-Turbo</th>
+					<th>GPT-4-Turbo</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>1</td>
+					<td>10</td>
+					<td>10</td>
+					<td>10</td>
+			</tr>
+			<tr>
+					<td>2</td>
+					<td>10</td>
+					<td>9</td>
+					<td>10</td>
+			</tr>
+			<tr>
+					<td>3</td>
+					<td>9</td>
+					<td>9</td>
+					<td>10</td>
+			</tr>
+			<tr>
+					<td>4</td>
+					<td>5</td>
+					<td>4</td>
+					<td>9</td>
+			</tr>
+			<tr>
+					<td>5</td>
+					<td>0</td>
+					<td>0</td>
+					<td>2</td>
+			</tr>
+	</tbody>
+</table>
+<p>All models were able to handle short horizon tasks, and often short horizon searching. I did see that GPT-4-Turbo could handle most short or long horizon tasks that required searching, as long as the request fell within the bounds of predictability - if the item did exist where one would expect or where the robot last saw it, it would likely succeed.</p>
+<p>The only 2 successes in the final task was, by my observation, only possible because the robot happened to see the item as it was driving past on its way to another room, placing it into memory and triggering <code>do_i_see</code> functions to redirect the robot there. I view the lack of success in this task as a positive - it serves as an impromptu ablation survey that provides demonstrable proof that the planners were indeed using their contextual understanding of their world to shape their planning.</p>
+<p>Plans generated by the agents were able to solve many of the typical &ldquo;fetch&rdquo; requests we were able to give it. Often I was surprised by interesting logical jumps the agents made. Failures were equally interesting; sometimes extrapolating additional functions we did not tell it about in a similar naming style, or sometimes just failing to produce a plan at all.</p>
+<hr>
+<h1 id="so-is-this-a-big-deal">So is this a big deal?</h1>
+<p>My work? I think it&rsquo;s fascinating and cool, but it seems like a small ripple in an ocean. This project was to prove my initial hunch (and, <em>okay</em>, sure, secure a good grade too) that these LLM agents are going to change how planning tasks are done in robotics. There&rsquo;s a <a href="https://en.wikipedia.org/wiki/Blue_Ocean_Strategy">blue ocean</a> of possible research, techniques, frameworks, and technologies to be developed here. Suddenly complex breakdowns of tasks and composition of long horizon planning seems&hellip; not <strong>easy</strong>, but at least <strong>possible</strong> without expert programmers or extensive reinforcement learning agents.</p>
+<p>My prediction? We&rsquo;re going to not only see a continuation of LLM powered embodied agents, but also smaller models with fine tuning. Cheaper hardware will start to become the focus for robotic-oriented LLMs as we determine best approaches and limitations on larger models. It&rsquo;s already likely that we&rsquo;re going to see a slew of mobile-oriented chips for LLMs for personal devices; some of this technology will absolutely trickle over to robotics applications.</p>
+<hr>
+<h1 id="next-steps">Next Steps</h1>
+<p>This project was highly limited in its scope by time; I had to deliver the project by a set date for a grade. It does capture my attention and promises to expand to some interesting future work I hope to get to soon.</p>
+<dl>
+<dt><strong>In Progress Self Rating</strong></dt>
+<dd>One of the original design goals was to have an LLM agent self-assess its performance or react to new information, such as spotting new objects in the environment, or realizing that a passageway has been blocked. Unfortunately, due to inference time of our language model providers, I limited replanning to failure of a plan as designated by the agent ahead of time. Agents that could assess the progress of its plan and decide to replan or incorporate new information could create far more reliable agents and be applied to more complicated tasks.</dd>
+<dt><strong>Iterative Planning</strong></dt>
+<dd>Plan generation, despite parallel generation and rating, was still performed in a single inference run with the state prompting generated at query time. Instead, an agent could perform iterative human-language <em>question and answer</em> cycles with the state management system to refine its own understanding of the environment prior to plan generation. This could result in a better understanding of the world state and more complicated tasks.</dd>
+<dt><strong>Fine-Tuning</strong></dt>
+<dd>Fine tuning is the process of performing additional training on a pre-trained model, orienting the agent to produce the output desired without the need of extensive prompt engineering. Generating an extensive dataset of objectives to plans could produce significantly more complex and reliable plans by the agent, resulting in a better performing robot. Similarly, recent works suggest that you can match existing performance of larger general application models with far smaller models via fine-tuning, allowing weaker consumer oriented hardware to run application-specific models. It was not pursued during this project due to time and resource constraints.</dd>
+<dt><strong>Functional Development</strong></dt>
+<dd>I provided a set of core functions that allowed the robot to control its hardware with an easy interface. It would be interesting to give the agent smaller &ldquo;building blocks&rdquo; of core robot functionality, and then have it build increasingly more complex functionality iteratively based on what it wishes to do. This was demonstrated in <a href="http://localhost:1313/posts/llms-and-robotics-papers-2023/#code-as-policies">Code As Policies</a>, For instance - we provided a <code>look_around_for</code> function, which spins the robot in place at intervals, querying the vision system if it recently saw an item of a set label. Instead, we can give the agent just the vision query and movement code, and expect it to eventually develop equivalent functionality over iterative generation.</dd>
+<dt><strong>Rating Agent Improvements</strong></dt>
+<dd>Our rating agent was <em>”good enough”</em> in that it produced plausible explanations for its resulting scoring of each plan. I did not have time, however, to fully explore the effectiveness of this agent. Not only would it be wise to create a human-rated dataset of plans, but possibly creating a custom fine-tuned model as well.</dd>
+<dt><strong>Automated Prompt Generation</strong></dt>
+<dd>I engineered the prompts through trial and error, though recent works suggest that prompts can be generated with <a href="https://arxiv.org/abs/2309.16797">genetic algorithms</a> or <a href="/posts/llms-and-robotics-papers-2023/#automating-our-automatons">reinforcement learning approaches</a>. It would be a worthwhile endeavor to try to improve performance through use of these techniques to develop the best prompts for a given application and discover best practices for future projects.</dd>
+<dt><strong>Tokenizers</strong></dt>
+<dd>Recent applications have demonstrated the improvement of agents in applications requiring specific output formats or actions by using specialized tokenizers that only output compatible tokens. For instance - OpenAI’s JSON tokenizer will ignore suggested tokens by the model that would produce invalid JSON. Similarly, other tokenizers have been produced for various languages such as Python. These increase the probability that the agent will produce correctly formatted output. Additional research into a robotic action oriented tokenizer can be done to produce more reliable results from smaller models, but would require custom models as existing model providers within this work do not allow custom tokenizers. This <a href="/posts/llms-and-robotics-papers-2023/#rt2">has been demonstrated</a> already for some sensoriomotor transformer models.</dd>
+<dt><strong>Multiple Robotic Agents</strong></dt>
+<dd>I&rsquo;ve listed it as a possible project before, but it would be interesting to see how multiple LLM powered agents with a set of individual objectives would interact an environment wherein their tasks required some degree of cooperation and coordination.</dd>
+</dl>
+<hr>
+<h1 id="discussion">Discussion</h1>
+<p>Like what you read? Have questions? I&rsquo;m always eager to talk about robotics and AI. Reach out to me or hit me up on <a href="https://hachyderm.io/@hlfshell">Mastodon</a>, <a href="mailto:keith@hlfshell.ai">e-mail</a>, or <a href="https://discord.com/users/164461831182614528">Discord</a>.</p>
+</section>
+  <footer class="mt-12"><a href="/posts/">← All posts</a></footer>
+</article>
+
+  </main>
+
+  <footer class="opaco mx-auto flex h-[5rem] max-w-3xl items-center px-8 text-[0.9em] opacity-60">
+  <div class="mr-auto">
+    &copy; 2026
+    <a class="link" href="https://www.hlfshell.ai/">Keith Chester</a>
+  </div>
+</footer>
+  
+<div id="dark-mode-toggle-container" class="dark-mode-toggle-desktop">
+  <button
+    id="dark-mode-toggle-btn"
+    aria-label="Toggle dark mode"
+    class="dark-mode-btn"
+  >
+    <svg id="dark-mode-icon-sun" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+    <svg id="dark-mode-icon-moon" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+  </button>
+</div>
+
+
+<button
+  id="dark-mode-toggle-btn-mobile"
+  aria-label="Toggle dark mode"
+  class="dark-mode-btn-mobile"
+  style="display: none;"
+>
+  <svg id="dark-mode-icon-sun-mobile" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="5"></circle>
+    <line x1="12" y1="1" x2="12" y2="3"></line>
+    <line x1="12" y1="21" x2="12" y2="23"></line>
+    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+    <line x1="1" y1="12" x2="3" y2="12"></line>
+    <line x1="21" y1="12" x2="23" y2="12"></line>
+    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+  </svg>
+  <svg id="dark-mode-icon-moon-mobile" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+  </svg>
+</button>
+
+<script src="/dark-mode.min.b568a66b0d7c0efda3c292bc00af70bad247e2bb74ed44de8738b70e2fd14e98.js"></script>
+
+  <script>
+    function updateSelectedImage(src, thumbnail) {
+        const gallery = thumbnail.closest('.post');
+        const selectedImage = gallery.querySelector('.selected-image');
+        if (!selectedImage) return;
+        selectedImage.src = src;
+
+        
+        const thumbnails = gallery.querySelectorAll('.thumbnail-image');
+        thumbnails.forEach(img => img.classList.remove('selected-thumbnail'));
+
+        
+        thumbnail.classList.add('selected-thumbnail');
+    }
+
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.post').forEach(gallery => {
+            const firstThumbnail = gallery.querySelector('.thumbnail-image');
+            if (firstThumbnail) updateSelectedImage(firstThumbnail.src, firstThumbnail);
+        });
+    });
+</script>
+
+</body>
+
+</html>

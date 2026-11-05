@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<html class="not-ready text-base" style="--bg: "
+  lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, shrink-to-fit=no"
+  />
+
+  
+  <title>Diffusion Models Are Real-Time Game Engines - hlfshell</title>
+
+  <link rel="canonical" href="https://www.hlfshell.ai/posts/gamengen/" />
+  <meta name="keywords" content="article, ai, diffusion, world models" />
+
+  
+  <meta name="theme-color" />
+
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  
+  
+  
+  <meta name="description" content="
+    
+    Your browser does not support the video tag.
+
+    
+
+Google Deepmind recently released Diffusion Models Are Real-Time Game Engines [Site] | [Paper], a fascinating paper wherein a modified Stable Diffusion model acts as the game engine for the classic game of DOOM. Player actions are fed directly into the model (which they called GameNGen), which outputs a generated image of the next frame 20 times a second. The game state and display is entirely handled by the model itself." />
+  <meta name="author" content="Keith Chester" />
+  
+
+  
+  
+  
+  
+  
+  
+  
+  <link rel="preload stylesheet" as="style" href="https://www.hlfshell.ai/main.min.49015fcd024b0c5ec1aaa8a12d109cd8687a4d0c8c16e1005838383fadb28608.css" />
+
+  
+  <script
+    defer
+    src="https://www.hlfshell.ai/highlight.min.js"
+    onload="document.querySelectorAll('pre code:not([data-lang])').forEach((block) => hljs.highlightElement(block));"
+  ></script>
+  
+
+  
+  
+  
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/images/avatar.png" />
+  
+  
+
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/github.svg" />
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/rss.svg" />
+  
+  
+
+  
+  
+  <link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/katex.min.css"
+  integrity="sha384-lPx0C4zIUZLpveABMwOFcFeGZwsvKBJfhJ85FN1PYOV7xApBcFMhcAEMVKF8loOI"
+  crossorigin="anonymous"
+/>
+<script
+  defer
+  src="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/katex.min.js"
+  integrity="sha384-19KE2cFb3U+RUWmyhBz7aLOGDG8WrRC6hE3oY/HTZZlAAVWYTdmvLC//+TIV3zUx"
+  crossorigin="anonymous"
+></script>
+<script
+  defer
+  src="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/contrib/auto-render.min.js"
+  integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz"
+  crossorigin="anonymous"
+  onload="renderMathInElement(document.body);"
+></script>
+
+  
+  
+  
+
+  
+  <link rel="icon" href="https://www.hlfshell.ai/favicon.ico" />
+  <link rel="apple-touch-icon" href="https://www.hlfshell.ai/apple-touch-icon.png" />
+
+  
+  <meta name="generator" content="Hugo 0.166.0">
+
+  
+  
+
+  
+  
+  
+  
+  
+  <meta property="og:url" content="https://www.hlfshell.ai/posts/gamengen/">
+	<meta property="og:site_name" content="hlfshell">
+	<meta property="og:title" content="Diffusion Models Are Real-Time Game Engines">
+	<meta property="og:description" content="Your browser does not support the video tag. Google Deepmind recently released Diffusion Models Are Real-Time Game Engines [Site] | [Paper], a fascinating paper wherein a modified Stable Diffusion model acts as the game engine for the classic game of DOOM. Player actions are fed directly into the model (which they called GameNGen), which outputs a generated image of the next frame 20 times a second. The game state and display is entirely handled by the model itself.">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2024-09-17T14:25:00-07:00">
+		<meta property="article:modified_time" content="2024-09-17T14:25:00-07:00">
+		<meta property="article:tag" content="Articles">
+		<meta property="article:tag" content="Ai">
+		<meta property="article:tag" content="Diffusion">
+		<meta property="article:tag" content="World Models">
+
+  
+  
+	<meta itemprop="name" content="Diffusion Models Are Real-Time Game Engines">
+	<meta itemprop="description" content="Your browser does not support the video tag. Google Deepmind recently released Diffusion Models Are Real-Time Game Engines [Site] | [Paper], a fascinating paper wherein a modified Stable Diffusion model acts as the game engine for the classic game of DOOM. Player actions are fed directly into the model (which they called GameNGen), which outputs a generated image of the next frame 20 times a second. The game state and display is entirely handled by the model itself.">
+	<meta itemprop="datePublished" content="2024-09-17T14:25:00-07:00">
+	<meta itemprop="dateModified" content="2024-09-17T14:25:00-07:00">
+	<meta itemprop="wordCount" content="2570">
+	<meta itemprop="keywords" content="Articles,Ai,Diffusion,World Models">
+  
+  
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Diffusion Models Are Real-Time Game Engines">
+	<meta name="twitter:description" content="Your browser does not support the video tag. Google Deepmind recently released Diffusion Models Are Real-Time Game Engines [Site] | [Paper], a fascinating paper wherein a modified Stable Diffusion model acts as the game engine for the classic game of DOOM. Player actions are fed directly into the model (which they called GameNGen), which outputs a generated image of the next frame 20 times a second. The game state and display is entirely handled by the model itself.">
+
+  
+  
+</head>
+
+
+<body class="text-black duration-200 ease-out dark:text-white">
+  <header class="mx-auto flex h-[5rem] max-w-5xl px-8 lg:justify-center">
+    <div class="relative z-50 mr-auto flex items-center">
+        <a class="-translate-x-[1px] -translate-y-[1px] text-2xl font-semibold" href="https://www.hlfshell.ai/">
+      <div class="text-center font-medium flex items-center justify-center" style="gap: 1.2rem;">
+                hlfshell
+        <img src="/images/avatar.png" alt="Keith Chester" class="rounded-full" style="display: inline; width:30px">
+            </div>
+        </a>
+    </div>
+
+    <button class="btn-menu relative z-50 -mr-8 flex h-[5rem] w-[5rem] shrink-0 cursor-pointer flex-col items-center justify-center gap-2.5 lg:hidden"
+        type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation"></button>
+
+    
+    <script>
+        
+        const htmlClass = document.documentElement.classList;
+        setTimeout(() => {
+            htmlClass.remove('not-ready');
+        }, 10);
+
+        
+        const btnMenu = document.querySelector('.btn-menu');
+        btnMenu.addEventListener('click', () => {
+            btnMenu.setAttribute('aria-expanded', htmlClass.toggle('open'));
+        });
+    </script>
+
+    <div id="site-navigation"
+        class="nav-wrapper fixed inset-x-0 top-full z-40 flex h-full select-none flex-col justify-center pb-16 duration-200 dark:bg-black lg:static lg:h-auto lg:flex-row lg:!bg-transparent lg:pb-0 lg:transition-none">
+        <div id="nav-bg" class="container mx-auto px-4">
+            <div id="nav-links" class="flex flex-col lg:flex-row justify-center items-center w-full">
+                <nav class="lg:flex lg:flex-row lg:items-center lg:space-x-6 w-full justify-center"
+                    style="padding-right: 15px;">
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal" href="/posts/">Posts</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal" href="/articles/">Articles</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal"
+                        href="/projects">Projects</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal"
+                        href="/talks">Talks</a>
+                </nav>
+            </div>
+
+            
+            <nav class="mt-12 flex justify-center space-x-10 lg:mt-0 lg:items-center lg:space-x-6">
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/email.png)" href="mailto:keith@hlfshell.ai" aria-label="Email">
+                </a>
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/discord.png)" href="https://discord.com/users/164461831182614528" aria-label="Discord">
+                </a>
+                
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/github.svg)"
+                    href="https://github.com/hlfshell"
+                    target="_blank" rel="me">
+                    github
+                </a>
+                
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/rss.svg)"
+                    href="https://www.hlfshell.ai/index.xml"
+                    target="_blank" rel="alternate">
+                    rss
+                </a>
+                
+            </nav>
+            
+        </div>
+    </div>
+</header>
+
+
+  <main
+    class="site-main prose prose-neutral relative mx-auto min-h-[calc(100%-10rem)] max-w-3xl px-8 pb-24 pt-16 dark:prose-invert">
+    
+<article class="post post-detail" data-post-url="/posts/gamengen/" data-article="true">
+  <header class="mb-10">
+    <a class="article-label" href="/articles/">Article</a>
+    
+    <h1 class="my-0! pb-2.5">Diffusion Models Are Real-Time Game Engines</h1>
+    <p class="text-sm opacity-60"><time datetime="2024-09-17T14:25:00-07:00">Sep 17, 2024</time> · Keith Chester</p>
+    
+<nav class="post-keywords not-prose" aria-label="Post keywords">
+  <a href="/tags/ai/" rel="tag">ai</a><a href="/tags/diffusion/" rel="tag">diffusion</a><a href="/tags/world-models/" rel="tag">world models</a>
+</nav>
+
+
+  </header>
+  
+
+
+
+
+
+
+
+
+
+  <section class="post-content">
+
+<video width=100% controls>
+    <source src="/videos/gamengen/DOOM.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+</video>
+    
+
+<p>Google Deepmind recently released <em><strong>Diffusion Models Are Real-Time Game Engines</strong></em> [<a href="https://gamengen.github.io/">Site</a>] | [<a href="https://arxiv.org/pdf/2408.14837">Paper</a>], a fascinating paper wherein a modified <a href="https://arxiv.org/pdf/2112.10752">Stable Diffusion model</a> acts as the game engine for the classic game of <em>DOOM</em>. Player actions are fed directly into the model (which they called <code>GameNGen</code>), which outputs a generated image of the next frame 20 times a second. The game state and display is entirely handled by the model itself.</p>
+<p>So how did they build it? What can we learn from it? Let&rsquo;s dive in.</p>
+<p>I also covered this paper for a paper club via SDx - feel free to check out the slides <a href="https://docs.google.com/presentation/d/1Sqals0gwYXM__PecEwxCKL_24X4KEPEPqfwh42GWwC8/edit?usp=sharing">here</a> or the presentation below:</p>
+
+<center>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/4Xumx_DA_VE?si=21LO0gFBsx971DUY" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</center>
+
+<hr>
+<h1 id="a-birds-eye-view">A Bird&rsquo;s Eye View</h1>
+<p><img src="/images/gamengen/architecture.png" alt="Architecture"></p>
+<p>Here&rsquo;s the architecture diagram ripped from the paper. The right column contains our diffusion network - the engine for our frame generation. But how do we generate the training data for such a network? For that, we first look at the left column - our reinforcement learning agent.</p>
+<h1 id="the-agent">The Agent</h1>
+<p><img src="/images/gamengen/agent_architecture.png" alt="Agent Architecture"></p>
+<p>In order to train a diffusion model, we need <em>a lot</em> of images. To generate that dataset, we need to compile a significant amount of frames of DOOM. This isn&rsquo;t scalable with human players, so the authors created an agent to play the game for them to generate essentially infinite frames as needed.</p>
+<p>They followed the general structure of the agent used in <a href="https://www.nature.com/articles/nature14236">Human-Level Control Through Deep Reinforcement Learning</a> - a paper focused on simpler Atari games. It demonstrated an effective agent using the PPO algorithm (more on this in a bit) using convolutional neural nets consuming each frame of the game as the model&rsquo;s input. The <code>GameNGen</code> model is fed a <code>160x120</code> pixel image of the frame into the first convolutional layers; the past <code>32</code> actions are additionally fed into the fully connected layers. The output of the network is a probability distribution of possible output actions the agent should take.</p>
+<p><img src="/images/gamengen/human_level_control_architecture.png" alt="Human-Level Control Architecture"></p>
+<h2 id="ppo-briefly">PPO, Briefly</h2>
+<p>To train, they utilized <a href="https://arxiv.org/abs/1707.06347">Proximal Policy Optimation - PPO</a>, released by OpenAI in 2017. PPO is an actor-critic reinforcement learning algorithm for training agents. It&rsquo;s been the go-to state of the art algorithm for RL training for awhile, and has been powering several fun papers in the past few years:</p>
+<h3 id="learning-dexterous-in-hand-manipulation">Learning Dexterous In-Hand Manipulation</h3>
+<p><img src="/images/gamengen/dexterous.jpeg" alt="Dexterous Hands"></p>
+<p>OpenAI&rsquo;s <a href="https://venturebeat.com/business/openai-disbands-its-robotics-research-team/">disbanded robotics team</a> (which did some incredible work!) used PPO to create high performance reinforcement learning controled robotic hand to perform complicated in-hand dexterous tasks.</p>
+<p>You can see one of the authors, Alex Paino, discuss the project <a href="https://www.youtube.com/watch?v=1qxSWmdZ_o0">here</a>, and see Open AI&rsquo;s demos <a href="https://www.youtube.com/watch?v=jwSbzNHGflM">here</a>.</p>
+<h3 id="openai-five">OpenAI Five</h3>
+<p><img src="/images/gamengen/openai_victory.jpg" alt="OpenAI Five"></p>
+<p>OpenAI used PPO to train its agents for DOTA2, forming a five agent team that <a href="">outplayed some of the best human players in the world</a>. They created a <a href="https://openai.com/index/openai-five/">blogpost on their approach</a> talking at a high level how they differed their normal approach to PPO. You can see OpenAI&rsquo;s <a href="https://www.youtube.com/watch?v=eHipy_j29Xw">video about the accomplishment</a> or <a href="https://www.youtube.com/watch?v=pkGa8ICQJS8">watch the gameplay</a>; I&rsquo;m more of a League <del>victim</del> player so I don&rsquo;t quite follow the subtleties.</p>
+<h3 id="emergent-tool-use-from-multi-agent-autocurricula">Emergent Tool Use From Multi-Agent Autocurricula</h3>
+<p><img src="/images/gamengen/emergent_tooluse.png" alt="Emergent Tool Use"></p>
+<p>This is by far my <a href="https://arxiv.org/abs/1909.07528">favorite paper</a> from the OpenAI RL team. They had competing PPO trained agents that, over millions of timesteps, would learn to compete in a complex virtual game of tag, learning not only strategies but how to utilize tools to score better - and even cheat!</p>
+<p>You can check out their fascinating video on the subject <a href="https://www.youtube.com/watch?v=kopoLzvh5jY">here</a> and the slides from the presentation I gave on it during my Master&rsquo;s <a href="https://docs.google.com/presentation/d/1yOVPflMk0YBYPdtmfXFIGLT8GAl-vq1R/edit?usp=sharing&amp;ouid=104773156299880660573&amp;rtpof=true&amp;sd=true">here</a>.</p>
+<h3 id="back-to-explaining-ppo">Back to explaining PPO</h3>
+<p>PPO&rsquo;s biggest advancement was a new way to update models while curtailing large changes to the model&rsquo;s weights. Since it&rsquo;s an actor-critic model, we have two models. Our <strong>actor</strong> is a model that receives the environment state as an input and outputs a set of actions for the agent, acting as our <em>policy</em> <code>Ⲡ</code>. Simultaneously we are training a <strong>critic</strong> model to evaluate the <em>expected value</em> of the agent being in a particular state.</p>
+<p>We perform a <em>rollout</em> (let the agent operate in its environment for a set number of timesteps) to create a batch. Take the reward generated during a given episode and calculate the <em>discounted reward</em> for each step (essentially the reward reduced over time for previous steps from the final to encourage efficiency). With this information we&rsquo;re going to calculate the <strong>advantage</strong> <code>A</code>.</p>
+<p>$$
+A(s,a) = \frac{Q_\pi(s, a)}{V(s)}
+$$</p>
+<p><code>Q</code> is our measurement of how good a given action is when taken at a given state, and <code>V</code> is our measurement of how good a state can be for the agent - essentially the average of the state. So we&rsquo;re asking - <em><strong>&ldquo;How good was this action compared to the average score when we get into this state?&rdquo;</strong></em></p>
+<p>Once we have this measurement of advantage, we want to calculate the ratio of probabilities, <code>r</code>:</p>
+<p>$$
+r = \frac{\pi_\theta(a_t | s_t)}{\pi_{\theta_k}(a_t | s_t)}
+$$</p>
+<p>Or, succinctly explained - <em>what was the probability that the current agent would have chosen action <code>a</code> here versus the probability the prior version of the model would have taken action <code>a</code></em>?</p>
+<p>We then perform a min&rsquo;ed clamped function to get our loss.</p>
+<p>$$
+loss = min(r, clamp(1-\epsilon, 1+\epsilon, r))*A
+$$</p>
+<p>So the loss is the minimum value of a clamped ratio of how likely the agent was going to perform the action and how much better (or worse) than average the action was for the model. I have an in-depth post walking through how this can be done in practice <a href="/posts/ppo-pick-and-place/">here</a>, wherein I used PPO to train a pick and place robotic arm.</p>
+<p>The authors utilized <a href="https://stable-baselines3.readthedocs.io/en/master/">Stable Baselines 3</a> to quickly build and train their network. They kept the training CPU-bound (since rollout takes significantly longer then training and is cheaper). 8 games were ran in parallel with a 512 replay buffer size (reusing experiences from prior batches to enhance batch diversity). The model was trained in 10 million environment steps. were utilized to train the model.</p>
+<h2 id="human-like-performance">Human-Like Performance</h2>
+<p><strong>Reward engineering</strong> - defining rewards for an agent&rsquo;s interaction with its environment - is important to get desired behavior out of agents. The authors wanted to a &ldquo;human-like&rdquo; experience, so they carefully structured the scoring:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Event</th>
+					<th>Score</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><em>Player hit</em></td>
+					<td><strong>-100</strong></td>
+			</tr>
+			<tr>
+					<td><em>Player death</em></td>
+					<td><strong>-5,000</strong></td>
+			</tr>
+			<tr>
+					<td><em>Enemy hit</em></td>
+					<td><strong>300</strong></td>
+			</tr>
+			<tr>
+					<td><em>Enemy kill</em></td>
+					<td><strong>1,000</strong></td>
+			</tr>
+			<tr>
+					<td><em>Item/weapon pick up</em></td>
+					<td><strong>100</strong></td>
+			</tr>
+			<tr>
+					<td><em>Secret found</em></td>
+					<td><strong>500</strong></td>
+			</tr>
+			<tr>
+					<td><em>New area discovered</em></td>
+					<td><strong>20 * (1 + 0.5 * L1 distance)</strong></td>
+			</tr>
+			<tr>
+					<td><em>Health Δ</em></td>
+					<td><strong>10 * Δ</strong></td>
+			</tr>
+			<tr>
+					<td><em>Armor Δ</em></td>
+					<td><strong>10 * Δ</strong></td>
+			</tr>
+			<tr>
+					<td><em>Ammo Δ</em></td>
+					<td><strong>10 * max(0, Δ) + min(0, Δ)</strong></td>
+			</tr>
+	</tbody>
+</table>
+<p>This encouraged the agent to prefer maintaining higher health, not wasting ammo, killing enemies, and not dying - exactly what you&rsquo;d expect a human player to do if dropped into the game.</p>
+<h2 id="did-we-even-need-the-agent">Did we even need the agent?</h2>
+<p>Sort of? For an ablation study the authors utilized a random agent to create a secondary dataset for comparison. The resulting dataset still trained a useable diffusion game engine, but it suffered significantly in certain areas where the random agent rarely or could not reach - secret areas or hard to reach spots. Below we see the performance difference across individual frame comparisons for the random and RL agents - there&rsquo;s clearly some divergence in what the model is able to represent.</p>
+<p><img src="/images/gamengen/random_vs_agent.png" alt="Comparison of Random Agent to RL Agent"></p>
+<p>This is in contrast to an interesting point that came up in <a href="https://lu.ma/sdx">our paper club discussion</a> of Google Deepmind&rsquo;s <a href="/posts/deepmind-grandmaster-chess-without-search/">Grandmaster-Level Chess Without Search</a>! One of the attendees asked if the agent demonstrated there would learn grandmaster level chess if the dataset was curated to only be lower ELO players. I posited that since the model is learning the evaluation function of Stockfish versus the actual rules of chess from a behavior cloning approach, that yes, it <strong>would</strong> still achieve that level of performance if the dataset was large enough. Since we&rsquo;re actually recreating the state within this model - and the image output is more difficult to reason about than a singular board state (ok, <a href="https://en.wikipedia.org/wiki/Shannon_number">debatably</a>), the model requires significantly more data to faithfully recreate what it&rsquo;s trying to approximate.</p>
+<h1 id="the-diffusion-model">The Diffusion Model</h1>
+<p>We now have an agent playing DOOM, recording a super-human number of gameplay frames. What&rsquo;s next? We train the diffusion model.</p>
+<h2 id="diffusion-models-briefly-explained">Diffusion Models, Briefly Explained</h2>
+<p>Diffusion models are one of those ideas that causes me to do a double take. Is that <em>really</em> how they work? For a fantastic quick dive into how Diffusion works, check out <a href="https://www.youtube.com/watch?v=1CIpzeNxIhU">Computerphile&rsquo;s look into Stable Diffusion and DALL-E</a> - their explanations are always top notch.</p>
+<p>The <em>tldr</em> of the process is that we&rsquo;re not training a model to <strong>generate an image directly</strong>. Rather, we&rsquo;re training a model to <strong>remove some amount of Gaussian noise</strong> from an image with come contextual conditioning (in the form of tokens, <a href="/posts/representation-engineering/">representations</a>, other images, etc). The output of the model is repeatedly fed back in until we reach a level of generation we&rsquo;re happy with. Once trained, we can start with pure noise and slowly, incremently remove noise until we are left with our desired robot riding a unicorn through a nebula while blowing bubbles.</p>
+<p><img src="/images/gamengen/unicornrobot.png" alt="That"></p>
+<h2 id="stable-diffusion">Stable Diffusion</h2>
+<p>Stable Diffusion&rsquo;s big advancement was to not work in pixel space (on the images themselves) but rather within a <strong>latent space</strong>. First you train a <a href="">Variational AutoEncoder (VAE)</a> - an autoencoder that uses probability distributions as the latent space instead of straight values with additional regularization in the training of the encoder. These are great not just for compressing content into a representation that has some heuristic understanding of what its dataset is, but the probability distributions allow better generation of <em>new</em> outputs in a similar manner. The latent space vectors are significantly smaller than pixel space image data, and thus Stable Diffusion is more efficient.</p>
+<p><img src="/images/gamengen/stablediffusion.jpg" alt="Stable Diffusion Architecture"></p>
+<p>Stable Diffusion and other diffusion networks often use a U-Net style denoising network. U-Nets were originally developed for semantic segmentation (you can see a project where I used it for this in a self-driving car <a href="https://github.com/hlfshell/rbe549-project-segmentation">here</a>), but also work great for context aware image editing because its architecture prevents losing information via skip connections.</p>
+<h2 id="gamengen">GameNGen</h2>
+<p><img src="/images/gamengen/architecture.png" alt="GameNGen Architecture"></p>
+<p>The authors modified Stable Diffusion to adapt it to their purposes, feeding not <em>just</em> the Gaussian noise latent vector we&rsquo;re slowly denoising, but also the last <code>n</code> latent vectors/frames (they tested various sizes in their research, but typically it was 64 frames, or about 3 and change seconds). For the conditioning, they used the last 32 actions tokenized. Note that increasing the memory of the model by passing more frames in <em>did</em> improve performance, but only to a point - they suggest a more context-memory efficient model architecture would be required to span much longer, as improvements hit an asymptotic wall.</p>
+<p>Autoregressive drift was causing issues with accurate frame generation. Below is an example of every tenth frame of the player standing still over a period of a just a few seconds:</p>
+<p><img src="/images/gamengen/autoregressive_problem.png" alt="Autoregressive Drift - Problem"></p>
+<p>This is similar to covariate shift that you might see in behavior cloning, where even small deviations in practice from the training set causes the agent to begin to drastically veer into increasingly unexpected and thus irrecoverable trajectories - in our case, the frame gets messy <em><strong>quick</strong></em>.</p>
+<p>To fix this, the authors implemented an extra step of adding Gaussian noise, to prior frame&rsquo;s latent spaces when passed in, including the noise level <code>ϵ</code> added to the noise model input (tokenized into bins, which tends to be more stable in training than straight values. We saw this as well in the <a href="/posts/deepmind-grandmaster-chess-without-search/">Grandmaster Chess Without Search paper</a>).</p>
+<p><img src="/images/gamengen/autoregressive_zoomed.png" alt="Noise Zoom In"></p>
+<p>This created significantly improved results - the top row is the model without this technique, the bottom is with:</p>
+<p><img src="/images/gamengen/noise_augmentation.png" alt="Autoregressive Drift - Solved"></p>
+<h1 id="results">Results</h1>
+<p>First, let&rsquo;s watch someone rip and tear.</p>
+
+
+<video width=100% controls>
+    <source src="/videos/gamengen/gameplay.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+</video>
+    
+
+<p>There&rsquo;s more to the results than just demon fraggin&rsquo; and pixelated explosions; though admittingly that&rsquo;s a pretty sweet output of a paper. Let&rsquo;s go over the results.</p>
+<p>The biggest claim of the paper is:</p>
+<blockquote>
+<blockquote>
+<p>Human raters are only slightly better than random chance at distinguishing short clips of the game from clips of the simulation</p>
+</blockquote>
+</blockquote>
+<p>A bold claim that their engine is essentially barely distinguishable from the real deal. There&rsquo;s a big asterisk on this though - specifically that word <em>&ldquo;short&rdquo;</em> is carrying a <em><strong>lot</strong></em> of weight.</p>
+<p>The authors presented a small set of 10 human raters 1.6 second and 3.2 second footage clips of gameplay, both controlled by a human player. Human raters correctly identified the real game-engine gameplay 58% and 60% of the time, respectively.</p>
+<p>The paper is still impressive in my mind, but why the shorter clips? Probably due to the ease of observable issues with the short memory of state from the prior frames and actions. Since the model never has more than a bit over three seconds of memory, continuity errors become more obvious on longer timelines. Players could pick up power-ups, move away, then at some point past the memory threshold, turn around and see the power-up incorrectly respawned. Players could find that a newly opened room would contain nothing but dead enemies, as the network&rsquo;s visual tracking of the state of the player (health, ammo, armor) would suggest to it that the player <em>must</em> have already fought the demons here.</p>
+<p>The authors also attempted some numerical benchmarks of similarity. <a href="https://en.wikipedia.org/wiki/Peak_signal-to-noise_ratio#Quality_estimation_with_PSNR">PSNR (Peak Signal to Noise Ratio)</a> is a common measurement of similarity between images and videos when rating compression (higher is better); this model achieved a PSNR of <code>29.43</code>, roughly in line with a lossy JPEG compression. <a href="https://github.com/richzhang/PerceptualSimilarity">LPIPS (Learned Perceptual Image Patch Similarity)</a> is another such benchmark (0→1, lower is better); the model achieved <code>0.249</code>. Similar to aggressive JPEG compression.</p>
+<p>These scores tend to drift over time, even on footage that was difficult or impossible to differentiate from the original footage. For a possibly better comparison, they also utilized <a href="https://arxiv.org/abs/2407.16124v1">Fréchet Video Distance (FVD)</a> - a neural network trained metric comparison for video compression. FVD scores 0→1000, with lower values being better. A score of 50 is imperceptible to humans. Here the authors used 0.8 second and 1.6 second long clips, which scored <code>114.02</code> and <code>186.23</code>, respectively. These scores correlate to <em>moderate</em> compression.</p>
+<h1 id="implications">Implications</h1>
+<p>Are games going to be entirely powered by complex neural networks? Of course not. Even ignoring the massive hardware requirements needed (this model required specialized hardware, Google&rsquo;s <code>TPUv5</code>, to achieve even 20 frames a second), it&rsquo;s damn near impossible to collect enough gameplay footage to train a model without a completed, working game engine. More complex games - be they through graphical fidelity or complexity of gamestate - will require even more data and complex architectures with better memory. Despite what the sensationalist headlines this paper&rsquo;s hype generated, game developers aren&rsquo;t going anywhere anytime soon.</p>
+<p>What I&rsquo;m most excited for is an &ldquo;understanding of state&rdquo;. This paper demonstrates what we&rsquo;ve seen across several works now - for example, <a href="/posts/llm-task-planner/">my own LLM powered robot</a>, <a href="https://arxiv.org/abs/2106.01345">Decision Transformers</a> [<a href="https://docs.google.com/presentation/d/1Mt77H3OTUbDkVlze1Y2fOsnB4HKXkeDxhaE5jrSIBQs/edit?usp=sharing">Slides</a>], <a href="/posts/deepmind-grandmaster-chess-without-search/">Grandmaster-Level Chess Without Search</a> - there is more cause and effect, a better sense of state management, occurring across attention mechanisms than we&rsquo;ve seen in earlier machine learning models. We don&rsquo;t quite understand how the internal mechanisms of transformers are building their world models yet, but we <em>are</em> pushing to new horizons of how we can use it.</p>
+<p>I do think we&rsquo;re going to see additional denoising architectures for simulations as we we develop memory efficient architectures. Once we accomplish this, I suspect we&rsquo;re in a for a wild ride of new reinforcement learning strategies since sample efficiency and simulation can act as bottlenecks on current approaches.</p>
+<p>What do <strong>you</strong> think? Reach out and let me know.</p>
+</section>
+  <footer class="mt-12"><a href="/posts/">← All posts</a></footer>
+</article>
+
+  </main>
+
+  <footer class="opaco mx-auto flex h-[5rem] max-w-3xl items-center px-8 text-[0.9em] opacity-60">
+  <div class="mr-auto">
+    &copy; 2026
+    <a class="link" href="https://www.hlfshell.ai/">Keith Chester</a>
+  </div>
+</footer>
+  
+<div id="dark-mode-toggle-container" class="dark-mode-toggle-desktop">
+  <button
+    id="dark-mode-toggle-btn"
+    aria-label="Toggle dark mode"
+    class="dark-mode-btn"
+  >
+    <svg id="dark-mode-icon-sun" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+    <svg id="dark-mode-icon-moon" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+  </button>
+</div>
+
+
+<button
+  id="dark-mode-toggle-btn-mobile"
+  aria-label="Toggle dark mode"
+  class="dark-mode-btn-mobile"
+  style="display: none;"
+>
+  <svg id="dark-mode-icon-sun-mobile" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="5"></circle>
+    <line x1="12" y1="1" x2="12" y2="3"></line>
+    <line x1="12" y1="21" x2="12" y2="23"></line>
+    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+    <line x1="1" y1="12" x2="3" y2="12"></line>
+    <line x1="21" y1="12" x2="23" y2="12"></line>
+    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+  </svg>
+  <svg id="dark-mode-icon-moon-mobile" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+  </svg>
+</button>
+
+<script src="/dark-mode.min.b568a66b0d7c0efda3c292bc00af70bad247e2bb74ed44de8738b70e2fd14e98.js"></script>
+
+  <script>
+    function updateSelectedImage(src, thumbnail) {
+        const gallery = thumbnail.closest('.post');
+        const selectedImage = gallery.querySelector('.selected-image');
+        if (!selectedImage) return;
+        selectedImage.src = src;
+
+        
+        const thumbnails = gallery.querySelectorAll('.thumbnail-image');
+        thumbnails.forEach(img => img.classList.remove('selected-thumbnail'));
+
+        
+        thumbnail.classList.add('selected-thumbnail');
+    }
+
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.post').forEach(gallery => {
+            const firstThumbnail = gallery.querySelector('.thumbnail-image');
+            if (firstThumbnail) updateSelectedImage(firstThumbnail.src, firstThumbnail);
+        });
+    });
+</script>
+
+</body>
+
+</html>

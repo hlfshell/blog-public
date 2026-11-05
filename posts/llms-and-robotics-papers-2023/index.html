@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<html class="not-ready text-base" style="--bg: "
+  lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, shrink-to-fit=no"
+  />
+
+  
+  <title>State of the art in LLMs &#43; Robotics - 2023 - hlfshell</title>
+
+  <link rel="canonical" href="https://www.hlfshell.ai/posts/llms-and-robotics-papers-2023/" />
+  <meta name="keywords" content="article, ai, robotics, llm" />
+
+  
+  <meta name="theme-color" />
+
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  
+  
+  
+  <meta name="description" content="tldr
+I write about some of the more interesting works that shaped my understanding of applying LLMs for AI agents and robotic applications.
+
+Introduction
+
+What is this
+LLMs as a fad - a caveat
+Are LLMs actually going to be useful for robotics?
+Instruct based
+Benchmarking
+
+
+LLM basics
+
+n-shot and reasoning via prompting
+Chain of Thoughts
+
+Self consistency
+
+
+ReAct
+Tree of Thoughts
+Automating our automatons
+Lies, safeguards, and Waluigi
+
+
+Building LLM Agents
+
+Finetuning With Tool APIs
+
+MRKL
+Toolformer
+TALM
+
+
+MM-React
+Generative Agents: Interactive Simulacra of Human Behavior
+Socratic Models
+
+
+LLMs and Robotics
+
+Code generation and multi agents
+SayCan
+Inner Monologues
+Code As Policies
+ProgPrompt
+Statler
+LM-Nav
+RT2
+Final Thoughts
+
+
+
+
+Introduction
+What is this
+I&rsquo;m kicking off a project that is centered around the idea of applying large language models (LLMs) as a context engine; understanding contextual information about the environment and deriving additional steps from human intent to shape its actions." />
+  <meta name="author" content="Keith Chester" />
+  
+
+  
+  
+  
+  
+  
+  
+  
+  <link rel="preload stylesheet" as="style" href="https://www.hlfshell.ai/main.min.49015fcd024b0c5ec1aaa8a12d109cd8687a4d0c8c16e1005838383fadb28608.css" />
+
+  
+  <script
+    defer
+    src="https://www.hlfshell.ai/highlight.min.js"
+    onload="document.querySelectorAll('pre code:not([data-lang])').forEach((block) => hljs.highlightElement(block));"
+  ></script>
+  
+
+  
+  
+  
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/images/avatar.png" />
+  
+  
+
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/github.svg" />
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/rss.svg" />
+  
+  
+
+  
+  
+  <link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/katex.min.css"
+  integrity="sha384-lPx0C4zIUZLpveABMwOFcFeGZwsvKBJfhJ85FN1PYOV7xApBcFMhcAEMVKF8loOI"
+  crossorigin="anonymous"
+/>
+<script
+  defer
+  src="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/katex.min.js"
+  integrity="sha384-19KE2cFb3U+RUWmyhBz7aLOGDG8WrRC6hE3oY/HTZZlAAVWYTdmvLC//+TIV3zUx"
+  crossorigin="anonymous"
+></script>
+<script
+  defer
+  src="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/contrib/auto-render.min.js"
+  integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz"
+  crossorigin="anonymous"
+  onload="renderMathInElement(document.body);"
+></script>
+
+  
+  
+  
+
+  
+  <link rel="icon" href="https://www.hlfshell.ai/favicon.ico" />
+  <link rel="apple-touch-icon" href="https://www.hlfshell.ai/apple-touch-icon.png" />
+
+  
+  <meta name="generator" content="Hugo 0.166.0">
+
+  
+  
+
+  
+  
+  
+  
+  
+  <meta property="og:url" content="https://www.hlfshell.ai/posts/llms-and-robotics-papers-2023/">
+	<meta property="og:site_name" content="hlfshell">
+	<meta property="og:title" content="State of the art in LLMs &#43; Robotics - 2023">
+	<meta property="og:description" content="tldr I write about some of the more interesting works that shaped my understanding of applying LLMs for AI agents and robotic applications.
+Introduction What is this LLMs as a fad - a caveat Are LLMs actually going to be useful for robotics? Instruct based Benchmarking LLM basics n-shot and reasoning via prompting Chain of Thoughts Self consistency ReAct Tree of Thoughts Automating our automatons Lies, safeguards, and Waluigi Building LLM Agents Finetuning With Tool APIs MRKL Toolformer TALM MM-React Generative Agents: Interactive Simulacra of Human Behavior Socratic Models LLMs and Robotics Code generation and multi agents SayCan Inner Monologues Code As Policies ProgPrompt Statler LM-Nav RT2 Final Thoughts Introduction What is this I’m kicking off a project that is centered around the idea of applying large language models (LLMs) as a context engine; understanding contextual information about the environment and deriving additional steps from human intent to shape its actions.">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2023-10-05T10:30:36-07:00">
+		<meta property="article:modified_time" content="2023-10-05T10:30:36-07:00">
+		<meta property="article:tag" content="Articles">
+		<meta property="article:tag" content="Ai">
+		<meta property="article:tag" content="Robotics">
+		<meta property="article:tag" content="Llm">
+
+  
+  
+	<meta itemprop="name" content="State of the art in LLMs &#43; Robotics - 2023">
+	<meta itemprop="description" content="tldr I write about some of the more interesting works that shaped my understanding of applying LLMs for AI agents and robotic applications.
+Introduction What is this LLMs as a fad - a caveat Are LLMs actually going to be useful for robotics? Instruct based Benchmarking LLM basics n-shot and reasoning via prompting Chain of Thoughts Self consistency ReAct Tree of Thoughts Automating our automatons Lies, safeguards, and Waluigi Building LLM Agents Finetuning With Tool APIs MRKL Toolformer TALM MM-React Generative Agents: Interactive Simulacra of Human Behavior Socratic Models LLMs and Robotics Code generation and multi agents SayCan Inner Monologues Code As Policies ProgPrompt Statler LM-Nav RT2 Final Thoughts Introduction What is this I’m kicking off a project that is centered around the idea of applying large language models (LLMs) as a context engine; understanding contextual information about the environment and deriving additional steps from human intent to shape its actions.">
+	<meta itemprop="datePublished" content="2023-10-05T10:30:36-07:00">
+	<meta itemprop="dateModified" content="2023-10-05T10:30:36-07:00">
+	<meta itemprop="wordCount" content="12877">
+	<meta itemprop="keywords" content="Articles,Ai,Robotics,Llm">
+  
+  
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="State of the art in LLMs &#43; Robotics - 2023">
+	<meta name="twitter:description" content="tldr I write about some of the more interesting works that shaped my understanding of applying LLMs for AI agents and robotic applications.
+Introduction What is this LLMs as a fad - a caveat Are LLMs actually going to be useful for robotics? Instruct based Benchmarking LLM basics n-shot and reasoning via prompting Chain of Thoughts Self consistency ReAct Tree of Thoughts Automating our automatons Lies, safeguards, and Waluigi Building LLM Agents Finetuning With Tool APIs MRKL Toolformer TALM MM-React Generative Agents: Interactive Simulacra of Human Behavior Socratic Models LLMs and Robotics Code generation and multi agents SayCan Inner Monologues Code As Policies ProgPrompt Statler LM-Nav RT2 Final Thoughts Introduction What is this I’m kicking off a project that is centered around the idea of applying large language models (LLMs) as a context engine; understanding contextual information about the environment and deriving additional steps from human intent to shape its actions.">
+
+  
+  
+</head>
+
+
+<body class="text-black duration-200 ease-out dark:text-white">
+  <header class="mx-auto flex h-[5rem] max-w-5xl px-8 lg:justify-center">
+    <div class="relative z-50 mr-auto flex items-center">
+        <a class="-translate-x-[1px] -translate-y-[1px] text-2xl font-semibold" href="https://www.hlfshell.ai/">
+      <div class="text-center font-medium flex items-center justify-center" style="gap: 1.2rem;">
+                hlfshell
+        <img src="/images/avatar.png" alt="Keith Chester" class="rounded-full" style="display: inline; width:30px">
+            </div>
+        </a>
+    </div>
+
+    <button class="btn-menu relative z-50 -mr-8 flex h-[5rem] w-[5rem] shrink-0 cursor-pointer flex-col items-center justify-center gap-2.5 lg:hidden"
+        type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation"></button>
+
+    
+    <script>
+        
+        const htmlClass = document.documentElement.classList;
+        setTimeout(() => {
+            htmlClass.remove('not-ready');
+        }, 10);
+
+        
+        const btnMenu = document.querySelector('.btn-menu');
+        btnMenu.addEventListener('click', () => {
+            btnMenu.setAttribute('aria-expanded', htmlClass.toggle('open'));
+        });
+    </script>
+
+    <div id="site-navigation"
+        class="nav-wrapper fixed inset-x-0 top-full z-40 flex h-full select-none flex-col justify-center pb-16 duration-200 dark:bg-black lg:static lg:h-auto lg:flex-row lg:!bg-transparent lg:pb-0 lg:transition-none">
+        <div id="nav-bg" class="container mx-auto px-4">
+            <div id="nav-links" class="flex flex-col lg:flex-row justify-center items-center w-full">
+                <nav class="lg:flex lg:flex-row lg:items-center lg:space-x-6 w-full justify-center"
+                    style="padding-right: 15px;">
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal" href="/posts/">Posts</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal" href="/articles/">Articles</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal"
+                        href="/projects">Projects</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal"
+                        href="/talks">Talks</a>
+                </nav>
+            </div>
+
+            
+            <nav class="mt-12 flex justify-center space-x-10 lg:mt-0 lg:items-center lg:space-x-6">
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/email.png)" href="mailto:keith@hlfshell.ai" aria-label="Email">
+                </a>
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/discord.png)" href="https://discord.com/users/164461831182614528" aria-label="Discord">
+                </a>
+                
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/github.svg)"
+                    href="https://github.com/hlfshell"
+                    target="_blank" rel="me">
+                    github
+                </a>
+                
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/rss.svg)"
+                    href="https://www.hlfshell.ai/index.xml"
+                    target="_blank" rel="alternate">
+                    rss
+                </a>
+                
+            </nav>
+            
+        </div>
+    </div>
+</header>
+
+
+  <main
+    class="site-main prose prose-neutral relative mx-auto min-h-[calc(100%-10rem)] max-w-3xl px-8 pb-24 pt-16 dark:prose-invert">
+    
+<article class="post post-detail" data-post-url="/posts/llms-and-robotics-papers-2023/" data-article="true">
+  <header class="mb-10">
+    <a class="article-label" href="/articles/">Article</a>
+    
+    <h1 class="my-0! pb-2.5">State of the art in LLMs &#43; Robotics - 2023</h1>
+    <p class="text-sm opacity-60"><time datetime="2023-10-05T10:30:36-07:00">Oct 5, 2023</time> · Keith Chester</p>
+    
+<nav class="post-keywords not-prose" aria-label="Post keywords">
+  <a href="/tags/ai/" rel="tag">ai</a><a href="/tags/robotics/" rel="tag">robotics</a><a href="/tags/llm/" rel="tag">llm</a>
+</nav>
+
+
+  </header>
+  
+
+
+
+
+
+
+
+
+
+  <section class="post-content"><h1 id="tldr">tldr</h1>
+<p><em>I write about some of the more interesting works that shaped my understanding of applying LLMs for AI agents and robotic applications.</em></p>
+<ul>
+<li><a href="#introduction">Introduction</a>
+<ul>
+<li><a href="#what-is-this">What is this</a></li>
+<li><a href="#llms-as-a-fad---a-caveat">LLMs as a fad - a caveat</a></li>
+<li><a href="#are-llms-actually-going-to-be-useful-for-robotics">Are LLMs actually going to be useful for robotics?</a></li>
+<li><a href="#instruct-based">Instruct based</a></li>
+<li><a href="#benchmarking">Benchmarking</a></li>
+</ul>
+</li>
+<li><a href="#llm-basics">LLM basics</a>
+<ul>
+<li><a href="#n-shot-and-reasoning-via-prompting"><em>n</em>-shot and reasoning via prompting</a></li>
+<li><a href="#chain-of-thoughts">Chain of Thoughts</a>
+<ul>
+<li><a href="#self-consistency">Self consistency</a></li>
+</ul>
+</li>
+<li><a href="#react">ReAct</a></li>
+<li><a href="#tree-of-thoughts">Tree of Thoughts</a></li>
+<li><a href="#automating-our-automatons">Automating our automatons</a></li>
+<li><a href="#lies-safeguards-and-waluigi">Lies, safeguards, and Waluigi</a></li>
+</ul>
+</li>
+<li><a href="#building-llm-agents">Building LLM Agents</a>
+<ul>
+<li><a href="#finetuning-with-tool-apis">Finetuning With Tool APIs</a>
+<ul>
+<li><a href="#mrkl">MRKL</a></li>
+<li><a href="#toolformer">Toolformer</a></li>
+<li><a href="#talm">TALM</a></li>
+</ul>
+</li>
+<li><a href="#mm-react">MM-React</a></li>
+<li><a href="#generative-agents-interactive-simulacra-of-human-behavior">Generative Agents: Interactive Simulacra of Human Behavior</a></li>
+<li><a href="#socratic-models">Socratic Models</a></li>
+</ul>
+</li>
+<li><a href="#llms-and-robotics">LLMs and Robotics</a>
+<ul>
+<li><a href="#code-generation-and-multi-agents">Code generation and multi agents</a></li>
+<li><a href="#saycan">SayCan</a></li>
+<li><a href="#inner-monologues">Inner Monologues</a></li>
+<li><a href="#code-as-policies">Code As Policies</a></li>
+<li><a href="#progprompt">ProgPrompt</a></li>
+<li><a href="#statler">Statler</a></li>
+<li><a href="#lm-nav">LM-Nav</a></li>
+<li><a href="#rt2">RT2</a></li>
+<li><a href="#final-thoughts">Final Thoughts</a></li>
+</ul>
+</li>
+</ul>
+<hr>
+<h1 id="introduction">Introduction</h1>
+<h2 id="what-is-this">What is this</h2>
+<p>I&rsquo;m kicking off a project that is centered around the idea of applying large language models (LLMs) as a <strong>context engine</strong>; understanding contextual information about the environment and deriving additional steps from human intent to shape its actions.</p>
+<p>For example - if I say <code>Please help, I'm thirsty</code>, a robot can derive that it should probably go to the kitchen and get me a drink without explicit programming. Additionally, if it is in an unknown environment, it can use context clues of what it sees to avoid thoroughly searching areas that wouldn&rsquo;t lead it to success finding a drink. If the robot sees a toilet and a shower, it&rsquo;s unlikely to find a drink there, so move onto another room.</p>
+<p>Typically this would require a lot of domain experience and specialized programming/training. With LLMs, however, this kind of contextual inference can be performed within the model itself, allowing a flexible general purpose understanding of environments and actions we didn&rsquo;t have before in robotics.</p>
+<p>To prepare for my upcoming project, I buried myself in research papers on LLMs - prompting techniques, agents, and applications to robotics. I read probably on the order three dozen papers in preparation and thought I might as well write down the noteworthy lessons learned here. Keep in mind that this post is in no way comprehensive - the space is moving ridiculously quick. Papers from a year ago are now considered &ldquo;old&rdquo;, with new papers making huge leaps nearly every month. If I missed a paper, it&rsquo;s possible I simply never read it, or couldn&rsquo;t fit it in.</p>
+<h2 id="llms-as-a-fad---a-caveat">LLMs as a fad - a caveat</h2>
+<p>I feel as if I must address this; if you want to skip right to the technical bits, skip this section.</p>
+<p>Large Language Models (LLM) have kicked off a mania, one unlike I&rsquo;ve ever seen. Researchers are pumping out new techniques, approaches, and discoveries faster than the initial onrush of deep learning heyday in the twenty-teens. Developers are generating projects left right with integrated LLM features. CEOs who worship quarterly numbers are using it as an excuse to treat their employees even worse and yield automation as a cudgel threat to lower labor costs. The annoying crypto/NFT bros are using it in their latest get rich quick schemes; a definite poison pill of association. Spammers are <a href="https://arstechnica.com/information-technology/2023/08/author-discovers-ai-generated-counterfeit-books-written-in-her-name-on-amazon/">creating counterfeit books in established authors&rsquo; names to generate a quick buck</a>.</p>
+<p>Because of this breathless, endless deluge of marketing and fear mongering and absurd claims I&rsquo;m often seeing people commonly fall into one of these groups:</p>
+<ul>
+<li>
+<p>They believe LLMs are the secret to AGI, and we can make them do anything! The sky is the limit! Anything that can utilize AI should.</p>
+</li>
+<li>
+<p>They hone in on LLM&rsquo;s flaws, limitations, and shortcomings to counter the prior camp&rsquo;s boastful claims. They&rsquo;ll decry LLMs as nothing more than a randomized text generator that understands nothing, reguritating the stolen work of human authors.</p>
+</li>
+</ul>
+<p>These groups don&rsquo;t cover everyone, but they are common enough to note. I am confident that since I used the term <em>understanding</em> earlier when describing my intended project absolutely triggered a few people to immediately dismiss my thoughts on the subject. They&rsquo;ll say that LLMs are just probability engines for text generation, with nary a thought behind them. A facade of intelligence through gaussian distributions. Math and statistics spitting out something to please the user and the model&rsquo;s reward functions. They&rsquo;re not entirely wrong, either. I&rsquo;d still argue, however, that we can still utilize the probability collapsing black box LLM&rsquo;s provide as a type of engine to emulate actual understanding to enough of a degree to be effective.</p>
+<p>So I <strong>will</strong> use the term <em>understanding</em>, with the continued assumption that for many applications the facade of thinking is useful enough.</p>
+<h2 id="are-llms-actually-going-to-be-useful-for-robotics">Are LLMs actually going to be useful for robotics?</h2>
+<p>Yes, I believe so, but it&rsquo;s too early to be certain <em>how</em>. Nor can I accurately predict the next waves of technological advancement from it. Will it lead to science fiction becoming reality or be a bust?</p>
+<p>I once used the following XKCD comic as a reminder to developers that to the common person not so ingrained with how computers do what they do, it is very difficult to convey why certain tasks are easy while others seemingly impossible. Today this comic makes little sense to younger developers, since convolutional neural networks and modern deep learning frameworks make the &ldquo;impossible&rdquo; task a weekend hobby project for a beginner, just a scant few years after its release!</p>
+<p><a href="https://xkcd.com/1425/"><img src="/images/llms-and-robotics/xkcd.png" alt="XKCD #1425"></a></p>
+<p>Technology&rsquo;s largest leaps occur when new tools are provided to those that want to make things. LLMs are our newest, shiniest tool. We&rsquo;re going through the phase where we&rsquo;re excited that we have a new hammer and everything very much looks like a nail. There will be false starts and memorably laughable failures. The hype cycle will hit peak inflated expectations and we will absolutely suffer the trough of disillusionment.</p>
+<p>&hellip;but I <strong>do</strong> believe that these will act as a launchpad for major advancements, especially in robotics. Just as computer vision once depended upon manual construction and fine tuning of filters to detect features of specific entities until CNNs automated all of it in its training, LLMs will allow us to utilize their contextual inference and understanding to build realistic reactions and planning for environments without need of domain experts fine tuning task planners. After researching the subject, I&rsquo;m confident in this assessment. Time will tell if I&rsquo;m right.</p>
+<h2 id="instruct-based">Instruct based</h2>
+<p>An addendum before we get started - when I specify LLM, I do so with the understanding that we&rsquo;re talking about instruct-based language models specifically. Most papers seem to lack the distinction, but ultimately assume this.</p>
+<p>If you want to see an excellent video explaining how traditional instruct capable LLMs are trained, I highly recommend <a href="https://www.youtube.com/watch?v=VPRSBzXzavo">this video from Ari Seff</a>.</p>
+<h2 id="benchmarking">Benchmarking</h2>
+<p>One additional, final note; I promise! After reading many of these papers, a common theme quickly emerged; a significant chunk of each paper is dedicated to explaining their benchmarking. This is because there exists no accepted standard or dataset of challenges/prompts from which to compare these techniques, especially true in robotic applications of LLMs. There is some commonality, but it seems we&rsquo;re too early in widespread LLM research to have a gold standard in comparison like we did in the initial onset of computer vision&rsquo;s explosion of object labeling deepnet models. Thus it&rsquo;s often difficult to provide a fully comparable measurement of technique performance. Much of the practical knowledge gleamed herein still needs to be tested in your specific application, and is still, at times, very much an art form and less a science.</p>
+<hr>
+<h1 id="llm-basics">LLM basics</h1>
+<h2 id="n-shot-and-reasoning-via-prompting"><em>n</em>-shot and reasoning via prompting</h2>
+<p>It quickly became apparent that how you phrase or word your instructions to an LLM dramatically alters its approach and ultimate success at your given task. The natural way to request an LLM to accomplish a task is to simply ask it to do so:</p>
+<pre tabindex="0"><code>&gt;&gt; Can you write a haiku as a pirate?
+
+&lt;&lt; Aye, me hearties bold,
+&lt;&lt; Sails unfurlin&#39;, treasures sought,
+&lt;&lt; Yo ho ho, we sail!
+</code></pre><p>This is an example of a <em>zero-shot</em> request. The terminology is stolen from reinforcement learning (RL). We asked the model to perform a task and did not give it any examples or specific training data that matched the exact request (at least I couldn&rsquo;t find an attribution to the generated haiku, implying originality). This is possible because of the vast training data used to create the model has countless examples of haikus, pirate speech, and probably tens of thousands of writings fantasizing about sailing the seven seas while giving the finger to the crown.</p>
+<p>This works well for simpler tasks, but begins to struggle when more specific or complicated requests are asked of it. What if we&rsquo;re plugging this response into a an application, which will require a specific structure of response to utilize it? What if the task has implied rules that are difficult to explain succinctly? The natural response is to provide examples to the agent. This is called <em>few-shot</em>, or can be referred to as <em><strong>n</strong>-shot</em>, ie <em>one-shot</em>, <em>two-shot</em>, etc.</p>
+<p>Few-shot techniques work well for a number of tasks. In <a href="https://github.com/hlfshell/coppermind">coppermind</a>, an experimental sassy AI chatbot/SMS agent I made this summer in Go, I found that I could get desired JSON output generated for by ChatGPT by providing ample examples of what I wanted. <em>(Side note - <code>coppermind</code> is on hold as an experimental project, but I suspect I&rsquo;ll be pulled back into actionable chatbot agents in the near future again, as this research deep dive certainly inspired me)</em>. I did quickly run into a few issues, however. The more complicated the task, the more examples I needed to provide, which took up additional space in the limited context window of the model. To make matters worse, performance of the model at specific/complicated tasks was noticeably reduced by increased utilization of the context window. Or, put simply, the model failed to <em>&ldquo;remember&rdquo;</em> instructions from the beginning of its context window towards the end, resulting in a less coherent or usable response.</p>
+<p>I found that summarization and basic sentiment analysis tasks could get by with few-shot approaches. I had less luck trying to create tasks to pull key facts from conversations that it would want to remember later. It worked at times, but truly began to fail around more the complex tasks of determining which facts overlapped and could be combined into singular entries to remember, or determining for how long a particular fact should be remembered. (Example: having a cold is a temporary fact about a person; something that should be remembered only for a week or so. A person being an avid reader is a more permanent fact).</p>
+<p>Research into these models also tend to agree - any kind of arithmetic, word problems, or multi-step reasoning problems tends to fail for these techniques. So can we do more? If prompting heavily affects how the model performs certain tasks, is there more than just zero- and few- shot approaches?</p>
+<p>We&rsquo;ll be looking at the following papers that answer just that:</p>
+<ul>
+<li><a href="#chain-of-thoughts">Chain-of-Thought Prompting Elicits Reasoning in Large Language Models</a>
+<ul>
+<li><a href="#self-consistency">Self-Consistency Improves Chain of Thought Reasoning in Language Models</a> as an expansion of the CoT idea</li>
+</ul>
+</li>
+<li><a href="#react">ReAct: Synergizing Reasoning and Acting in Language Models</a></li>
+<li><a href="#tree-of-thoughts">Tree of Thoughts: Deliberate Problem Solving with Large Language Models</a></li>
+</ul>
+<p>These papers look at techniques to allow the LLM to approach a task through methods emulating a high level organization and approach the task through generated thoughts and plans. By forcing the LLM to approach tasks in verbose methods that resemble human planning, the network&rsquo;s in-context memory is better focused, providing reasonable logic to follow for prodding the probability of its generation towards the desired output.</p>
+<p>Then we&rsquo;ll discuss some additional thoughts on prompt generation and safeguarding via:</p>
+<ul>
+<li><a href="#automating-our-automatons">Large Language Models Are Human-Level Prompt Engineers</a></li>
+<li><a href="#lies-safeguards-and-waluigi">The Waluigi Effect</a></li>
+</ul>
+<h2 id="chain-of-thoughts">Chain of Thoughts</h2>
+<p><a href="https://arxiv.org/pdf/2201.11903.pdf">Chain of Thoughts</a> (CoT) proposes an alternative to simply asking the model to generate an answer, wherein we ask the model to work through problems step by step, as if it was thinking through the problem. This is accomplished in one of two ways - zero-shot, where the model is specifically prompted <code>Let's think step by step</code> (see <a href="https://arxiv.org/pdf/2205.11916.pdf">Language Models are Zero-Shot Reasoners</a>), and few-shot examples, where the examples demonstrates working the problem step by step. An example from the CoT paper:</p>
+<pre tabindex="0"><code>Q: Roger has 5 tennis balls. He buys 2 more cans of tennis balls.
+How many tennis balls does he have now?
+
+A: Roger started with 5 balls. 2 cans of 3 tennis balls each is
+6 balls. 5+6=11. The answer is 11.
+
+Q: The cafeteria had 23 apples. If they used 20 to make lunch
+and bought 6 more, how many apples do they have?
+</code></pre><p>This prompt demonstrates breaking a word problem down to individual facts about the state of the problem space and then performs the arithmetic. The prompt ends with the target question, asking the LLM to perform a similar operation as demonstrated earlier.</p>
+<p>The authors continue on to suggest that the CoT allows models to better decompose problems into intermediate steps. How this works is linked to how the transformer approaches text generation; it ingests the current context, generates some probable token, appends this to the existing context, and then generates the next token, on and on until the end. By forcing the model to create its own explanation during problem solving, the solution is more probable given the preface of reasoning statements. CoT researchers provided strong evidence of this theory in their ablation study of the technique;  they reversed the order of answer and reasoning in their examples, having the model generate its reasoning after giving its answer. <strong>Performance returned back to the baseline performance.</strong></p>
+<p>Interestingly, smaller instruct models do not see benefit from this approach, rather performing worse on tests. Also, CoT benefits complicated problems better than simpler problems. Hallucinations (lying) is still an issue with a straight CoT approach as well.</p>
+<h3 id="self-consistency">Self consistency</h3>
+<p>Since the output of text is probabilistic, and the goal of explaining our reasoning prior to creating the answer increases the probability of generating the desired output, we still leave ourselves open to the <em>chance</em> that the generated answer or reasoning is incorrect. But - if the reasoning increases our probability of generating the correct answer to a majority, or even just <em>more likely</em> than any singular wrong answer, could we just&hellip; make multiple attempts?</p>
+<p>Enter <a href="https://arxiv.org/pdf/2203.11171.pdf">Self-Consistency Improves Chain of Thought</a> (CoT-SC henceforth). The paper&rsquo;s authors argue that LLMs are flawed reasoners, and even utilizing CoT can produce faulty reasoning or make a bad derivation from a set of logic statements. These errors, however, are unlikely to be repeated to reach the same incorrect outcome. Thus if we were to run the same CoT prompt multiple times, we can look for the most common answer; it is likely to be correct.</p>
+<h2 id="react">ReAct</h2>
+<p><a href="https://react-lm.github.io/">ReAct</a> from Google&rsquo;s Brain Team (<a href="https://blog.google/technology/ai/april-ai-update/">since merged into its Deepmind team</a>) expands on CoT by asking models to demonstrate its reasoning through multiple steps while introducing external knowledge bases. Posed a question or task, the model is prompted through few-shot examples to generate its <code>Thought</code> (reasoning), note an <code>Observation</code> to see the change in the state of the problem space, and take an <code>Action</code>, usually from a list of provided actions. An Action would be an outside service API presented as a simple function; within the paper the set of actions that could be performed simply query Wikipedia as a knowledge base. An example from the paper:</p>
+<pre tabindex="0"><code>Question: How many rooms are in the hotel that is home to the
+Cirque du Soleil show Mystere?
+
+Thought 1: I need to search Cirque du Soleil show Mystere, find the
+hotel it is in, then find the number of rooms in the hotel.
+Act 1: Search[“Cirque du Soleil show Mystere”]
+Obs 1: Could not find Cirque du Soleil show Mystere.
+Similar: [`Cirque du Soleil`...
+
+Thought 2: To find the hotel, I can search Mystere (Cirque du Soleil)
+Act 2: Search[“Mystere (Cirque du Soleil)”]
+Obs 2: Mystere (my-steer) is... Held in a custom theatre at the
+Treasure Island Hotel and Casino...
+
+Thought 3: Mystere is held in a custom theatre at the  Treasure Island
+Hotel and Casino. So I need to search Treasure Island Hotel and Casino
+next and find the number of rooms in the hotel.
+Act 3: Search[“Treasure Island Hotel and Casino”]
+Obs 3: Treasure Island Hotel and Casino... with 2,884 rooms and 220
+suites...
+
+Thought 4: Treasure Island Hotel and Casino has 2,884 rooms and 220
+suites, so the answer is 3,104.
+Act 4: Finish[3,104]
+</code></pre><p>We see the <code>Thought</code> entries are our reasoning break down, similar to CoT, and our <code>Observation</code> entries are the return result of the Wikipedia search. <code>Act</code> is a call out to an external Wikipedia API. Other external tools can be created - similarly <code>Observation</code> can be expanded to be a given state and not just articles. We&rsquo;re starting to see the beginnings of modern AI agents and a tool that can be applied to the robotics domain.</p>
+<p>The authors compare to results against CoT and CoT-SC, then the most notable methods for complex reasoning in LLMs. The single largest fail state for CoT techniques tended to be hallucination (lying), making up <strong>~54%</strong> of its failures in studies. With the aid of <code>Act</code> bringing in external sources of data, responses became factually grounded, cutting hallucinations significantly. Ablation studies of ReAct (doing just the Act, cutting off the prompting of the model&rsquo;s thoughts) sees a significant drop in performance, again lending credence to the idea that having logical reasoning prior to actions or answer generation allows the model to better reason about complex states.</p>
+<p>ReAct authors went a step further and demonstrated that ReAct combined with CoT-SC provided better still results on benchmarks. Depending on which benchmarking tests they were utilizing, they found that ReAct→CoT-SC or CoT-SC→ReAct performed better. In ReAct→CoT-SC, the agent used ReAct until some step limit (usually 5-7 steps, as they found more steps than this did not provide improved results) is reached without an answer, then fall back to CoT-SC. In CoT-SC→ReAct, if CoT-SC fails to reach quorum on an answer (<code>n/2</code>), which implied a failure of internal knowledge being able to handle the task, then fall back to ReAct.</p>
+<p>ReAct as a technique had two notable common fail states. The first was failure of its knowledge search - essentially your service call failing to find relevant information on the queried task - making up around a quarter of all observed failures. The second was a reasoning loop, where the model would repeatedly cycle between a set of generated steps forever.</p>
+<h2 id="tree-of-thoughts">Tree of Thoughts</h2>
+<p>What if our task is much more complicated than we&rsquo;ve discussed, or has a high probability of failure even with ReAct? Maybe we have access to a multitude of possible datasources and external tools, and are unsure the best approach. If our chain runs too long, we see a drop in performance, so we want to cull possibly bad lines of thought. What if we want to follow multiple threads of thought at once?</p>
+<p><a href="https://arxiv.org/pdf/2305.10601.pdf">Tree of Thoughts</a> considers branching thoughts as an approach. At each step, be it straight CoT style prompting, ReAct, or some other paradigm, the LLM is asked to generate a set of <code>n</code> leaf nodes. Once generated, an <strong>evaluator</strong> determines the relative strength of each leaf node.</p>
+<p><img src="/images/llms-and-robotics/tot.png" alt="Tree of Thoughts"></p>
+<p>When traversing the tree, authors of ToT utilized both BFS and DFS (breadth first search and depth first search, respectively); it doesn&rsquo;t take a huge leap to see the possible benefits of Dijkstra&rsquo;s or A* traversal either. The choice of what to use is domain specific; if you need to explore a very large space, going wide with a BFS approach might be better than checking a singular path fully. This is especially true if you&rsquo;re utilizing an external LLM service or multiple LLM models at once, allowing you to explore multiple chains simultaneously.</p>
+<p>We do not need to terminate on a completion of a singular traversal of the tree either; if we have time to spare for processing we can have the tree perform a set number of iterations or traversals, collect the generated completed answers, and, similar to CoT-SC, check for a majority answer.</p>
+<p>Evaluation of each proposed solution requires domain specific design. If the evaluation can be performed by code, then it&rsquo;s a matter of extracting the output of the LLM and determining some property for comparison to other nodes. <a href="https://python.langchain.com/docs/use_cases/more/graph/tot">langchain&rsquo;s experimental ToT implementation</a> demonstrates a trinary label approach with a sudoku solver; a domain where evaluation can be indisputable and deterministic. The evaluator either checks to see if a proposed solution is outright invalid, valid yet incomplete, or valid and complete. The resulting <a href="https://api.python.langchain.com/en/latest/tot/langchain_experimental.tot.thought.ThoughtValidity.html">thought validity</a> returns an enum of the trinary rating. The ToT authors utilized two examples that had similar code-determined validity - a game of 24 (given a set of numbers propose mathematical operations to reach 24) and mini-crossword puzzles.</p>
+<p>I advise caution when designing your evaluator if you plan to utilize an LLM to do the evaluation. Asking an LLM to provide numerical values on an arbitrary scale has proved hit or miss in my attempts. I recommend utilizing a linguistic scale; instead of a rating of 1 to 5, use a set value of clearly delineated descriptors. Avoid too many labels or allowing a degree of ambiguity between the labels - <em>good</em>, <em>great</em>, and <em>incredible</em> labeling is not going to work. If you can establish a simple binary discriminator that&rsquo;d be even clearer.</p>
+<p>Failure to design your evaluator correctly is going to significantly hamper benefits of this method, so take care when designing one.</p>
+<h2 id="automating-our-automatons">Automating our automatons</h2>
+<p>We&rsquo;ve demonstrated by this point that prompt engineering - how we ask the LLM to perform its work - is crucial to the eventual output. Does this mean that we have to handcraft all of our prompts? Couldn&rsquo;t we automate the process of creating our automatons? <a href="https://arxiv.org/pdf/2211.01910.pdf">Large Language Models Are Human-Level Prompt Engineers</a> proposes just this.</p>
+<p>Calling their methodology <em>natural language program synthesis</em>, the authors propose the following process:</p>
+<ol>
+<li>Create a small set of example input-output pairs for the desired results.</li>
+<li>Ask an LLM to generate instruction prompt candidates for these pairs.</li>
+<li>Determine a score for each generated output prompt. If you have a dataset of expected questions/answers, see if it matches the dataset. Otherwise create some other internal method to score candidates.</li>
+<li>Use a <a href="https://www.youtube.com/watch?v=lhFXKNyA0QA&amp;t=3m24s">monte carlo search</a> to explore best candidates, having the LLM generate similar prompts to explore possible improvements.</li>
+<li>After a set number of iterations, select the best prompt and use it for your task.</li>
+</ol>
+<p>The application of this requires specific tuning to your use case, and the available input/output examples you have access to. If you&rsquo;re aiming for a complicated task with a known good output that for some reason can&rsquo;t be hard coded, this can help finetune your prompt performance. If, however, you&rsquo;re looking for controlling abstract outputs such as highlighting importance, targeted sentiment of response, etc - this is going to be difficult to implement at scale due to the need to introduce humans in the loop for your evaluation steps.</p>
+<h2 id="lies-safeguards-and-waluigi">Lies, safeguards, and Waluigi</h2>
+<p>Yes, <em><strong>that</strong></em> Waluigi. Bear with me here.</p>
+<p><a href="https://www.youtube.com/watch?v=ouq9rVFJNDk"><img src="/images/llms-and-robotics/waluigi.png" alt="Waluigi"></a></p>
+<p>So far we&rsquo;ve discussed prompting and execution techniques to drive the agent towards better reasoning about the given task. It is worth consider the fail state of such systems; namely hallucinations or outright lying. Can we create some form of safeguard through our prompting to prevent this?</p>
+<p>In this <a href="https://www.lesswrong.com/posts/D7PumeYTDPfBTp3i7/the-waluigi-effect-mega-post"><em><strong>fascinating</strong></em> article</a>, author Cleo Nardo discusses attempts to shape the gaussian output of these mostly black box models to form a desired output with a set of controls. It doesn&rsquo;t take much imagination to see how this is desirable for LLM applications by companies, given how quickly <a href="https://www.techradar.com/news/microsoft-admits-long-conversations-with-bings-chatgpt-mode-can-send-it-haywire">Microsoft Bing&rsquo;s Sydney chatbot famously went off the rails</a> [<a href="https://www.reddit.com/r/bing/comments/112g4it/this_is_fun/">1</a>] [<a href="https://www.techradar.com/news/bings-chatgpt-powered-search-engine-is-making-stuff-up-and-throwing-tantrums">2</a>] [<a href="https://time.com/6256529/bing-openai-chatgpt-danger-alignment/">3</a>], causing enough of a stir to <a href="https://www.fool.com/investing/2023/02/16/why-chatgpt-caused-microsoft-stock-to-stumble/">affect their stock price</a>.</p>
+<p>Nardo discusses these controls to prevent bad behavior - threats, impoliteness, suggesting the competitor&rsquo;s brands, and outright hallucinations/lying. They point out that while the black box of LLMs aren&rsquo;t magical brains, we can effectively reason about them as simulators that generate a simulacra of the agent we wish to create. In practice - it&rsquo;s through using a prompt such as <code>You are an intelligent well read AI that doesn't lie. You will answer all questions truthfully and avoid making up facts</code>. Description and flattery to summon an agent with a desired personality/purpose.</p>
+<p>If this seems far-fetched, consider Bing&rsquo;s efforts again; <a href="https://arstechnica.com/information-technology/2023/02/ai-powered-bing-chat-spills-its-secrets-via-prompt-injection-attack/">Sydney&rsquo;s prompt was leaked</a>, containing instructions that do just this. If this process works in generating something resembling an agent that follows these instructions, then Nardo is right - we are effectively generating a simulacra of some fictional being. When this works, we get, in their words, a <em>Luigi</em>.</p>
+<p>Thus we come to the <strong>Waluigi Effect</strong>, explained by Nardo: <em>After you train an LLM to satisfy a desirable property P, then it&rsquo;s easier to elicit the chatbot into satisfying the exact opposite of property P.</em> In short - if you created a simualcra of an agent, you&rsquo;ve also created the outline for the quasi-opposite rebellious version.</p>
+<p>To further quote Nardo&rsquo;s article on this theory:</p>
+<ol>
+<li><em>Rules normally exist in contexts in which they are broken.</em></li>
+<li><em>When you spend many bits-of-optimisation locating a character, it only takes a few extra bits to specify their antipode.</em></li>
+<li><em>There&rsquo;s a common trope in plots of protagonist vs antagonist.</em></li>
+</ol>
+<p>Jailbreaking prompts, such as the infamous <a href="https://www.fastcompany.com/90845689/chatgpt-dan-jailbreak-violence-reddit-rules">DAN - Do Anything Now</a> [<a href="https://gist.github.com/coolaj86/6f4f7b30129b0251f61fa7baaa881516">1</a>], are just prompts that take advantage of these properties to summon a Waluigi.</p>
+<p>Worse, Nardo submits that once an agent has demonstrated inside the context window that it is a Waluigi, it is impossible to convert it back to a Luigi with any confidence. Since we define a set of rules to define what a Luigi acts like, we can&rsquo;t find a behavior unique to the Luigi that the Waluigi wouldn&rsquo;t do. Jerks are sometimes polite, evil people are sometimes honorable, kids can be cute once in awhile, BMW drivers occasionally use a turn signal, on and on it goes.</p>
+<p>Given the headline worthy errors encountered in already-deployed AI agents, this article is worth your time to read. I don&rsquo;t expect it <em>likely</em> to be applicable to robotics, but it does give momentary pause - even if only to chuckle at the absurdity of real life - where we will give Waluigis a <strong>physical manifestation</strong> in robots.</p>
+<hr>
+<h1 id="building-llm-agents">Building LLM Agents</h1>
+<p>We&rsquo;ve covered prompting and iteration strategies for increasing short term memory and performance on tasks, so let us now look at applied research and architectures for more complex tasks. While most of these don&rsquo;t touch upon robotics at all, it&rsquo;s easy to view these as groundwork being laid for robotic applications.</p>
+<h2 id="finetuning-with-tool-apis">Finetuning With Tool APIs</h2>
+<p>We&rsquo;ll look at a few examples of using fine tuning to train an LLM to use specific tokens sets to call external tools, be they other models, external services, or function calls for local execution. Fine tuning is training a pre-trained model on additional examples and annotated datasets to orient the model towards preferred generation style without the need of prompting. When using the LLM to dictate tool use the LLM acts as a dynamic router throughout the tasks to hand off sub tasks to external tools. Common labels for tools tend to be <em>neural</em> (wherein we&rsquo;re calling another deep neural network, converting our LLM into a multi-modal agent), <em>symbolic</em> (wherein we&rsquo;re calling an external service or function of some type), and <em>knowledge base</em> for when we&rsquo;re accessing an external knowledge base of facts to inject.</p>
+<p>The language model generates tokens step by step, so when a tool&rsquo;s associated token and following input arguments are generated, the code executing the model detects this output and utilizes the tool. Feedback and results from the tool is then fed back into the LLM as if it was the next generated token, thus adding to the model&rsquo;s overall context. Further generation of tokens can occur as normal, but now with the augmented in-context memory.</p>
+<h3 id="mrkl">MRKL</h3>
+<p><a href="https://arxiv.org/pdf/2205.00445.pdf">MRKL</a> attempts to use fine tuning to replace a few set tokens as methods of calling the desired function. The chosen demonstration of this technique was to use a symbolic tool, a calculator, chosen for LLM&rsquo;s generally poor performance in math.</p>
+<p>MRKL specifically is noteworthy as an early work; it compares this fine tuning approach with a non fine tuned few-shot approach, where the tool is demonstrated in prompt to the agent. Fine tuning and few-shot both worked for simple applications, demonstrating versatility, but as the task became larger or more complex - for example, writing out the word representation of the number versus digits, formatting questions in language versus with operands, more complex algebraic questions, and so on - few shot approaches had a significantly higher likelihood of failure than an equivalent fine tuned model.</p>
+<h3 id="toolformer">Toolformer</h3>
+<p><a href="https://arxiv.org/pdf/2302.04761.pdf">Toolformer: Language Models Can Teach Themselves to Use Tools</a> specifically notes that the use of these tools in a fine tuned network requires the network training across a set of examples with a large amounts of human annotations. this process is lengthy, expensive, and difficult to compile for each tool. Similarly, if going beyond fine tuning and outright training on it, you do not want to lose the useful generality of a language model. Toolformer&rsquo;s approach to solving this is to compose a handful of human-written examples of how the tool API can be utilized, then allow an LLM to annotate existing datasets with possible function calls.</p>
+<p>For example; an existing dataset entry of</p>
+<blockquote>
+<p>Out of 1400 participants, 400 passed the test.</p>
+</blockquote>
+<p>&hellip;would be expanded to</p>
+<blockquote>
+<p>Out of 1400 participants, 400 (or [Calculator(400 / 1400) → 0.29] 29%) passed the test.</p>
+</blockquote>
+<p>Similarly for an external knowledge base API tool, an entry</p>
+<blockquote>
+<p>The Brown Act is California’s law that requires legislative bodies, like city councils, to hold their meetings open to the public.</p>
+</blockquote>
+<p>&hellip;becomes</p>
+<blockquote>
+<p>The Brown Act is California’s law [WikiSearch(“Brown Act”) → The Ralph M. Brown Act is an act of the California State Legislature that guarantees the public&rsquo;s right to attend and participate in meetings of local legislative bodies.] that requires legislative bodies, like city councils, to hold their meetings open to the public.</p>
+</blockquote>
+<p>Note that the API call is added to the dataset, and not necessarily the returned result.</p>
+<h3 id="talm">TALM</h3>
+<p><a href="https://arxiv.org/pdf/2205.12255.pdf">TALM (Tool Augmented Language Models)</a>, an earlier work than Toolformer, takes a slightly different approach. Tools are similarly a set token that triggers the call with arguments, and the results fed back into the context. During training, however, an iterative self-play reinforcement learning technique is used. The training is kicked off with a small dataset of example tool use. For each example within the given set of existing examples, TALM samples each input and calls the tool API, sampling the resulting output to the return results of the tool. If the task output matches the target within a set threshold, the sequence for the tool use is added to the overarching set of examples for the next round of self-play.</p>
+<p><img src="/images/llms-and-robotics/talm_algorithm.png" alt="Talm Algorithm"></p>
+<p>This iterative process quickly expands available examples, using the tool itself to directly utilized generate a dataset from which to fine tune a model towards better augmented performance.</p>
+<h2 id="mm-react">MM-ReAct</h2>
+<p>The Microsoft Azure AI team created MM-ReAct [<a href="https://arxiv.org/pdf/2303.11381.pdf">paper</a>] [<a href="https://multimodal-react.github.io/">site</a>] [<a href="https://github.com/microsoft/MM-REACT">code</a>] [<a href="https://huggingface.co/spaces/microsoft-cognitive-service/mm-react">demo</a>] (MM = MultiModal), that plugged ReAct into a number of tool modules that utilized <a href="https://azure.microsoft.com/en-ca/products/cognitive-services">Azure&rsquo;s AI Cognitive Services</a>. Cognitive Services are a set of APIs exposing pretrained models for common applications and datasets - in this case they leaned heavily on available computer vision models. The team demonstrated that by plugging multiple state of the art deep learning models into LLMs, it can be used as contextual inference engines by utilizing natural language text as function calls. Where ReAct originally demonstrated a great technique to expand complicated reasoning by allowing LLMs to utilize external tools, MM-ReAct takes it a step further by demonstrating LLMs orchestrating multiple tools to create a greater whole - an AI that can reason about image data despite not being able to see.</p>
+<p><img src="/images/llms-and-robotics/mmreact.png" alt="MM-ReAct Examples"></p>
+<p>MM-ReAct lists a set of available image processing tools that can process an image, set of images, or even videos frame by frame. The tools results are translated back to natural language text and fed back into the LLM, which can then choose whether to call yet another external tool or try to answer the question posed to it.</p>
+<p>Similar to a set of tools, researches designed MM-ReAct to specifically react to &ldquo;watch words&rdquo; which informed or hinted towards what models to utilize. As before, listing the reasoning for its actions often led to better performance during ablation studies.</p>
+<p>MM-ReAct, noticeably, also demonstrated that LLMs do have some coordinate understanding; something crucial when we start to explore state management with LLMs. When given image coordinates in the its answers (such as when a question specifies locality, ie the paper&rsquo;s example &ldquo;How many championship rings did the player on the left win in his career?&rdquo;, for instance), the LLM does seem to understand locality generally. Essentially, <code>(1,1)</code> is to the top left of <code>(2,2)</code> assuming traditional upper left corner of an image being <code>(0,0)</code>. I should note that the paper unhelpfully says this works <strong>sometimes</strong>, without going into the specifics. A quick test on my own with GPT-3.5 confirmed reliable answers <em>as long as you specified standard coordinate systems or image coordinates</em>.</p>
+<p>Importantly the success of the multi-modal approach in MM-ReAct demonstrates LLMs can act as a context engine utilizing its trained associations to infer next step and unspoken information to tie tools and additional knowledge together to accomplish tasks. Any additional abilities, as long as it can provide a reasonably predictable natural language interface, can immediately be added to models to expand its capabilities without retraining.</p>
+<p>MM-ReAct serves as a prime example that tool assisted agents can be greater than the sum of their parts.</p>
+<h2 id="generative-agents-interactive-simulacra-of-human-behavior">Generative Agents: Interactive Simulacra of Human Behavior</h2>
+<p><em><strong>AI</strong>, but cute and cozy.</em></p>
+<p><em><strong>Generative Agents: Interactive Simulacra of Human Behavior</strong></em> [<a href="https://arxiv.org/pdf/2304.03442.pdf">paper</a>] [<a href="https://reverie.herokuapp.com/arXiv_Demo/#">online demo</a>] [<a href="https://github.com/joonspk-research/generative_agents">code</a>] is a project that was a news darling for its fun application and splashy demo. Stanford and Google released the project, wherein they created a Stardew Valley-esque world populated with 25 custom agents. The agents had crafted personalities and roughly described routines, but would otherwise be free to interact with the world and each other.</p>
+<p>Researchers could inject overarching goals into the agents, such as <em>&ldquo;throw a Valentine&rsquo;s Day Party&rdquo;</em>, and agents would start planning the party, decorating, and inviting other agents to attend. Once hearing about the party, other agents would begin to formulate their own plans to invite others to the party or attend.</p>
+<p><img src="/images/llms-and-robotics/generativeagents.png" alt="Generative Agents"></p>
+<p>I mention this paper not just because it&rsquo;s cool but rather for four important ideas demonstrated that would be key for possible robotic agents: external state representation, memory management, complexity of planning, and debugging agents in action.</p>
+<p><em>I would also say the idea that agents converse in natural language to be important to; and something I suspect we&rsquo;ll see in robotic applications as well, but first let&rsquo;s focus on the premise of LLMs as aiding task planning.</em></p>
+<h3 id="state-management">State management</h3>
+<p>Whether the world is virtual such as our video game world here, or we&rsquo;re extending LLM&rsquo;s sense into the real world via an embodied agent, we have to choose a method of representation and management of state. Our goal is to have an accurate and up to date representation of the world we&rsquo;re operating in.</p>
+<p>Here the authors represented state as a tree of environments, converting back and forth between natural language. As agents navigate environments in the world they build these tree representations or update existing ones (agents are not omniscient), so state can be incorrect for unobserved areas). They are told of the room they are in (a label, such as <em>&ldquo;kitchen&rdquo;</em>), objects within (<em>&ldquo;stove&rdquo;</em>),  and a descriptor/state for that those objects. Areas branch down, ie you may have a kitchen and a bedroom within your house - both branched from the house environment. Objects have a state defined ot them based on the LLM&rsquo;s interaction. A stove can be <em>off</em>, or a faucet can be <em>leaking</em>. The LLM is directly controlling the state here, rather than observed or prepared state through the application.</p>
+<p>This does simplify matters - the simulation didn&rsquo;t actually have to program unique objects built with special interactions. It does mean that applying this state model to other applications is going to require better integration with methods to interact with the environment. We&rsquo;ll look into other approaches for that later.</p>
+<p>At each step of deciding an action the state is presented by informing the agent where the agent is, from parent environment to room (ie <em>&ldquo;you are in your house in your kitchen&rdquo;</em>) and then presenting the list of objects within and their state. Then it lists the known first tier areas known (<em>library, cafe, John&rsquo;s house,</em> etc).</p>
+<h3 id="memory-stream">Memory stream</h3>
+<p>To extend agents&rsquo; memories, the authors created what they called a <em>memory stream</em>. The memory stream is a set of <em>memoy objects</em> that consist of a natural language description, a timestamp, and an access recency timestamp. The natural language component is called the <em>observation</em> and is generated by the LLM as a description of an action or description of an observed state.</p>
+<p>Observations are the actions observed throughout the agent&rsquo;s perception and done by itself; for example:</p>
+<ul>
+<li><em>&ldquo;Isabella Rodriguez is setting out pastries&rdquo;</em></li>
+<li><em>&ldquo;Isabella Rodriguez and Maria Lopez are conversing about a Valentine&rsquo;s day party at Hobbs Cafe&rdquo;</em></li>
+<li><em>&ldquo;The refrigerator is empty&rdquo;</em>.</li>
+</ul>
+<p>Observations are further synthesized recursively into higher level abstract thoughts generated by the agent in regards to its goal and observations. These are called <em><strong>reflections</strong></em>. Reflections would be saved as part of their external memory stream and injected into the agent&rsquo;s context when deciding actions.</p>
+<p>To generate the reflections, researchers load the 100 most recent memories generated and then asks it <em>&ldquo;What are the 3 most salient high-level questions we can answer about the subjects in these statements?&rdquo;</em> An example pulled from the paper:</p>
+<p>Given a set of memories for an agent simulacra such as:</p>
+<pre tabindex="0"><code>- Klaus Mueller is reading a book on gentrification
+- Klaus Mueller is conversing with librarian Maria Lopez about his research project
+- The desk at the library is currently unoccupied
+</code></pre><p>&hellip;generated questions can be like <em>&ldquo;What topic is Klaus Mueller passionate in?&rdquo;</em>. Once we have our questions, each one would be used to query all relevant memories (and other reflections) for retrieval. The LLM is prompted to extract insights while citing relevant records that served as evidence for the insights. These insights are then stored in memory as a reflection.</p>
+<p>For the above example, the paper demonstrates:</p>
+<pre tabindex="0"><code>Statements about Klaus Mueller:
+1. Klaus Mueller is writing a research apper
+2. Klaus Mueller enjoys reading a book
+3. Klaus Mueller is conversing with Ayesha Khan about exercising...
+...
+What 5 high-level insights can you infer from the above statements?
+(example format: insight (because of 1,5, 3))
+</code></pre><p>&hellip;and example generated reflection is <em>&ldquo;Klaus Mueller is dedicated to his research&rdquo;</em>. The generated reflection is a leaf on the tree of memories and other reflections they are derived from, creating increasingly higher abstractions of thought</p>
+<p>While this generates a richer tapestry for our simulacra, some of you have already seen a key problem in the presented example; the reflection doesn&rsquo;t have any grounding in established reality. This works for this fictional application but does present some issues to work out if it was to be applied to grounded environments.</p>
+<p>Querying memories is handled by balancing three scores; recency, importance, and relevance. Recency is calculated by the recorded occurrence of the memory scaled across all memories in the <code>(0,1)</code> range with an exponential decay function with a <code>0.99</code> decay.</p>
+<p>Importance is recorded at the moment of saving the memory. Memories being written are rated by an LLM on a scale of <code>1-10</code> how important the memory is, with <code>1</code> being purely mundane and <code>10</code> being extremely poignant.</p>
+<p>Relevance is calculated as one would typically handle search amongst vectors. When memories, observations, and reflections are saved to the memory stream, a language model generates embedding vectors for the text component. This vector is used to calculate proximity to the current query text using cosine similarity.</p>
+<p>Finally these three scores are normalized and added to create a vector of memories when querying, with optional (unused in this application) weighting constants for each score.</p>
+<h3 id="planning">Planning</h3>
+<p>Agents here can create long term complex multi-step plans given abstract goals. We&rsquo;ve already established how agents experience the world, remember relevant information, and create higher abstractions of these memories for further self definition. How do we combine these entities into long-horizon planning, where what the agent wishes to do requires many steps of intermediate planning to accomplish.</p>
+<p>The paper creates <em><strong>plans</strong></em> as set objects generated by the LLM and recalled in combination to aforementioned memories and reflections. Unlike the memories, plans can be modified throughout their execution as new information arises. A top-down approach is made to generate plans. First create a plan that outlines the day&rsquo;s agenda broadly. Agents are prompted with their summary description to insert traits, name, and recent experiences, and prior day summarized. An example from the paper:</p>
+<pre tabindex="0"><code>Name: Eddy Lin (age: 19)
+Innate traits: friendly, outgoing, hospitable
+Eddy Lin is a student at Oak Hill College studying
+music theory and composition. He loves to explore
+different musical styles and is always looking for
+ways to expand his knowledge. Eddy Lin is working
+on a composition project for his college class. He
+is taking classes to learn more about music theory.
+Eddy Lin is excited about the new composition he
+is working on but he wants to dedicate more hours
+in the day to work on it in the coming days
+On Tuesday February 12, Eddy 1) woke up and
+completed the morning routine at 7:00 am, [. . . ]
+6) got ready to sleep around 10 pm.
+Today is Wednesday February 13. Here is Eddy’s
+plan today in broad strokes: 1)
+</code></pre><p>The LLM generates a rough sketch of the agent&rsquo;s day. An example response for above:</p>
+<pre tabindex="0"><code>1) wake up and complete the morning
+routine at 8:00 am
+2) go to Oak Hill College to take classes starting 10:00 am
+[. . . ]
+5) work on his new music composition from 1:00 pm to 5:00 pm
+6) have dinner at 5:30 pm
+7) finish school assignments and go to bed by 11:00 pm.
+</code></pre><p>This rough sketch is then divided and recursively decomposed into hour long chunks, and then again into 5-15 minute chunks. Each division is composed similarly, asking for more detail to break down the plan into manageable chunks.</p>
+<p>Agents are then asked, during their action loop, based on perception of the world state, memories, and existing plans, whether the agent should continue with their existing plan or react to events and update the plan. This is bolstered by observations being paired with information on the relative relationship to the agent and the status of the entity.</p>
+<p>Unfortunately this doesn&rsquo;t perfectly translate to grounded environments, as the agents in this world can simply &ldquo;play pretend&rdquo; when they do an action, and the world assumes that they simply succeeded. It does begin to paint a picture of utilizing iterative loops of planning and reflection.</p>
+<h3 id="debugging">Debugging</h3>
+<p>Since LLMs are black boxes it can be difficult to ascertain the <strong>why</strong> of certain actions. With a complex set of memories, reflections, and plans to sort through, determining expected behavior or understanding agents actions becomes a chaotic mess. Enter the most clever of debugging strategies; just talk to the agent.</p>
+<p>The authors created a set of tools to allow researchers to pause the simulation and interview any of the agents about their plans, what they&rsquo;ll do next, and what they&rsquo;re thinking given their available information. Yes, LLMs are not deterministic (assuming temperature configured as such, which most of these papers do), but it does allow some use as a natural language debugging of the otherwise complex system.</p>
+<h2 id="socratic-models">Socratic Models</h2>
+<p>Released approximately six months prior to ReAct, Socratic Models [<a href="https://arxiv.org/pdf/2204.00598.pdf">paper</a>] [<a href="https://socraticmodels.github.io">site</a>] [<a href="https://socraticmodels.github.io/#code">code</a>] produced a self-questioning multi-modal agent to combine LLMs and vision models for impressive zero-shot results. Not only does is the method competitive with state-of-the-art image and video content captioning; Socratic Models impressively show contextual egocentric understanding of videos, to the point that questions about long form video footage (<em>&ldquo;Why did I go to the front porch today?&rdquo;</em>) can be answered, allowing interesting understanding of intent.</p>
+<h3 id="questions-all-the-way-down">Questions all the way down</h3>
+<p>Socratic Model&rsquo;s prompting approach is to iteratively call the model to ask questions. As the questions evoke more data, additional data can be combed from external models or sources, and future evocations narrow response to a more refined answer. Given an image or video of set frames, the model would ask itself questions such as:</p>
+<ul>
+<li><em><strong>Where am I?</strong></em> - this utilizes a vision language model (VLM) to rank <a href="http://places.csail.mit.edu/">Places365</a> scene categories of possible candidates, returning the top <code>n</code> candidates in inserted the prompt as <code>Places: [place1], [place2], [place3]</code></li>
+<li><em><strong>What do I see?</strong></em> - for object and person recognition, the VLM uses <a href="https://storage.googleapis.com/openimages/web/index.html">OpenImages</a> object categories against the image with the top <code>n</code> categories of the 600 possible inserted in the prompt as <code>Objects: [object1], [object2], [object3]</code></li>
+<li><em><strong>What am I doing?</strong></em> - for activity recognition a back-and-forth interaction between the language model (LM) and VLM, having the LM infer most likely activities to what&rsquo;s occurring. The LM suggests things that aren&rsquo;t in existing datasets, allowing unique situations to still be suggested based on situational context.</li>
+</ul>
+<p>Let&rsquo;s expand on that third bullet point. The authors note that activity datasets for computer vision is typically third person focused, so egocentric models are rare. To achieve this feat, the models ask repeated questions. An example from the paper (note that the <code>[activity1]</code> line is cut if this is the first pass):</p>
+<pre tabindex="0"><code>If I am making pancakes, objects that I am likely to see include:
+a frying pan, a spatula, a bowl, milk, eggs, flour, sugar,
+baking powder, butter, a plate, syrup
+</code></pre><p>These items are fed into a VLM trained with the Places365 dataset to see if new possible locations, activities, and objects are noticed given the hints. Once this loops produces no new entries during the loop, a final prompt completion is utilized to summarize the egocentric activity:</p>
+<pre tabindex="0"><code>I am in a [place1], [place2], [place3]. I see a [object1], [object2],
+[object3]. I am [activity1].
+Question: What am I doing? Answer: I am most likely
+</code></pre><p>To further incorporate context from videos authors used <a href="https://arxiv.org/pdf/2110.11499.pdf">Wav2CLIP</a> to describe 5 second audio chunks to the LLM for additional activity summarization. Hearing footsteps, music, or conversation can vastly affect predicted activities and experiential history.</p>
+<h3 id="the-results">The results</h3>
+<p>This constant questioning over a set experience builds a sort of world state history over time within the LM&rsquo;s context window. Since videos can consist of so many frames, even chunking by time (such as 5 second chunks) results in an overflow of summaries surpassing available model context memory. To combat this, LMs are used to routinely summarize progress so far. For particularly long subsets of video (for example, a day-long first person recording), video search and summarization search is used to isolate key moments relevant to the question posed. Example questions from the paper are <em>&ldquo;Did I drink coffee today?&rdquo;</em> or <em>&ldquo;Why was my wife laughing today?&rdquo;</em>. Note that the LM summary is more useful than direct video search sometimes, as the video frames associated with the action may work for some questions (ie presence of a coffee mug answering the first question) but may miss the key moment to answer other questions, such as for our laughing wife example, video of a woman laughing misses the actual reason for the laughter.</p>
+<p>Socratic models can answer complex questions and summarize long form egocentric video recordings of a day, but authors do note that a common failure mode is over-counting (ie you drank a singular coffee for several minutes, which the model may count as multiple separate coffees). Noticeably the models can answer forecasted questions as well, though predictions of what an individual would do given the experiential history is highly tied to the model&rsquo;s biases. Or, in other words - if you live an average routine, the model is more accurate than someone with a more unique schedule.</p>
+<h3 id="applications">Applications</h3>
+<p>The authors discuss applying the models across many domains, including robotics. In this case, a simulator of a robotic arm renders an overhead camera capturing the arm and table workspace. The table has a few blocks and bowls; the model was able to do long term task planning by prompting the LLM to prepare psuedocode based on scene understanding. Robotic control was broken down to a set of simplified instructions (<code>robot.pick_and_place('yellow block', 'green bowl')</code>) but doesn&rsquo;t go into any more complicated control than this. It is also worth noting that were some issues with existing vision models correctly working with the simulated blocks, given the unrealistic look of the simulated environment.</p>
+<hr>
+<h1 id="llms-and-robotics">LLMs and Robotics</h1>
+<p>Now that we&rsquo;ve explored prompting and call strategies for task decomposition and self reflection, and explored several agents demonstrating levels of state understanding and multi-modal uses let&rsquo;s look at papers that specifically look at methods and applications of LLMs for use in robotics.</p>
+<p>We&rsquo;re going to be looking at the following papers:</p>
+<ul>
+<li><a href="#saycan">SayCan</a></li>
+<li><a href="#inner-monologue">Inner Monologue</a></li>
+<li><a href="#code-as-policies">Code as Policies</a></li>
+<li><a href="#progprompt">Progprompt</a></li>
+<li><a href="#statler">Statler</a></li>
+<li><a href="#lm-nav">LM-Nav</a></li>
+<li><a href="#rt2">RT2</a></li>
+</ul>
+<p>Again, this list isn&rsquo;t comprehensive - it&rsquo;s some of the better papers I read or that I felt covered must-know techniques. There are <em>many</em> papers of varying quality exploring the space, and I suspect there will be many more in short order.</p>
+<h2 id="code-generation-and-multi-agents">Code generation and multi agents</h2>
+<p>A note before we dive in. A number of these papers suggest high level code generation for a form of task planning; some even doing recursive generation of increasingly complex code. That would imply there would be heavy overlap in some of the headline catching projects that are promising to replace programmers, producing entire applications and products in a matter of minutes.</p>
+<p>After looking into it, I decided I want to do a write up on some of these entries, most of which have no real research papers associated with them, just open source projects. This is a <em>deep</em> rabbit hole on its own, and I&rsquo;ve elected to skip them for now. The primary driver of this decision is that, without associated benchmarking paper, I&rsquo;ll have to actually <em>try</em> each of these in order to comment on actual effectiveness of their techniques.</p>
+<h2 id="saycan">SayCan</h2>
+<p><img src="/images/llms-and-robotics/saycan.png" alt="SayCan"></p>
+<p>SayCan [<a href="https://say-can.github.io/assets/palm_saycan.pdf">paper</a>] [<a href="https://say-can.github.io/">site</a>] [<a href="https://github.com/google-research/google-research/tree/master/saycan">code</a>] [<a href="https://sites.research.google/palm-saycan">demo</a>] is easily the most referenced paper of the group, as it was an early (April of 2022, practically ancient for this topic) work from Google&rsquo;s <a href="https://www.deepmind.com/tags/control-robotics">Robotics at Google</a> and the unfortunately <a href="https://www.theverge.com/2023/2/24/23613214/everyday-robots-google-alphabet-shut-down">now defunct</a> <a href="https://everydayrobots.com/">Everyday Robotics</a> (it wasn&rsquo;t a part of ads, so it died at the whim of an executive, <a href="https://killedbygoogle.com/">a story as old as time</a>).</p>
+<p>SayCan&rsquo;s primarily focus was to address <em>grounding</em> LLM responses to a set response. An <em>ungrounded</em> solution an LLM could suggest is one that simply can&rsquo;t be carried out due to the capabilities of our embodied agent (the robot) or the state of the world. For example; if we tell an LLM that we have spilled a drink, it may suggest we get a mop to clean the spill. A valid idea, if it weren&rsquo;t for the lack of a mop in the immediate environment. Similarly, imagine an LLM telling a robot to fly to a location when it is a wheeled robot; not an ideal result.</p>
+<p>SayCan&rsquo;s solution is to train a new network that combines a frozen language model to produce embeddings to describe a recommended action for the robot in the form of text, combine that input with the current state of the robot and its vision sensor, and determine the viability of that action working. To do this, the authors created <strong>affordance</strong> functions (representations of how likely the robot can accomplish the suggested task).</p>
+<h3 id="affordance-functions">Affordance Functions</h3>
+<p>To train these affordance functions, SayCan utilizes <a href="https://towardsdatascience.com/intro-to-reinforcement-learning-temporal-difference-learning-sarsa-vs-q-learning-8b4184bb4978">temporal difference (TD)</a> based methods to define a <a href="https://en.wikipedia.org/wiki/Markov_decision_process">Markov decision process (MDP)</a> to train a value function to estimate value of a given suggested action. Since they utilized a sparse reward case (<code>1.0</code> on successful completion of a task, <code>0.0</code> on failure), the value function <em>becomes</em> our affordance function.</p>
+<p><em>Author&rsquo;s note - if these reinforcement learning terms sounds interesting but also like a bit of gibberish, I have some recommended reading for you. <a href="http://incompleteideas.net/book/RLbook2020.pdf">Reinforcement Learning 2nd Edition</a> is an excellent free textbook that covers the topic extensively. If you want a less dry, less mathematically intensive introduction I also can recommend <a href="https://www.manning.com/books/grokking-deep-reinforcement-learning">Grokking Deep Reinforcement Learning</a>.</em></p>
+<p>The value function model consists of a frozen language model to convert the instructions into a set of embeddings, which in turn feeds that result into a neural network with the available image and robot state. This is propagated through a network to infer the value evaluation.</p>
+<p>Note that there were <em>multiple</em> value functions, each for a set skill. Grasping (<em>&ldquo;pick up a can</em>&rdquo;) is a different skill than <em>find</em>, which is a different skill then <em>open drawer</em>, and so on. When SayCan attempted to find the affordance of a given task it would use the correctly associated function to the skill. This approach was used such that SayCan robots could have their capabilities expanded with new skills by simply introducing the LLM to it via prompt examples, and then providing a trained affordance producing value function.</p>
+<h3 id="saycan-in-action">SayCan in action</h3>
+<p>SayCan powered robots follow this process when operating:</p>
+<ol>
+<li>Receive a human command in natural language (via voice or text)</li>
+<li>Use a few-shot approach to prompt the LLM into suggesting a course of action for the given command. Do this multiple times to produce many possible courses of action. (<em><strong>Say</strong></em>)</li>
+<li>For each generated suggested action, feed the current state of the robot, vision frame, and text into the value function network. This creates our affordance score. (<em><strong>Can</strong></em>)</li>
+<li>Select the action with a combined highest affordance value and relevance to the requested task and attempting executing it.</li>
+<li>Throughout the task, determine if the course of action needs to be adjusted based on new information, failures, or outside influences.</li>
+</ol>
+<p><img src="/images/llms-and-robotics/saycan-affordances.png" alt="SayCan Affordances"></p>
+<h3 id="language-models">Language models</h3>
+<p>The authors trained multiple SayCan models in order to test through ablation the performance based on several factors of the model. They used the <a href="https://arxiv.org/pdf/2204.02311.pdf">PaLM</a> and <a href="https://arxiv.org/pdf/2210.11416v5.pdf">FLAN</a> models; specifically the 8B (billion), 62B, and 540B parameter PaLM models and the 137B FLAN models. Despite FLAN being fine tuned for instruction, PaLM seemed to outperform it. The authors suggested this was due to the broader dataset. Model size also seemed to suggest better performance, but it&rsquo;s unclear <em>how much</em> it causes effects in performance. These models are used with few-shot prompting and chain of thought to generated the suggested actions to move the robot towards solving the human request.</p>
+<h3 id="skills">Skills</h3>
+<p>Skills were treated as stand alone functions that operated based on a language input and the state of the robot. Skills were trained with either behavioral cloning via BC-Z [<a href="https://arxiv.org/pdf/2202.02005.pdf">paper</a>] [<a href="https://sites.google.com/view/bc-z/home">site</a>] or reinforcement learning with MT-OPT [<a href="https://arxiv.org/pdf/2104.08212.pdf">paper</a>] [<a href="https://karolhausman.github.io/mt-opt/">site</a>].</p>
+<p>Behavioral cloned skills were created using a dataset of <em>68,000</em> demonstrated skills. The collection of the dataset took 11 months on 10 robots; operators utilized VR goggles and controllers to control either the real robots or a simulated environment, performing the task as instructed.</p>
+<p>The BC-Z architecture was modified from its original design to also support the generated task embeddings as input, and the ending fully connected layers adapted to the designated robot.</p>
+<p><img src="/images/llms-and-robotics/saycan-bcz.png" alt="BC-Z Architecture"></p>
+<p>The MT-OPT architecture matched the original paper save the addition of the generated embeddings as well. To &ldquo;smooth&rdquo; operation, an asynchronous approach towards inference and action was utilized, wherein the inference for the next action&rsquo;s move would be performed while still completing the prior task. Thus an additional input was concatenated to the current robot state; the percentage completed of the prior task.</p>
+<p><img src="/images/llms-and-robotics/saycan-mtopt.png" alt="MT-OPT Architecture"></p>
+<p>Both BC-Z and MT-OPT approaches utilized RetinaGAN [<a href="https://arxiv.org/pdf/2011.03148.pdf">paper</a>] [<a href="https://retinagan.github.io/">site</a>]; a GAN specifically for converting the unrealistic simulator views to more realistic imagery. This has been show to drastically improve performance in moving networks trained in simulators to real robots (aka sim-to-real transfer).</p>
+<p>The BC-Z trained skills did work, but was routinely outperformed by MT-OPT trained skills.</p>
+<p>Note that both of these approaches were <em>very costly</em> to produce and train. There was a massive time and labor upfront cost to produce the behavioral cloning dataset. The MT-OPT model took for 100 hours of TPU training time along with a pool of 3,000 worker nodes to collect episode data, and <em>another</em> 3,000 worker nodes to calculate target Q-values. It is unlikely we&rsquo;ll see similar approaches taken by smaller labs or individual DIY roboticists like myself.</p>
+<h2 id="inner-monologues">Inner Monologues</h2>
+<p><img src="/images/llms-and-robotics/inner-monologue.png" alt="Inner Monologue"></p>
+<p>Inner Monologues [<a href="https://arxiv.org/pdf/2207.05608.pdf">paper</a>] [<a href="https://innermonologue.github.io/">site</a>] proposes an approach of embodied reasoning planning, specifically using a frozen LLM model with incorporated environmental feedback to allow better control in robotic environments. The hope is to figure out an approach on how to augment LLMs to handle control of robotic agents in complex tasks without fine tuning or significant changes requiring retraining.</p>
+<p><img src="/images/llms-and-robotics/inner-monologue-feedback.png" alt="Inner Monologue Feedback Types"></p>
+<p>Feedback is categorized as three types; <strong>success detection</strong>, <strong>passive scene description</strong>, and <strong>active scene description</strong>. <strong>Success detection</strong> is self explanatory - letting the LLM know if a chosen action was successful or not, defined by whatever the external tool or function requires. <strong>Passive</strong> and <strong>active</strong> <strong>scene description</strong> both describe what&rsquo;s occurring within the scene (using a Vision Language Model (VLM), Vision Question Answering (VQA) model, or just simple object detectors  to convert image data to text descriptions). Where they differ is <strong>passive scene detection</strong> encompasses constant feedback that ground the LLM in a scene, while <strong>active scene description</strong> encompasses all feedback provided in response to an LLM query. An example - a scene description of a desk with objects is <em>passive</em>. If the LLM asks for additional information about the items on the table, or the state of an object in memory, <strong>active</strong> feedback is returned often in the form of an unstructured response to the query.</p>
+<p>The collected feedback is injected into the context window of the LLM, allowing it generate a set of actionable steps in response to human instruction. These actionable steps are then given to external modules to execute, which in this paper was trained either using reinforcement learning or behavioral cloning. The LLM is primed to approach each domain through constructed few shot prompts. Similar to ReAct, the examples prompt the model to follow the pattern of <code>Robot Thought:</code> and <code>Robot Action:</code>, injected with resulting <code>Scene:</code> descriptions.</p>
+<p>Authors utilized real and simulated robotic arms and platforms for several manipulation tasks and long-horizon manipulation/navigation tasks. Even with adversarial disturbances (as is tradition in cutting edge robotics, defined as an intern with a stick screwing up the robot) the approach proved resilient and could replan when appropriate.</p>
+<p>The model was able to communicate with humans for direct input, or interrupted changing of tasks, and demonstrated the ability to understand typically ambiguous command phrasing (<em>&ldquo;Ignore this task and do the previous task&rdquo;</em>). When blocked by an abstract obstacle, the model showed the ability to create alternative plans. An example from the paper was a block to be utilized to solve a task was made intentionally too heavy for the robotic arm, unbeknownst to the model&rsquo;s context; repeated failures caused the model to suggest <em>&ldquo;finding a lighter block&rdquo;</em>. Finally, as a benefit of LLM&rsquo;s wide net approach for training data, the model also demonstrated multilingual support when interacting with humans, even demonstrating the translation of emojis to instructed action.</p>
+<p><img src="/images/llms-and-robotics/inner-monologue-emergent-capabilities.png" alt="Inner Monologue Emergent Capabilities"></p>
+<h2 id="code-as-policies">Code As Policies</h2>
+<p>Code as Policies [<a href="https://arxiv.org/pdf/2209.07753.pdf">paper</a>] [<a href="https://code-as-policies.github.io/">site</a>] [<a href="https://github.com/google-research/google-research/tree/master/code_as_policies">code</a>] (CaP) had authors note that LLMs have particular skill at code generation, and demonstrated some temporal and geospatial reasoning. Could a framework be created to allow them to generate policy code for robotic control?</p>
+<p>Yes. The answer was yes.</p>
+<p>The authors define LMPs (Language Model generated Programs) as any set of code generators powered by an LLM and executed. CaP utilizes different LMP agents to create its policy code for robotics control. User input (ie <code>stack the blocks in the empty bowl</code>) is added as Python comments. CaP uses few-shot techniques, providing a few key examples, to then generate code. If a complex action is required or expected by the LLM, examples provided lead the LLM to reference functions with generic, predictable names.</p>
+<p>Before executing the code, the code is parsed into a syntax tree. If undefined functions are detected, an LMP oriented towards function creation is called to generate more code to define and create the expected behavior for it. In short - the first LMP can generate a function name such as <code>get_abs_diff_between_means</code>, which is then on the next iteration populated with code to get means and find the absolute value of the difference between them. If these functions similarly define a yet-to-be-defined function, then the next iteration will define it, with existing functions staying in the LLM&rsquo;s contextual scope.</p>
+<p><img src="/images/llms-and-robotics/code-as-policies.png" alt="Code as Policies"></p>
+<p>LMPs can also utilize third party and first party libraries if meaningful examples are provided, so it&rsquo;s easy to slot in domain specific wrapper code for adapting to more complex applications or porting to new robotic platforms.</p>
+<p>The paper is light on actual programming details, but the <a href="https://github.com/google-research/google-research/tree/master/code_as_policies">GitHub repository</a> contains several full example prompts utilized in the paper, so check there for examples.</p>
+<p>Domain specific prompt engineering and setup is required, CaP acting as more of a guiding framework than any specific implementation. It assumes that the robot has some existing system to take note of the surrounding environment through some suite of sensors and/or perception models and convert its findings to a text based state.</p>
+<p>Where Code as Policies suffers is from long horizon planning, temporal reasoning, and difficult spatial reasoning. Hallucinations still do occur at times, though the authors applied Chain of Thoughts and other techniques to reduce this.</p>
+<h2 id="progprompt">ProgPrompt</h2>
+<p>ProgPrompt [<a href="https://arxiv.org/pdf/2209.11302.pdf">paper</a>] [<a href="https://progprompt.github.io/">site</a>] [<a href="https://github.com/NVlabs/progprompt-vh">code</a>] discussed a programmatic prompt approach to facilitate plan generation across different environments and robotic applications. ProgPrompt is similar to <a href="#code-as-policies">Code as Policies</a> in its generation of Python code for robotic control through few shot examples.</p>
+<p><img src="/images/llms-and-robotics/progprompt.png" alt="ProgPrompt"></p>
+<p>ProgPrompt tries to generate a long term plan off of human input in the form of code, breaking down commands like <em>&ldquo;put the salmon in the microwave&rdquo;</em> to create API calls like <code>find(salmon)</code>. Comments in the code provide natural language summaries of sequences of actions in the form of procedural code. First the task is broken down into sub tasks in natural language (our previous example becoming <em>&ldquo;find salmon&rdquo;</em> <em>&ldquo;grab salmon&rdquo;</em> and <em>&ldquo;put salmon in microwave&rdquo;</em> as logical steps). <code>assert</code> is utilized in code generation to determine success of a particular action, acting as environmental feedback during execution. An example of our generated salmon example code:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">put_salmon_in_microwave</span>():
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># 1: grab salmon</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">assert</span>(<span style="color:#e6db74">&#39;close&#39;</span> to <span style="color:#e6db74">&#39;salmon&#39;</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">else</span>: find(<span style="color:#e6db74">&#39;salmon&#39;</span>)
+</span></span><span style="display:flex;"><span>    grab(<span style="color:#e6db74">&#39;salmon&#39;</span>)
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># 2: put salmon in microwave</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">assert</span>(<span style="color:#e6db74">&#39;salmon&#39;</span> <span style="color:#f92672">in</span> <span style="color:#e6db74">&#39;hands&#39;</span> )
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">else</span>: find(<span style="color:#e6db74">&#39;salmon&#39;</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">else</span>: grab(<span style="color:#e6db74">&#39;salmon&#39;</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">assert</span>(<span style="color:#e6db74">&#39;close&#39;</span> to <span style="color:#e6db74">&#39;microwave&#39;</span> )
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">else</span>: find(<span style="color:#e6db74">&#39;microwave&#39;</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">assert</span>(<span style="color:#e6db74">&#39;microwave&#39;</span> <span style="color:#f92672">is</span> <span style="color:#e6db74">&#39;opened&#39;</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">else</span>: open(<span style="color:#e6db74">&#39;microwave&#39;</span>)
+</span></span><span style="display:flex;"><span>    putin(<span style="color:#e6db74">&#39;salmon&#39;</span>, <span style="color:#e6db74">&#39;microwave&#39;</span>)
+</span></span></code></pre></div><p>State is injected into the prompt during code generation by inserting the available objects in the environment as a list of strings. The prompting scheme similarly lists with few shot examples the set of available functions for the robotic platform.</p>
+<p><img src="/images/llms-and-robotics/progprompt-example.png" alt="ProgPrompt"></p>
+<p>Researchers utilized ablation studies in ProgPrompt to identify crucial components - specifically, both the feedback and comment generation dramatically improved performance across their chosen benchmarks. The <code>assert</code> usage was unfortunately based on the simulator&rsquo;s omniscience of the environment; the feedback mechanic was not utilized in their real world examples due to the lack of a reliable tracking system for environment state. State tracking is clearly important for LLM integration to robotics, and ProgPrompt focuses more on programmatic generation of planing than full integration solutions.</p>
+<h2 id="statler">Statler</h2>
+<p>Statler [<a href="https://arxiv.org/pdf/2306.17840.pdf">paper</a>] [<a href="https://statler-lm.github.io/">site</a>] [<a href="https://statler-lm.github.io/">code</a>] (<strong>STAT</strong>e-maintaing <strong>L</strong>anguage models for <strong>E</strong>mbodied <strong>R</strong>easoning; yes it&rsquo;s a stretch of an acronym) utilizes LLMs for embodied reasoning for state management. Succinctly, Statler proposes a method to create a representation of the world in text that acts as an injectable memory and maintained over time entirely through LLM interaction, allowing long horizon task planning for robotic agents.</p>
+<p>Statler creates a <em><strong>world-model reader</strong></em> and a <em><strong>world-model writer</strong></em> agent for state management. The world-model reader interfaces with the world model (state within a datastore), and based on questions posed to it by a task planner returns a set of answers. The world-model writer is responsible for <em>predicting</em> the resulting world state given the current world state and a query given by the reader.</p>
+<p>For a simple explanation, imagine this task - an LLM controlled game of shells/cups/three card monte (its name is apparently different throughout the world). You have three cups, one covering a trinket we wish to track.</p>
+<pre tabindex="0"><code>cups = [False, True, False]
+</code></pre><p>If we were to ask a vanilla LLM to swap a set of cups a few times, we have a high rate of failure, where it can&rsquo;t track what would have changed with each action, resulting in unknown indeterminate states. As the actions become more complex or numerous, the rate of failure would raise.</p>
+<pre tabindex="0"><code>cups = [False, True, False]
+Swapping cup 1 with cup 2
+Swapping cup 0 with cup 2
+Swapping cup 1 with cup 2
+cups = [False, False, True]
+</code></pre><p>Note the above was generated with an LLM and is incorrect; the first cup should be where the trinket lies.</p>
+<p>We&rsquo;ve seen how forcing LLMs to generate reasoning as it generates answers results in better performance due to the reasoning being present in context during generation of the tokens representing our answer. The same is true if the desire state is tracked and injected into the LLM during the operation. The same example again, with modified state injected:</p>
+<pre tabindex="0"><code>cups = [False, True, False]
+Swapping cup 1 with cup 2
+cups = [False, False, True]
+Swapping cup 0 with cup 2
+cups = [True, False, False]
+Swapping cup 1 with cup 2
+cups = [True, False, False]
+</code></pre><p>An LLM generated the above, and sure enough - we see the state is correct. Statler plays off of this idea for several complex environments. I must note though that the authors admit that a custom implementation of the world design - how we approach representing the state and how actions modify it - must be defined for each unique application, so a domain specific approach is necessary.</p>
+<p>Authors of Statler propose utilizing a few-shot approach for each set of expected actions. In the paper&rsquo;s robotic example, it utilized an LLM controlled robotic arm with egocentric video moving colored blocks into colored bowls. Blocks could also be &ldquo;infected&rdquo; or &ldquo;disinfected&rdquo; by touching other &ldquo;dirty&rdquo; blocks or being placed into the &ldquo;disinfector&rdquo; bowl respectively. Thus an example use of the world-model writer:</p>
+<pre tabindex="0"><code> state = {
+    &#34;objects&#34;: [&#34;cyan block&#34;, &#34;yellow block&#34;, &#34;brown block&#34;, &#34;purple block&#34;,
+        &#34;blue block&#34;, &#34;green bowl&#34;, &#34;red bowl&#34;, &#34;disinfector&#34;],
+    &#34;relations&#34;: [],
+    &#34;disinfector&#34;: {&#34;contains&#34;: []},
+    &#34;cyan block&#34;: {&#34;is&#34;: [&#34;dirty&#34;]},
+    &#34;yellow block&#34;: {&#34;is&#34;: [&#34;clean&#34;]},
+    &#34;brown block&#34;: {&#34;is&#34;: [&#34;clean&#34;]},
+    &#34;purple block&#34;: {&#34;is&#34;: [&#34;dirty&#34;]},
+    &#34;blue block&#34;: {&#34;is&#34;: [&#34;clean&#34;]},
+    &#34;green bowl&#34;: {},
+    &#34;red bowl&#34;: {}
+}
+
+query: Put the cyan block on the yellow block.
+</code></pre><p>&hellip;our world-model reader would respond to the query:</p>
+<pre tabindex="0"><code>put_first_on_second(&#34;cyan block&#34;, &#34;yellow block&#34;)
+update_wm(&#34;Put the cyan block on the yellow block&#34;)
+</code></pre><p>&hellip;whereas our world-model writer would adjust the state given the query, creating:</p>
+<pre tabindex="0"><code>state = {
+    &#34;objects&#34;: [&#34;cyan block&#34;, &#34;yellow block&#34;, &#34;brown block&#34;, &#34;purple block&#34;,
+        &#34;blue block&#34;, &#34;green bowl&#34;, &#34;red bowl&#34;, &#34;disinfector&#34;],
+    &#34;relations&#34;: [[&#34;cyan block is on yellow block&#34;]],
+    &#34;disinfector&#34;: {&#34;contains&#34;: []},
+    &#34;cyan block&#34;: {&#34;is&#34;: [&#34;dirty&#34;]},
+    &#34;yellow block&#34;: {&#34;is&#34;: [&#34;dirty&#34;]},
+    &#34;brown block&#34;: {&#34;is&#34;: [&#34;clean&#34;]},
+    &#34;purple block&#34;: {&#34;is&#34;: [&#34;dirty&#34;]},
+    &#34;blue block&#34;: {&#34;is&#34;: [&#34;clean&#34;]},
+    &#34;green bowl&#34;: {},
+    &#34;red bowl&#34;: {},
+}
+</code></pre><p>If we had executed multiple actions as our generated code from the world-model reader, then we would have multiple updates, executing the expected state change for each update. Similarly, we can control and inject few-shot examples based on the action being taken for the state.</p>
+<p>The authors also demonstrated additional reasoning through the state. shown when given additional meta information about the blocks, such as memorizing and reasoning over relative block weights (<em>&ldquo;the red block is twice the weight of the bronze block&rdquo;</em>) and used to try abstract problem solving such as <em>&ldquo;put the blocks in the purple bowl so that their total weight becomes identical to what is in the gray bowl&rdquo;</em>.</p>
+<p>Authors compared performance to <a href="#code-as-policies">Code-as-Policies</a>, even suggesting it as an extension of Code-as-Policies directly. They noted better performance in multi-step task plans and temporal reasoning tasks.</p>
+<p>Statler had two notable fail states; the first was hallucinations, a common issue we&rsquo;re seeing throughout applications. The second was ambiguity in terminology on requests. Terms like &ldquo;other&rdquo; when referring to objects relative to one another would have a higher probability of failure.</p>
+<h2 id="lm-nav">LM-Nav</h2>
+<p>LM-Nav [<a href="https://arxiv.org/pdf/2207.04429.pdf">paper</a>] [<a href="https://sites.google.com/view/lmnav">site</a>] [<a href="https://www.youtube.com/watch?v=wkVbuZQb_5g">video</a>] sought to combine pre-trained models to create a &ldquo;larger than the sum of its parts&rdquo; solution for robot navigation. Researchers combined off the shelf LLMs (GPT3.5) with existing vision language models (VLM) and existing visual navigation models (VNM). The goal was to allow human language as an interface for navigational guidance for a robot. Or, in other words, convert &ldquo;take a left at the fire hydrant&rdquo; into actionable robotic navigation.</p>
+<p><img src="/images/llms-and-robotics/lm-nav.png" alt="LM-Nav"></p>
+<p>We&rsquo;ve discussed VLM&rsquo;s already within this work; they are models that combine language labels with images, allowing the model to create descriptions or answer queries about the content. The authors used CLIP [<a href="https://arxiv.org/pdf/2103.00020.pdf">paper</a>] [<a href="https://openai.com/research/clip">site</a>] [<a href="https://github.com/openai/CLIP">code</a>] (Contrastive Language-Image Pre-Training) from OpenAI to act as their VLM for LM-Nav. CLIP converts images into an embedding space that allows it to determine how likely a string is to be associated with a given image.</p>
+<p>The LLM is asked via few-shot prompting what the key landmarks, in order, based on the provided human guidance. Thus:</p>
+<blockquote>
+<p>Go towards a park bench, take a left at the stop sign. Go towards a blue dumpster, take a left and stop at the blue truck.</p>
+</blockquote>
+<p>&hellip;has the following isolated landmarks as a response.</p>
+<pre tabindex="0"><code>1. Picnic bench
+2. Stop sign
+3. Blue dumpster
+4. Blue truck
+</code></pre><p>We then have the VNM; these models allow robots to navigate in environments using only camera input to generate a sequence of actons to move the robot from its current position to a goal pose. The authors used the ViNG [<a href="https://arxiv.org/pdf/2012.09812.pdf">paper</a>] [<a href="https://sites.google.com/view/ving-robot">site</a>] model to tell us temporal distances between pairs of images in corresponding actions to execution. It&rsquo;s used here to serve two purposes:</p>
+<ol>
+<li>Given a set of our robot&rsquo;s observations, create distance predictions to create a topological graph to create a <em>&ldquo;mental map&rdquo;</em> of the environment.</li>
+<li>Given a sequence of connected sub-goals to the goal node (such as our landmarks), navigate the robot along that path.</li>
+</ol>
+<p>All together - the LLM converts our human instructions to a set of landmarks, paired with the VLM to find associated images with the parsed landmarks. Finally, the VNM decides how to effectively move between these waypoints.</p>
+<p>The outcome of LM-Nav was a robot that, given rough directions from a human like a local at the gas station before smartphones, can reach a designated goal. This was also notable for accomplishing this without having humans annotate data or retraining any model, just using off the shelf models for an easier integrated multi-modal approach.</p>
+<h2 id="rt2">RT2</h2>
+<p>RT2 [<a href="https://robotics-transformer2.github.io/assets/rt2.pdf">paper</a>] [<a href="https://robotics-transformer2.github.io/">site</a>] was a followup paper improving on RT1 [<a href="https://robotics-transformer.github.io/assets/rt1.pdf">paper</a>] [<a href="https://everydayrobots.com/thinking/rt-1-a-new-leap-in-robot-learning-at-scale">site</a>] from (once again) defunct <a href="https://everydayrobots.com/">Everyday Robotics</a>. Standing for Robotic Transformers, RT2 explored using transformers to create a Vision Language Action (VLA) model. RT2 will, given natural language commands, robotic state, and vision, have a singular combined model output direct robotic control. While other approaches we look at address mainly higher level planning for robotic tasks, RT2 provides an end to end sensoriomotor control solution.</p>
+<h3 id="building-a-vla">Building a VLA</h3>
+<p><img src="/images/llms-and-robotics/rt2-action-loop.png" alt="RT2 Action Loop"></p>
+<p>Researchers built off of the existing vision language models (VLM) - <a href="https://arxiv.org/pdf/2305.18565.pdf">PaLI-X</a> and PaLM-E [<a href="https://palm-e.github.io/assets/palm-e.pdf">paper</a>] [<a href="https://palm-e.github.io/">site</a>]. Both models are trained across web-scale datasets to convert input image scenes to text descriptions. For PaLI-X researchers built off of the 5B and 55B parameter models, and for PaLM-E a 12B version was created.</p>
+<p>The researchers collected a set of robot demonstration data over 17 months with 13 robots in an office kitchen environment; the same room and robots utilized for the <a href="#saycan">SayCan</a> paper. In fact, SayCan&rsquo;s 68,000 demonstrations were added to this dataset. Each demonstration consists of a natural language instruction annotating a demonstration of a skill (<em>pick</em>, <em>open</em>, <em>place into</em>, etc) and one or more nouns for the objects manipulated (<em>7up can</em>, <em>drawer</em>, <em>napkin</em>, etc). All hyperparameters and training regularizations and schedules are adopted from the original VLMs papers.</p>
+<p>The action space (the set of possible outputs needed to express a state of movement in the robot) consists) of the 6 degree of freedom arm, plus positional and rotational displacements of the end effector, gripper extension, and a discrete command for episode termination (to signal successful completion of the task). Discretizing the space (as opposed to a continuous output which I <a href="/posts/ppo-pick-and-place/#action-movies-spaces">discuss in my PPO robotic arm project</a>) gives us 256 uniform bins. Researchers associated each bin with existing tokenizations. For PaLI-X, integers up to 1000 each have unique tokens, so they associated the action bins to its corresponding integer. For PaLM-E model, researchers overwrote the 256 least used tokens to create an <em>&ldquo;action vocabulary&rdquo;</em>.</p>
+<p>The model is then fine tuned across the robot dataset <em>and</em> the original VLM dataset consisting of question and answers about labeled images. When generating output for the original dataset, the VLA acts as a normal VLM. For the robotic actions, researchers constrained output to just the 256 expected action tokens for execution on a real or simulated robot. Over time, the ratio of robot data to original web data is skewed more towards robotic data.</p>
+<h3 id="results">Results</h3>
+<p><img src="/images/llms-and-robotics/rt2-actions.png" alt="RT2 In Action"></p>
+<p>The associated project website provides <a href="https://robotics-transformer2.github.io/#videos">several videos</a> of RT2 powered robots in action.</p>
+<p>RT2 demonstrated several impressive capabilities. Powered by a singular neural network, robots could receive a human&rsquo;s command in natural language, its vision, and current state, outputting direct motor control to perform the task. RT2 demonstrated the ability to get drinks for a person, clean up messes, or perform simple fetch and placement tasks in kitchens, including manipulating drawers. The ability to demonstrate proficiency in tasks in a human environment is no small feat.</p>
+<p>Researchers also applied chain of thought style prompting, having the vision aspect of the model produce an additional <em>plan</em> step in its output. The prompted plan would describe the purpose of the action the robot is about to take in natural language prior to outputting its action tokens. Researchers observed a noticeable improvement in performance for complicated tasks when the VLA did this.</p>
+<h3 id="will-we-see-rt2-in-the-wild">Will we see RT2 in the wild?</h3>
+<p>As it stands, unlikely. RT2 suffers in three regards for likely adoption.</p>
+<p>The first is cost; RT2 takes significant time and effort to create a reinforcement model for each of the desired possible actions of the robots. It took months of significant effort with expensive robotic platforms to create a dataset of skills.</p>
+<p>Additionally, RT2 is not flexible towards adopting new capabilities. Demonstrations need to be created, annotated data collated, and the model retrained. Any significant change; new skills, domain switch, reasonably different environments, or hardware changes on the robot; trigger the need for retraining. It is possible that transfer learning could lower the barrier, but it still requires significant hardware to train the model.</p>
+<p>Finally, RT2 requires significant hardware to run inference on. The researchers themselves admit that the model is larger than any they could find prior by over an order of magnitude. The hardware is restrictive to robotic applications - power, cooling, and size requirements making it a poor fit for a mobile platform. The researchers used a multi-TPU cloud service that handled robot queries over a network connection to control the robots. The 5B parameter model ran at a frequency of around 5Hz, whereas the largest model, the 55B parameter model ran at approximately 1-3Hz. While the results are impressive, the robots were <em>slow</em>. This also prevents any high-frequency control applications from being a suitable fit.</p>
+<p>Will we see more advancements in VLAs in the future? I can only assume so, but I suspect that research into VLAs will be slower than existing combinatory research that simply combines LLMs at a higher level. This multi-modal approach is significantly cheaper to create and more flexible to adding new skills or adoption to new domains. For now, I suspect we&rsquo;ll see these approaches explored first, whereas only large organizations will have the ability to further explore robotic VLAs in the immediate future.</p>
+<h3 id="open-datasets">Open datasets!</h3>
+<p>As I was writing this article Google and associated universities released their datasets for RT-1, RT-2, and other projects in the form of RT-X [<a href="https://robotics-transformer-x.github.io/paper.pdf">paper</a>] [<a href="https://robotics-transformer-x.github.io/">site</a>] [<a href="https://console.cloud.google.com/storage/browser/gresearch/robotics/open_x_embodiment_and_rt_x_oss">dataset</a>]. So now we have the cost of dataset generation dramatically lowered for a specific domain, we may see more movement on this front. Time will tell.</p>
+<hr>
+<h1 id="final-thoughts">Final Thoughts</h1>
+<p>This was a non comprehensive review of the existing literature and works that are influential and eye opening towards the state of LLMs for robotics.</p>
+<p>Where to next? For me, it&rsquo;s trying to apply these to my own projects to see what I can build. For you? Hopefully much of the same - just be sure to reach out and share your work with me when you&rsquo;re done.</p>
+<p>There&rsquo;s a chance I&rsquo;ll be looking back at this post with an eye of regret for buying into a cycle of hype; I can&rsquo;t deny that. Based on what I&rsquo;ve read and written about here, however, I&rsquo;m confident I&rsquo;ll be looking back at this post with a sense of awe in the advancements we made since these early days.</p>
+</section>
+  <footer class="mt-12"><a href="/posts/">← All posts</a></footer>
+</article>
+
+  </main>
+
+  <footer class="opaco mx-auto flex h-[5rem] max-w-3xl items-center px-8 text-[0.9em] opacity-60">
+  <div class="mr-auto">
+    &copy; 2026
+    <a class="link" href="https://www.hlfshell.ai/">Keith Chester</a>
+  </div>
+</footer>
+  
+<div id="dark-mode-toggle-container" class="dark-mode-toggle-desktop">
+  <button
+    id="dark-mode-toggle-btn"
+    aria-label="Toggle dark mode"
+    class="dark-mode-btn"
+  >
+    <svg id="dark-mode-icon-sun" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+    <svg id="dark-mode-icon-moon" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+  </button>
+</div>
+
+
+<button
+  id="dark-mode-toggle-btn-mobile"
+  aria-label="Toggle dark mode"
+  class="dark-mode-btn-mobile"
+  style="display: none;"
+>
+  <svg id="dark-mode-icon-sun-mobile" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="5"></circle>
+    <line x1="12" y1="1" x2="12" y2="3"></line>
+    <line x1="12" y1="21" x2="12" y2="23"></line>
+    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+    <line x1="1" y1="12" x2="3" y2="12"></line>
+    <line x1="21" y1="12" x2="23" y2="12"></line>
+    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+  </svg>
+  <svg id="dark-mode-icon-moon-mobile" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+  </svg>
+</button>
+
+<script src="/dark-mode.min.b568a66b0d7c0efda3c292bc00af70bad247e2bb74ed44de8738b70e2fd14e98.js"></script>
+
+  <script>
+    function updateSelectedImage(src, thumbnail) {
+        const gallery = thumbnail.closest('.post');
+        const selectedImage = gallery.querySelector('.selected-image');
+        if (!selectedImage) return;
+        selectedImage.src = src;
+
+        
+        const thumbnails = gallery.querySelectorAll('.thumbnail-image');
+        thumbnails.forEach(img => img.classList.remove('selected-thumbnail'));
+
+        
+        thumbnail.classList.add('selected-thumbnail');
+    }
+
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.post').forEach(gallery => {
+            const firstThumbnail = gallery.querySelector('.thumbnail-image');
+            if (firstThumbnail) updateSelectedImage(firstThumbnail.src, firstThumbnail);
+        });
+    });
+</script>
+
+</body>
+
+</html>

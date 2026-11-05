@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<html class="not-ready text-base" style="--bg: "
+  lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, shrink-to-fit=no"
+  />
+
+  
+  <title>Repeatable Dev Environments for ROS2 - hlfshell</title>
+
+  <link rel="canonical" href="https://www.hlfshell.ai/posts/repeatable-ros-environments/" />
+  <meta name="keywords" content="article, robotics, ros2, docker" />
+
+  
+  <meta name="theme-color" />
+
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  
+  
+  
+  <meta name="description" content="tldr
+ROS/ROS2 environments are notoriously annoying to get into a repeatable, isolated dev environment. I write about my initial look into this problem, and some proposed solutions I tried. I present my imperfect solution using both Docker and VMs to wrap my whole dev environment with&hellip; moderate success.
+The Why
+ROS2 (I&rsquo;ll mostly focus on ROS2 in this post, but some of what I discuss here is applicable to a ROS environment as well) assumes that you&rsquo;ll be dedicating the entirety of the given system to ROS. Its install methods utilize a set of installable debian packages on top of their custom build system. This makes sense; ROS is for robotics, and low level C code is the only way to get the performance required (well, Rust, but that&rsquo;s still undergoing adoption in the robotics space and there&rsquo;s a lot of legacy C code). The problem is the dev&rsquo;s machine - it&rsquo;s a pain to have multiple versions or experiment rapidly." />
+  <meta name="author" content="Keith Chester" />
+  
+
+  
+  
+  
+  
+  
+  
+  
+  <link rel="preload stylesheet" as="style" href="https://www.hlfshell.ai/main.min.49015fcd024b0c5ec1aaa8a12d109cd8687a4d0c8c16e1005838383fadb28608.css" />
+
+  
+  <script
+    defer
+    src="https://www.hlfshell.ai/highlight.min.js"
+    onload="document.querySelectorAll('pre code:not([data-lang])').forEach((block) => hljs.highlightElement(block));"
+  ></script>
+  
+
+  
+  
+  
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/images/avatar.png" />
+  
+  
+
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/github.svg" />
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/rss.svg" />
+  
+  
+
+  
+  
+  <link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/katex.min.css"
+  integrity="sha384-lPx0C4zIUZLpveABMwOFcFeGZwsvKBJfhJ85FN1PYOV7xApBcFMhcAEMVKF8loOI"
+  crossorigin="anonymous"
+/>
+<script
+  defer
+  src="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/katex.min.js"
+  integrity="sha384-19KE2cFb3U+RUWmyhBz7aLOGDG8WrRC6hE3oY/HTZZlAAVWYTdmvLC//+TIV3zUx"
+  crossorigin="anonymous"
+></script>
+<script
+  defer
+  src="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/contrib/auto-render.min.js"
+  integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz"
+  crossorigin="anonymous"
+  onload="renderMathInElement(document.body);"
+></script>
+
+  
+  
+  
+
+  
+  <link rel="icon" href="https://www.hlfshell.ai/favicon.ico" />
+  <link rel="apple-touch-icon" href="https://www.hlfshell.ai/apple-touch-icon.png" />
+
+  
+  <meta name="generator" content="Hugo 0.166.0">
+
+  
+  
+
+  
+  
+  
+  
+  
+  <meta property="og:url" content="https://www.hlfshell.ai/posts/repeatable-ros-environments/">
+	<meta property="og:site_name" content="hlfshell">
+	<meta property="og:title" content="Repeatable Dev Environments for ROS2">
+	<meta property="og:description" content="tldr ROS/ROS2 environments are notoriously annoying to get into a repeatable, isolated dev environment. I write about my initial look into this problem, and some proposed solutions I tried. I present my imperfect solution using both Docker and VMs to wrap my whole dev environment with… moderate success.
+The Why ROS2 (I’ll mostly focus on ROS2 in this post, but some of what I discuss here is applicable to a ROS environment as well) assumes that you’ll be dedicating the entirety of the given system to ROS. Its install methods utilize a set of installable debian packages on top of their custom build system. This makes sense; ROS is for robotics, and low level C code is the only way to get the performance required (well, Rust, but that’s still undergoing adoption in the robotics space and there’s a lot of legacy C code). The problem is the dev’s machine - it’s a pain to have multiple versions or experiment rapidly.">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2023-10-14T11:30:00-07:00">
+		<meta property="article:modified_time" content="2023-10-14T11:30:00-07:00">
+		<meta property="article:tag" content="Articles">
+		<meta property="article:tag" content="Robotics">
+		<meta property="article:tag" content="Ros2">
+		<meta property="article:tag" content="Docker">
+
+  
+  
+	<meta itemprop="name" content="Repeatable Dev Environments for ROS2">
+	<meta itemprop="description" content="tldr ROS/ROS2 environments are notoriously annoying to get into a repeatable, isolated dev environment. I write about my initial look into this problem, and some proposed solutions I tried. I present my imperfect solution using both Docker and VMs to wrap my whole dev environment with… moderate success.
+The Why ROS2 (I’ll mostly focus on ROS2 in this post, but some of what I discuss here is applicable to a ROS environment as well) assumes that you’ll be dedicating the entirety of the given system to ROS. Its install methods utilize a set of installable debian packages on top of their custom build system. This makes sense; ROS is for robotics, and low level C code is the only way to get the performance required (well, Rust, but that’s still undergoing adoption in the robotics space and there’s a lot of legacy C code). The problem is the dev’s machine - it’s a pain to have multiple versions or experiment rapidly.">
+	<meta itemprop="datePublished" content="2023-10-14T11:30:00-07:00">
+	<meta itemprop="dateModified" content="2023-10-14T11:30:00-07:00">
+	<meta itemprop="wordCount" content="3739">
+	<meta itemprop="keywords" content="Articles,Robotics,Ros2,Docker">
+  
+  
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Repeatable Dev Environments for ROS2">
+	<meta name="twitter:description" content="tldr ROS/ROS2 environments are notoriously annoying to get into a repeatable, isolated dev environment. I write about my initial look into this problem, and some proposed solutions I tried. I present my imperfect solution using both Docker and VMs to wrap my whole dev environment with… moderate success.
+The Why ROS2 (I’ll mostly focus on ROS2 in this post, but some of what I discuss here is applicable to a ROS environment as well) assumes that you’ll be dedicating the entirety of the given system to ROS. Its install methods utilize a set of installable debian packages on top of their custom build system. This makes sense; ROS is for robotics, and low level C code is the only way to get the performance required (well, Rust, but that’s still undergoing adoption in the robotics space and there’s a lot of legacy C code). The problem is the dev’s machine - it’s a pain to have multiple versions or experiment rapidly.">
+
+  
+  
+</head>
+
+
+<body class="text-black duration-200 ease-out dark:text-white">
+  <header class="mx-auto flex h-[5rem] max-w-5xl px-8 lg:justify-center">
+    <div class="relative z-50 mr-auto flex items-center">
+        <a class="-translate-x-[1px] -translate-y-[1px] text-2xl font-semibold" href="https://www.hlfshell.ai/">
+      <div class="text-center font-medium flex items-center justify-center" style="gap: 1.2rem;">
+                hlfshell
+        <img src="/images/avatar.png" alt="Keith Chester" class="rounded-full" style="display: inline; width:30px">
+            </div>
+        </a>
+    </div>
+
+    <button class="btn-menu relative z-50 -mr-8 flex h-[5rem] w-[5rem] shrink-0 cursor-pointer flex-col items-center justify-center gap-2.5 lg:hidden"
+        type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation"></button>
+
+    
+    <script>
+        
+        const htmlClass = document.documentElement.classList;
+        setTimeout(() => {
+            htmlClass.remove('not-ready');
+        }, 10);
+
+        
+        const btnMenu = document.querySelector('.btn-menu');
+        btnMenu.addEventListener('click', () => {
+            btnMenu.setAttribute('aria-expanded', htmlClass.toggle('open'));
+        });
+    </script>
+
+    <div id="site-navigation"
+        class="nav-wrapper fixed inset-x-0 top-full z-40 flex h-full select-none flex-col justify-center pb-16 duration-200 dark:bg-black lg:static lg:h-auto lg:flex-row lg:!bg-transparent lg:pb-0 lg:transition-none">
+        <div id="nav-bg" class="container mx-auto px-4">
+            <div id="nav-links" class="flex flex-col lg:flex-row justify-center items-center w-full">
+                <nav class="lg:flex lg:flex-row lg:items-center lg:space-x-6 w-full justify-center"
+                    style="padding-right: 15px;">
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal" href="/posts/">Posts</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal" href="/articles/">Articles</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal"
+                        href="/projects">Projects</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal"
+                        href="/talks">Talks</a>
+                </nav>
+            </div>
+
+            
+            <nav class="mt-12 flex justify-center space-x-10 lg:mt-0 lg:items-center lg:space-x-6">
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/email.png)" href="mailto:keith@hlfshell.ai" aria-label="Email">
+                </a>
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/discord.png)" href="https://discord.com/users/164461831182614528" aria-label="Discord">
+                </a>
+                
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/github.svg)"
+                    href="https://github.com/hlfshell"
+                    target="_blank" rel="me">
+                    github
+                </a>
+                
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/rss.svg)"
+                    href="https://www.hlfshell.ai/index.xml"
+                    target="_blank" rel="alternate">
+                    rss
+                </a>
+                
+            </nav>
+            
+        </div>
+    </div>
+</header>
+
+
+  <main
+    class="site-main prose prose-neutral relative mx-auto min-h-[calc(100%-10rem)] max-w-3xl px-8 pb-24 pt-16 dark:prose-invert">
+    
+<article class="post post-detail" data-post-url="/posts/repeatable-ros-environments/" data-article="true">
+  <header class="mb-10">
+    <a class="article-label" href="/articles/">Article</a>
+    
+    <h1 class="my-0! pb-2.5">Repeatable Dev Environments for ROS2</h1>
+    <p class="text-sm opacity-60"><time datetime="2023-10-14T11:30:00-07:00">Oct 14, 2023</time> · Keith Chester</p>
+    
+<nav class="post-keywords not-prose" aria-label="Post keywords">
+  <a href="/tags/robotics/" rel="tag">robotics</a><a href="/tags/ros2/" rel="tag">ros2</a><a href="/tags/docker/" rel="tag">docker</a>
+</nav>
+
+
+  </header>
+  
+
+
+
+
+
+
+
+
+
+  <section class="post-content"><h1 id="tldr">tldr</h1>
+<p><em>ROS/ROS2 environments are notoriously annoying to get into a repeatable, isolated dev environment. I write about my initial look into this problem, and some proposed solutions I tried. I present my imperfect solution using both Docker and VMs to wrap my whole dev environment with&hellip; <strong>moderate</strong> success.</em></p>
+<h1 id="the-why">The Why</h1>
+<p>ROS2 (I&rsquo;ll mostly focus on ROS2 in this post, but some of what I discuss here is applicable to a ROS environment as well) assumes that you&rsquo;ll be dedicating the entirety of the given system to ROS. Its install methods utilize a set of installable debian packages on top of their custom build system. This makes sense; ROS is for robotics, and low level C code is the only way to get the performance required (well, Rust, but that&rsquo;s still undergoing adoption in the robotics space and there&rsquo;s a lot of legacy C code). The problem is the dev&rsquo;s machine - it&rsquo;s a pain to have multiple versions or experiment rapidly.</p>
+<p>My background in software was originally on the web tech side, wherein projects are expected to designate their requirements in a singular expected place (<code>requirements.txt</code>, <code>package.json</code>, <code>go.mod</code>, on and on). Additionally we expect to work on multiple projects at once, sometimes with vastly different versions of the language or dependencies. For Python we have <code>virtualenv</code> and <code>pyenv</code> (as an aside, I hate Python versioning, but it works and I won&rsquo;t go off on a rant), node expects all packages ot be self contained (and has <code>nvm</code> or similar tooling), and go is isolated to the project folder level with <code>gvm</code> for versioning the language.</p>
+<p>This is invaluable; developers can be far more productive if the tooling allows them to quickly get up to speed, clone environments for testing, and the ability to freely experiment with work and upgrades without losing hours to environment setup. Fast and deployable repeatable environments make life so much easier.</p>
+<p>I&rsquo;ve come to expect having environments clearly defined in a software project; from expected language version to dependencies utilized, and have that project isolated to its own environment without side effects. This is just not possible with ROS2 projects without some trickery.</p>
+<p>I&rsquo;m working on a project now with others where the others in the project are not as experienced in software engineering, and I&rsquo;m trying to make it as easy as possible for them to get started. Similarly, I don&rsquo;t want to have to spend my time hunting down differences in our environments when debugging, or having to worry about problems installing and configuring environments. If I could just provide everyone with a set of tools that will prepare a cloned environment rapidly it&rsquo;ll smooth over so much of the project.</p>
+<p>Thus began my quest to figure out some pattern of approaching ROS projects that met the idea of isolated repeatable environments. Is this the best solution? I sure as hell hope not; while this works, I feel like it&rsquo;s not smooth enough to be <strong>the way</strong>. I&rsquo;m hoping to either refine it or be dumbfounded when someone points out an easier approach that I somehow missed. That being said, maybe someone out there will find this useful, so&hellip; here we go.</p>
+<h1 id="the-goal">The Goal</h1>
+<p>Our goal in one sentence: easily repeatable self-contained ROS2 environments for rapid development; and make it easy so that my teammates can quickly get their environments up and running.</p>
+<p>Or, put even more succinctly - avoid having to hear <em><strong>&quot;&hellip;but it works on my machine&quot;</strong></em> ever.</p>
+<p>By the end of this, we&rsquo;ll have:</p>
+<ul>
+<li>A Docker container setup</li>
+<li>A VM setup for GUI usage</li>
+<li>A command runner to simplify everything</li>
+<li>VS Code integration for &ldquo;native&rdquo;-esque development</li>
+</ul>
+<h1 id="docker">Docker</h1>
+<p>Self contained isolate environments? Sounds like a pitch for Docker. Let&rsquo;s take a look at what the landscape shows. OSRF (Open Source Robotics Foundation) maintains a <a href="https://hub.docker.com/_/ros/">ROS image</a> that through tags encapsulates all major releases of ROS and ROS2. Note for this writing we&rsquo;ll be looking at ROS2 <em>Humble Hawksbill</em>.</p>
+<p>There are some totable tag additions to take note of are the version names:</p>
+<ul>
+<li><code>ros-core</code> for a minimal ROS installation</li>
+<li><code>ros-base</code> for all basic tools and libraries (equivalent to LTS and <code>latest</code> versions)</li>
+<li><code>ros1-bridge</code> includes ROS1 bridge libraries to do a hybrid system</li>
+<li><code>perception</code> to include the <a href="https://github.com/ros-perception">ROS Perception</a> libraries (note that this is ROS1)</li>
+</ul>
+<p>You also have the desktop images <a href="https://hub.docker.com/r/osrf/ros/tags">here</a> which include GUIed applications for ROS2 and a window manager.</p>
+<p>You can also opt to install your own desktop environment and install ROS yourself for full customization. I&rsquo;ll continue with this approach as it allows the most flexibility, but its trivial to swap out different pieces for what you want to do.</p>
+<p>Here&rsquo;s the example Dockerfile that I used for ROS2 Humble:</p>
+<pre tabindex="0"><code>FROM ubuntu:jammy
+
+# ==========================================
+# 1. Installing ROS Humble
+# ==========================================
+
+# -------------
+# 1.1 - Locale Setup
+# -------------
+
+RUN apt update
+RUN apt install locales
+RUN locale-gen en_US en_US.UTF-8
+RUN update-locale LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8
+RUN export LANG=en_US.UTF-8
+
+# -------------
+# 1.2 - Add Additional Repositories
+# -------------
+
+RUN apt install -y software-properties-common
+RUN add-apt-repository universe
+RUN apt update
+RUN apt install -y curl
+RUN curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key -o /usr/share/keyrings/ros-archive-keyring.gpg
+# RUN echo &#34;deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] http://packages.ros.org/ros2/ubuntu $(. /etc/os-release &amp;&amp; echo $UBUNTU_CODENAME) main&#34; | sudo tee /etc/apt/sources.list.d/ros2.list &gt; /dev/null
+RUN echo &#34;deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] http://packages.ros.org/ros2/ubuntu $(. /etc/os-release &amp;&amp; echo $UBUNTU_CODENAME) main&#34; | tee /etc/apt/sources.list.d/ros2.list &gt; /dev/null
+# Finally, refresh the package lists:
+RUN apt update
+# Recommended as ROS2 is tied tightly to ubuntu releases apparently
+RUN apt upgrade -y
+
+# -------------
+# 1.3 - Install ROS2
+# -------------
+
+ENV LANG en_US.UTF-8
+ENV DEBIAN_FRONTEND noninteractive
+RUN apt install -y ros-humble-ros-core
+RUN apt install -y python3-colcon-common-extensions
+
+# -------------
+# 1.4 - Source ROS
+# -------------
+
+# RUN echo &#39;source /opt/ros/humble/setup.bash&#39; &gt;&gt; /home/vagrant/.bashrc
+
+# ==========================================
+# 2. Installing Navigation2
+# ==========================================
+
+# -------------
+# 2.1 - Install Navigation 2
+# -------------
+
+RUN apt install -y ros-humble-navigation2
+RUN apt install -y ros-humble-nav2-bringup
+RUN apt install -y ros-humble-slam-toolbox
+RUN apt install -y ros-humble-tf-transformations
+
+# ==========================================
+# 3. Installing other tools
+# ==========================================
+
+RUN curl -Lk &#39;https://code.visualstudio.com/sha/download?build=stable&amp;os=cli-alpine-x64&#39; --output vscode_cli.tar.gz
+RUN tar -xf vscode_cli.tar.gz
+RUN mv code /usr/local/bin/
+
+COPY ./envs/ros_entrypoint.sh /
+
+ENV ROS_DISTRO humble
+
+ENTRYPOINT [ &#34;/bin/bash&#34;, &#34;/ros_entrypoint.sh&#34; ]
+CMD [&#34;bash&#34;]
+</code></pre><h2 id="x-passthrough">X passthrough</h2>
+<p>Let&rsquo;s talk about running GUI&rsquo;ed applications on Docker. Docker <em>can</em> do it, but it&rsquo;s a bit of a pain. The ROS wiki has a pretty good set of <a href="http://wiki.ros.org/docker/Tutorials/GUI">tutorials</a> on the approaches that one can take to accomplish this. I got local X window forwarding working with some hacking around, but I will note that it was not exactly performant and regularly had rendering glitches that made the applications hard to use. This option doesn&rsquo;t fly for a multi-OS team though, since it requires that the host machine is using an X server; so Mac and Windows users are out of luck.</p>
+<p>It also suggests a VNC approach; I tried this as well with varying success. Performance was very much an issue in Gazebo, with an especially low framerate.</p>
+<p>After a few days of experimenting with trying to maximize performance, I couldn&rsquo;t get it to work reliably or easily enough to utilize. I had to start considering virtual machines.</p>
+<h1 id="vms-and-vagrant">VMs and vagrant</h1>
+<p>Years ago, before the Docker and container craze there was <a href="https://www.vagrantup.com/">vagrant</a>, a fun little tool that aimed to automate VM creation and configuration in a repeatable committable manner. By just typing <code>vagrant up</code> your project&rsquo;s specified <code>Vagrantfile</code> would define all that you&rsquo;d need to download, configure, and setup a VM uniquely for that project, or boot one if it was already setup. Combine with seamless file syncing between the VM and host, and easy SSH access for terminal access, it was a pretty nice tool. I just fell out of using it due to Docker.</p>
+<p><em><strong>Tangent:</strong> there&rsquo;s also <a href="https://www.packer.io/">Packer</a>, another tool that paired well with vagrant to create machine images as committable code. I don&rsquo;t use it here, but it&rsquo;s worth mentioning if you&rsquo;re giving vagrant a look. Also it was <a href="https://github.com/hlfshell/node-packer">one of my first open source libraries</a>, which apparently <a href="https://www.npmjs.com/package/node-packer">some people still use</a> even after ten years, which is always a great feeling.</em></p>
+<p>There&rsquo;s just one thing that VM&rsquo;s do well that Docker can&rsquo;t do without the hacks listed above - GUI&rsquo;ed applications. With rviz, Gazebo, and other ROS applications providing a clear view into what&rsquo;s happening being invaluable, it&rsquo;s worth the effort of exploring the VM solution.</p>
+<h2 id="the-vagrantfile">The Vagrantfile</h2>
+<p>We&rsquo;re building off of the base Ubuntu image - specifically <code>jammy</code>. ROS2 is tied to specific versions of Ubuntu, so be sure to match them accordingly; since we&rsquo;re using Humble, we&rsquo;ll need <code>jammy</code>.</p>
+<p>Below is an example of a Vagrantfile pulling Ubuntu, installing the Desktop for GUI applications, and installing and configuring ROS2 and nav2 for a simple setup. This can be easily expanded as needed. It assumes <a href="https://www.virtualbox.org/">VirtualBox</a> as the VM tooling.</p>
+<pre tabindex="0"><code># -*- mode: ruby -*-
+# vi: set ft=ruby :
+
+Vagrant.configure(&#34;2&#34;) do |config|
+    config.vm.box = &#34;ubuntu/jammy64&#34;
+  
+    config.vm.synced_folder &#34;./ros_ws&#34;, &#34;/home/vagrant/ros_ws&#34;
+    config.vm.synced_folder &#34;./.code-server&#34;, &#34;/home/vagrant/.code_server&#34;
+  
+    config.vm.provider &#34;virtualbox&#34; do |vb|
+      # Display the VirtualBox GUI when booting the machine
+      vb.gui = true
+      vb.cpus = &#34;4&#34;
+    
+      # Customize the amount of memory on the VM:
+      vb.memory = &#34;16384&#34;
+  
+      vb.customize [&#34;modifyvm&#34;, :id, &#34;--graphicscontroller&#34;, &#34;vmsvga&#34;]
+      vb.customize [&#34;modifyvm&#34;, :id, &#34;--vram&#34;, &#34;128&#34;]
+    end
+
+    config.vm.provision &#34;shell&#34;, inline: &lt;&lt;-SHELL
+        echo &#34;==========================================\n&#34;
+        echo &#34;1. Initial OS + Ubuntu Desktop Setup\n&#34;
+        echo &#34;==========================================\n\n&#34;
+        
+        apt-get update
+        apt-get install -y ubuntu-desktop
+        apt-get install -y virtualbox-guest-dkms virtualbox-guest-utils virtualbox-guest-x11
+
+        echo &#34;\n\n&#34;
+        echo &#34;==========================================\n&#34;
+        echo &#34;2. Installing ROS Humble\n&#34;
+        echo &#34;==========================================\n\n&#34;
+
+        echo &#34;\n\n&#34;
+        echo &#34;-------------\n&#34;
+        echo &#34;2.1 - Locale Setup\n&#34;
+        echo &#34;-------------\n\n&#34;
+
+        apt update
+        apt install locales
+        locale-gen en_US en_US.UTF-8
+        update-locale LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8
+        export LANG=en_US.UTF-8
+
+        echo &#34;\n\n&#34;
+        echo &#34;-------------\n&#34;
+        echo &#34;2.2 - Add Additional Repositories\n&#34;
+        echo &#34;-------------\n\n&#34;
+
+        apt install -y software-properties-common
+        add-apt-repository universe
+        apt update
+        apt install -y curl
+        curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key -o /usr/share/keyrings/ros-archive-keyring.gpg
+        echo &#34;deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] http://packages.ros.org/ros2/ubuntu $(. /etc/os-release &amp;&amp; echo $UBUNTU_CODENAME) main&#34; | sudo tee /etc/apt/sources.list.d/ros2.list &gt; /dev/null
+        # Finally, refresh the package lists:
+        apt update
+        apt upgrade # Recommended as ROS2 is tied tightly to ubuntu releases apparently
+
+        echo &#34;\n\n&#34;
+        echo &#34;-------------\n&#34;
+        echo &#34;2.3 - Install ROS2\n&#34;
+        echo &#34;-------------\n\n&#34;
+
+        apt install -y ros-humble-desktop # Includes rviz + demos
+
+        echo &#34;\n\n&#34;
+        echo &#34;-------------\n&#34;
+        echo &#34;2.4 - Source ROS\n&#34;
+        echo &#34;-------------\n\n&#34;
+
+        echo &#39;source /opt/ros/humble/setup.bash&#39; &gt;&gt; /home/vagrant/.bashrc
+
+        echo &#34;\n\n&#34;
+        echo &#34;==========================================\n&#34;
+        echo &#34;3. Installing Navigation2\n&#34;
+        echo &#34;==========================================\n\n&#34;
+
+        echo &#34;\n\n&#34;
+        echo &#34;-------------\n&#34;
+        echo &#34;3.1 - Install Navigation 2\n&#34;
+        echo &#34;-------------\n\n&#34;
+
+        apt install -y ros-humble-navigation2
+        apt install -y ros-humble-nav2-bringup
+
+        echo &#34;\n\n&#34;
+        echo &#34;-------------\n&#34;
+        echo &#34;3.2 - Addenum - Install Cyclone DDS\n&#34;
+        echo &#34;-------------\n\n&#34;
+        apt install -y ros-humble-rmw-cyclonedds-cpp
+        echo &#39;export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp&#39; &gt;&gt; /home/vagrant/.bashrc
+
+        apt install -y ros-humble-slam-toolbox
+        apt install -y ros-humble-tf-transformations
+
+        echo &#34;\n\n&#34;echo &#34;\n\n&#34;
+        echo &#34;==========================================\n&#34;
+        echo &#34;4. Installing other tools\n&#34;
+        echo &#34;==========================================\n\n&#34;
+
+        apt install -y python3-colcon-common-extensions
+        curl -Lk &#39;https://code.visualstudio.com/sha/download?build=stable&amp;os=cli-alpine-x64&#39; --output vscode_cli.tar.gz
+        tar -xf vscode_cli.tar.gz
+        mv code /usr/local/bin/
+
+    SHELL
+
+  end
+</code></pre><p>Once this is set as your <code>Vagrantfile</code>, you only need to run <code>vagrant up</code> and wait for it to run. <code>vagrant ssh</code> will get you into the box and working locally with ROS2 CLI apps. Since we&rsquo;re installing the desktop from scratch, a reset is necessary after first install to get the desktop running. Note that enabling 3d acceleration within VirtualBox helps <em>a lot</em> with Gazebo and the rest.</p>
+<h1 id="just-do-it">just do it</h1>
+<p>So far our setup is great, with a lot of environment setup handled for us. Unfortunately it&rsquo;s still a pain to interact with some of these environments; specifically long commands with a lot of flags to remember and type each time we want to do something. Traditionally this would be handled by using <code>makefile</code>s and a bunch of <code>.PHONY</code> commands. Instead I&rsquo;ve ome to appreciate another command-runner in <a href="https://github.com/casey/just">just</a>.</p>
+<p><code>just</code> has been great, acting as a really easy shared interface for interacting with your project on the command line. It neatly coordinates common actions and scripts without having to point people at docs all the time. It also supports language specific commands; so if it&rsquo;s easier just to Python script something rather than do a bash one-liner, you can do it.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>command:
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">#!/usr/bin/env python3</span>
+</span></span><span style="display:flex;"><span>    print(<span style="color:#e6db74">&#39;Hello from python!&#39;</span>)
+</span></span></code></pre></div><p>One wishlist item I&rsquo;d want out of <code>just</code>? Support for nested commands, ie <code>just command subcommand</code> to make it neater. You can see my desired use of that in my naming scheme for <code>just</code> commands.</p>
+<p>I built up a <code>just</code> file to handle all of the more complex commands for common tasks across the board for the project. A sample of the <code>just</code> file is below. We start with common python project commands:</p>
+<pre tabindex="0"><code># lint python project code
+lint:
+    flake8 ros_ws/src
+
+isort:
+    isort ros_ws/src
+
+black:
+    black ros_ws/src
+
+fix: isort black lint
+</code></pre><p>Bring in the docker stuff:</p>
+<pre tabindex="0"><code>docker-build:
+    docker build -t project-name .
+
+docker-rm-image:
+    docker image rm -f project-name
+
+docker-halt:
+    docker stop project-name
+
+docker-rebuild: docker-rm-image docker-build
+
+# docker ros2 core
+docker-ros:
+    docker ps | grep project-name &gt;/dev/null || \
+    docker run \
+        -it --rm \
+        --name project-name \
+        --mount type=bind,source=$(realpath .)/ros_ws,target=/ros_ws \
+        --mount type=bind,source=$(realpath .)/.code-server,target=/code-server \
+        --mount type=bind,source=$(realpath .)/envs/.bashrc,target=/root/.bashrc \
+        project-name \
+        bash
+
+# docker bash shell into core ros2 server (if the core is not running, this will be the core)
+docker-bash: docker-ros
+    docker exec -it project-name /bin/bash 
+</code></pre><p>Sharp readers might be wondering what <code>docker ps | grep project-name &gt;/dev/null ||</code> is; specifically, it&rsquo;s checking for the existence of a docker container already running with the given name; if it does not detect it, then the next command is executed. Otherwise, it skips the command. This allows us to run the start command idempotently, allowing us to list it as a prerequisite for other commands such as the <code>docker-bash</code> command.</p>
+<p>There&rsquo;s also one noteworthy addition here - <code>realpath</code>. This is required specifically for Docker on Mac to get absolute paths for volume binding. You can install it on Mac using <a href="https://ports.macports.org/port/realpath/">MacPorts</a>.</p>
+<p>Finally set up our VM:</p>
+<pre tabindex="0"><code>vm-start:
+    vagrant up
+
+vm-stop:
+    vagrant halt
+
+vm-rebuild:
+    vagrant destroy -f
+    vagrant up
+
+vm-bash: vm-start
+    vagrant ssh
+</code></pre><p>Note to get the just file to output all the commands possible as a default, you can do at the top of your <code>just</code> file:</p>
+<pre tabindex="0"><code>default:
+    just --list
+</code></pre><h1 id="python-modules">Python Modules</h1>
+<p>Typically I&rsquo;d run a virtual environment for a given Python project, and then would expect <code>pip install -r requirements.txt</code> or some equivalent to setup all the necessary modules within that virtual environment. We need something similar for our Docker and VM project environments too.</p>
+<p>Added to our <code>justfile</code> for our Docker file:</p>
+<pre tabindex="0"><code>docker-pip-install:
+    docker exec capstone-ros pip3 install -r /home/vagrant/ros_ws/src/requirements.txt
+</code></pre><p>&hellip;and for the VM&hellip;</p>
+<pre tabindex="0"><code>vm-pip-install: vm-start
+    vagrant ssh -c &#34;pip3 install -r /home/vagrant/ros_ws/src/requirements.txt&#34;
+</code></pre><p>This assumes a singular Python environment for all executing ROS2 modules; I can see this becoming an issue in a more complex project where one could encounter conflicting dependency versions.</p>
+<h1 id="vs-code-autosuggest-and-code-servers">VS Code, autosuggest, and code servers</h1>
+<p>Now we enter the nitpicky. I like autosuggest. Sure it&rsquo;s good to know the libraries and frameworks you&rsquo;re working with well enough that you don&rsquo;t need the autosuggest to show you what the attached functions or properties of an object is, but it&rsquo;s still helpful. Hover-over documentation versus having to hunt down the docs is also a nicety I prefer to have.</p>
+<p>The problem with our approach so far is that ROS2 installs its libraries, including its Python libraries, globally and doesn&rsquo;t offer a <code>pip</code> installable version. Thus, we can&rsquo;t have an isolated Python environment easily that allows our IDEs like VS Code to have autosuggest and hover-over documentation. We <em>could</em> run VS Code inside our VM, but then that&rsquo;s an annoying UI hurdle to add, especially if we still primarily want to work on our host machine.</p>
+<p>Well, it turns out VS Code has some fun remote code tunnel features built in; the UI can be separated from the backend, called the <code>code</code> server. Eagle eyed people might have noticed in the VM and containers I downloaded a code server to both:</p>
+<pre tabindex="0"><code>curl -Lk &#39;https://code.visualstudio.com/sha/download?build=stable&amp;os=cli-alpine-x64&#39; --output vscode_cli.tar.gz
+</code></pre><p>&hellip;as designated via this <a href="https://code.visualstudio.com/docs/remote/tunnels">doc</a>.</p>
+<p>The plan - we&rsquo;ll start a <code>code</code> server on the VM or docker container, try to give it some persistence (so a container restart or a VM rebuild won&rsquo;t force us to set it up again), and try to get it to work like our desired local instance.</p>
+<p>For persistence, you can specify where the code server stores its data via the <code>--cli-data-dir</code> flag. I&rsquo;ve set it to a folder in my project called <code>.code-server</code> in the example, and set a placeholder file so git would note it. As long as we specify that folder and sync it to the VM/container, we should have persistence.</p>
+<p>Once you have the code server on the container/VM, you can launch it with</p>
+<pre tabindex="0"><code>code tunnel --name &lt;project-name&gt; --accept-server-license-terms --no-sleep --cli-data-dir &lt;.code-server folder&gt;
+</code></pre><p>&hellip; with the flags being self explanatory. The <code>name</code> flag will allow you to easily access the code server from your Code. On your local/host machine, you can click the bottom left corner (the blue connection symbol) to now access the tunnel, or access the remote tunnel through your command palette.</p>
+<p><img src="/images/ros2-dev-env/code.png" alt="VS Code Remote Tunnel"></p>
+<p>If you&rsquo;ve connected your VS code to GitHub for settings sync, then all of your preferred extensions, config options, and themes will get synced down as soon as you log into the code server. Yes, you&rsquo;ll have to do that even with your host machine already being set up, as the extensions and settings live on the code server and not the IDE application.</p>
+<p>With this we now have local code completion running with our local tooling. Let&rsquo;s use <code>just</code> to make it a bit easier to run:</p>
+<pre tabindex="0"><code># docker vs code environment
+docker-vs-code: docker-ros
+    docker exec -it project-name code tunnel \
+        --name project-name --accept-server-license-terms \
+        --cli-data-dir /code-server --no-sleep
+</code></pre><p>and for VMs:</p>
+<pre tabindex="0"><code>vm-vs-code: vm-start
+    vagrant ssh -c &#34;code tunnel \
+            --name project-name \
+            --accept-server-license-terms \
+            --no-sleep \
+            --cli-data-dir /home/vagrant/.code_server&#34;
+</code></pre><h1 id="all-together">All together</h1>
+<p>I threw all of this into a stand alone repository <a href="https://github.com/hlfshell/ros2-project-template">here</a>, with a complete quick start guide for setting everything up.</p>
+<h1 id="performance-review">Performance Review</h1>
+<p>So how did it handle my first major ROS2 project? I&rsquo;d give it a <strong>C-</strong>. Let&rsquo;s go through the problems I encountered and what I had to do to fix them. And yes, <a href="">that one damned bug</a></p>
+<h2 id="total-graphical-lockup">Total graphical lockup</h2>
+<p>There is a bug I&rsquo;m going to mention here that <a href="https://hachyderm.io/@hlfshell/110900664536684824">has been plaguing me</a>; I&rsquo;ve seen it across both my laptop and my desktop rigs and am hard-pressed to venture a guess on how to solve. If you&rsquo;re running Gazebo, at some point the VM will simply freeze graphically. And I do mean graphically - the virtual screen will never update again, but you can ssh into the box and see that everything is running just fine; all processes will still report and chug along as expected; even stuff interacting with the Gazebo simulation. No programs report frozen, and killing Gazebo or any other intensive programs will not save you. As far as I can tell the only recourse is a complete reboot of the VM.</p>
+<p>It&rsquo;s annoying but I&rsquo;m unsure what&rsquo;s causing it, or if it&rsquo;s only me that suffers it at the moment. I&rsquo;ve experimented with raising memory, tracking resource utilization during it, and several roundabout ways to &ldquo;unfreeze&rdquo; the graphics driver but nothing seems to give way to some understanding. Strangely I never had this reported from any of the other teammates using this tooling, but I suspect most were not using the simulator in the VM.</p>
+<h2 id="switching-between-environments">Switching between environments</h2>
+<p>This was an oversight I didn&rsquo;t encounter until I found myself working in Docker and suddenly wanted to swap over to the VM environment. The usernames and resulting userspaces/ids of who is building and thus own owns the resulting colcon build output is different in each environment; thrice over if you include your own host environment.</p>
+<p>Thus; if you build in one environment, and swap to another, you&rsquo;ll run into either:</p>
+<ul>
+<li>The linked libraries are in different spots as they&rsquo;re based on the absolute path with the username, resulting in nothing working with out a rebuild, which leads to&hellip;</li>
+<li>Building fails because you don&rsquo;t own the built files, requiring you to escalate to remove them and build from scratch anyway.</li>
+</ul>
+<p>In either case, you don&rsquo;t have the seamless simple switching you&rsquo;d like to see jumping between them. Is this an edge case? I&rsquo;m not so sure; my original proposed idea was that the Docker environment would be the target environment for most development wherein the VM could be utilized for only Gazebo/RViz/graphical applications, but maybe that concept was obtuse to start? The initial discovery of this bug <em>did</em> come from one of my teammates trying this.</p>
+<p>I needed a quick fix; to this end, I tried to set the Docker environment to match the <code>vagrant</code> username that vagrant environments use by default, but this doesn&rsquo;t solve the host environment issue. It&rsquo;s also sinfully ugly.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-Dockerfile" data-lang="Dockerfile"><span style="display:flex;"><span><span style="color:#75715e"># To make life easier, we are creating a vagrant user so it</span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"># matches the VM so you can bounce between VM and Docker</span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"># container easily</span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">RUN</span> useradd -m vagrant<span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">RUN</span> usermod -a -G root vagrant<span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">RUN</span> echo <span style="color:#e6db74">&#39;vagrant ALL=(ALL) NOPASSWD: ALL&#39;</span> &gt;&gt; /etc/sudoers<span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">RUN</span> mkdir -p /home/vagrant/ros_ws<span style="color:#960050;background-color:#1e0010">
+</span></span></span></code></pre></div><p>A smarter approach would be to adopt the host machine&rsquo;s username across all environments, but then you still have issues of absolute paths not matching. While I am able to match it here to be in the <code>~/ros_ws</code> home directory, that&rsquo;s not where I would keep the files locally, creating a mistmatch anyway.</p>
+<h2 id="vm-gazebo-was-a-pita-to-use">VM Gazebo was a PITA to use</h2>
+<p>Even with all the acceleration enabled, <em>and</em> ignoring that one damned bug with the freezing, I still had issues utilizing Gazebo; once the environment started getting large and more graphically intense, performance dropped to sub 10 frames a second; not exactly ideal.</p>
+<h1 id="is-this-useable-then">Is this useable then?</h1>
+<p>I think it needs work; I&rsquo;ll try and iterate on the issues over time as I work on additional ROS2 projects. For now, I can say that it certainly sped up development for a number of my teammates, but I utlimately abandoned it once I started working more regularly with the simulator and had to quickly iterate on that. Even <em>with</em> all of the environment woes, several setups were still great; defining the virtual environments in a definable manner led to massive time savings, probably clearing out a lot of headache inducing bugs and cooperative debugging sessions. A lot of the build tooling was still super useful and could be repurposed for the local environment, and kept development moving at a decent pace.</p>
+<p>I&rsquo;m open to suggestions or other tools to try to solve this problem; for now I&rsquo;ll call this a good experiment.</p>
+</section>
+  <footer class="mt-12"><a href="/posts/">← All posts</a></footer>
+</article>
+
+  </main>
+
+  <footer class="opaco mx-auto flex h-[5rem] max-w-3xl items-center px-8 text-[0.9em] opacity-60">
+  <div class="mr-auto">
+    &copy; 2026
+    <a class="link" href="https://www.hlfshell.ai/">Keith Chester</a>
+  </div>
+</footer>
+  
+<div id="dark-mode-toggle-container" class="dark-mode-toggle-desktop">
+  <button
+    id="dark-mode-toggle-btn"
+    aria-label="Toggle dark mode"
+    class="dark-mode-btn"
+  >
+    <svg id="dark-mode-icon-sun" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+    <svg id="dark-mode-icon-moon" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+  </button>
+</div>
+
+
+<button
+  id="dark-mode-toggle-btn-mobile"
+  aria-label="Toggle dark mode"
+  class="dark-mode-btn-mobile"
+  style="display: none;"
+>
+  <svg id="dark-mode-icon-sun-mobile" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="5"></circle>
+    <line x1="12" y1="1" x2="12" y2="3"></line>
+    <line x1="12" y1="21" x2="12" y2="23"></line>
+    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+    <line x1="1" y1="12" x2="3" y2="12"></line>
+    <line x1="21" y1="12" x2="23" y2="12"></line>
+    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+  </svg>
+  <svg id="dark-mode-icon-moon-mobile" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+  </svg>
+</button>
+
+<script src="/dark-mode.min.b568a66b0d7c0efda3c292bc00af70bad247e2bb74ed44de8738b70e2fd14e98.js"></script>
+
+  <script>
+    function updateSelectedImage(src, thumbnail) {
+        const gallery = thumbnail.closest('.post');
+        const selectedImage = gallery.querySelector('.selected-image');
+        if (!selectedImage) return;
+        selectedImage.src = src;
+
+        
+        const thumbnails = gallery.querySelectorAll('.thumbnail-image');
+        thumbnails.forEach(img => img.classList.remove('selected-thumbnail'));
+
+        
+        thumbnail.classList.add('selected-thumbnail');
+    }
+
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.post').forEach(gallery => {
+            const firstThumbnail = gallery.querySelector('.thumbnail-image');
+            if (firstThumbnail) updateSelectedImage(firstThumbnail.src, firstThumbnail);
+        });
+    });
+</script>
+
+</body>
+
+</html>

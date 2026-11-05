@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<html class="not-ready text-base" style="--bg: "
+  lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, shrink-to-fit=no"
+  />
+
+  
+  <title>A Proposal for Research - hlfshell</title>
+
+  <link rel="canonical" href="https://www.hlfshell.ai/posts/proposal-robotic-complex-task-rl-training/" />
+  <meta name="keywords" content="article, ai, robotics, reinforcement learning" />
+
+  
+  <meta name="theme-color" />
+
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  
+  
+  
+  <meta name="description" content="If I had the budget/compute power and time to research anything at the moment, this is what I would try researching. It&rsquo;ll make sense in a bit, I swear.
+
+The Problem
+Training robotic policies to perform complex tasks is incredibly difficult. We have some success with generalist policies and existing reinforcement learning research, but they typically have limits on what they can accomplish.
+The Routing Agent Architecture
+A common pattern right now in robotics is to have a VLA (Vision Language Action Model) consume world state, vision, and some other inputs to generate a set plan, which in turn is utilized to call routing across varous sub systems/agents of the robot. This is very much like my capstone thesis project from back in &lsquo;23." />
+  <meta name="author" content="Keith Chester" />
+  
+
+  
+  
+  
+  
+  
+  
+  
+  <link rel="preload stylesheet" as="style" href="https://www.hlfshell.ai/main.min.49015fcd024b0c5ec1aaa8a12d109cd8687a4d0c8c16e1005838383fadb28608.css" />
+
+  
+  <script
+    defer
+    src="https://www.hlfshell.ai/highlight.min.js"
+    onload="document.querySelectorAll('pre code:not([data-lang])').forEach((block) => hljs.highlightElement(block));"
+  ></script>
+  
+
+  
+  
+  
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/images/avatar.png" />
+  
+  
+
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/github.svg" />
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/rss.svg" />
+  
+  
+
+  
+  
+  <link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/katex.min.css"
+  integrity="sha384-lPx0C4zIUZLpveABMwOFcFeGZwsvKBJfhJ85FN1PYOV7xApBcFMhcAEMVKF8loOI"
+  crossorigin="anonymous"
+/>
+<script
+  defer
+  src="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/katex.min.js"
+  integrity="sha384-19KE2cFb3U+RUWmyhBz7aLOGDG8WrRC6hE3oY/HTZZlAAVWYTdmvLC//+TIV3zUx"
+  crossorigin="anonymous"
+></script>
+<script
+  defer
+  src="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/contrib/auto-render.min.js"
+  integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz"
+  crossorigin="anonymous"
+  onload="renderMathInElement(document.body);"
+></script>
+
+  
+  
+  
+
+  
+  <link rel="icon" href="https://www.hlfshell.ai/favicon.ico" />
+  <link rel="apple-touch-icon" href="https://www.hlfshell.ai/apple-touch-icon.png" />
+
+  
+  <meta name="generator" content="Hugo 0.166.0">
+
+  
+  
+
+  
+  
+  
+  
+  
+  <meta property="og:url" content="https://www.hlfshell.ai/posts/proposal-robotic-complex-task-rl-training/">
+	<meta property="og:site_name" content="hlfshell">
+	<meta property="og:title" content="A Proposal for Research">
+	<meta property="og:description" content="If I had the budget/compute power and time to research anything at the moment, this is what I would try researching. It’ll make sense in a bit, I swear.
+The Problem Training robotic policies to perform complex tasks is incredibly difficult. We have some success with generalist policies and existing reinforcement learning research, but they typically have limits on what they can accomplish.
+The Routing Agent Architecture A common pattern right now in robotics is to have a VLA (Vision Language Action Model) consume world state, vision, and some other inputs to generate a set plan, which in turn is utilized to call routing across varous sub systems/agents of the robot. This is very much like my capstone thesis project from back in ‘23.">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2025-07-13T14:43:01-07:00">
+		<meta property="article:modified_time" content="2025-07-13T14:43:01-07:00">
+		<meta property="article:tag" content="Articles">
+		<meta property="article:tag" content="Ai">
+		<meta property="article:tag" content="Robotics">
+		<meta property="article:tag" content="Reinforcement Learning">
+
+  
+  
+	<meta itemprop="name" content="A Proposal for Research">
+	<meta itemprop="description" content="If I had the budget/compute power and time to research anything at the moment, this is what I would try researching. It’ll make sense in a bit, I swear.
+The Problem Training robotic policies to perform complex tasks is incredibly difficult. We have some success with generalist policies and existing reinforcement learning research, but they typically have limits on what they can accomplish.
+The Routing Agent Architecture A common pattern right now in robotics is to have a VLA (Vision Language Action Model) consume world state, vision, and some other inputs to generate a set plan, which in turn is utilized to call routing across varous sub systems/agents of the robot. This is very much like my capstone thesis project from back in ‘23.">
+	<meta itemprop="datePublished" content="2025-07-13T14:43:01-07:00">
+	<meta itemprop="dateModified" content="2025-07-13T14:43:01-07:00">
+	<meta itemprop="wordCount" content="1449">
+	<meta itemprop="keywords" content="Articles,Ai,Robotics,Reinforcement Learning">
+  
+  
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="A Proposal for Research">
+	<meta name="twitter:description" content="If I had the budget/compute power and time to research anything at the moment, this is what I would try researching. It’ll make sense in a bit, I swear.
+The Problem Training robotic policies to perform complex tasks is incredibly difficult. We have some success with generalist policies and existing reinforcement learning research, but they typically have limits on what they can accomplish.
+The Routing Agent Architecture A common pattern right now in robotics is to have a VLA (Vision Language Action Model) consume world state, vision, and some other inputs to generate a set plan, which in turn is utilized to call routing across varous sub systems/agents of the robot. This is very much like my capstone thesis project from back in ‘23.">
+
+  
+  
+</head>
+
+
+<body class="text-black duration-200 ease-out dark:text-white">
+  <header class="mx-auto flex h-[5rem] max-w-5xl px-8 lg:justify-center">
+    <div class="relative z-50 mr-auto flex items-center">
+        <a class="-translate-x-[1px] -translate-y-[1px] text-2xl font-semibold" href="https://www.hlfshell.ai/">
+      <div class="text-center font-medium flex items-center justify-center" style="gap: 1.2rem;">
+                hlfshell
+        <img src="/images/avatar.png" alt="Keith Chester" class="rounded-full" style="display: inline; width:30px">
+            </div>
+        </a>
+    </div>
+
+    <button class="btn-menu relative z-50 -mr-8 flex h-[5rem] w-[5rem] shrink-0 cursor-pointer flex-col items-center justify-center gap-2.5 lg:hidden"
+        type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation"></button>
+
+    
+    <script>
+        
+        const htmlClass = document.documentElement.classList;
+        setTimeout(() => {
+            htmlClass.remove('not-ready');
+        }, 10);
+
+        
+        const btnMenu = document.querySelector('.btn-menu');
+        btnMenu.addEventListener('click', () => {
+            btnMenu.setAttribute('aria-expanded', htmlClass.toggle('open'));
+        });
+    </script>
+
+    <div id="site-navigation"
+        class="nav-wrapper fixed inset-x-0 top-full z-40 flex h-full select-none flex-col justify-center pb-16 duration-200 dark:bg-black lg:static lg:h-auto lg:flex-row lg:!bg-transparent lg:pb-0 lg:transition-none">
+        <div id="nav-bg" class="container mx-auto px-4">
+            <div id="nav-links" class="flex flex-col lg:flex-row justify-center items-center w-full">
+                <nav class="lg:flex lg:flex-row lg:items-center lg:space-x-6 w-full justify-center"
+                    style="padding-right: 15px;">
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal" href="/posts/">Posts</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal" href="/articles/">Articles</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal"
+                        href="/projects">Projects</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal"
+                        href="/talks">Talks</a>
+                </nav>
+            </div>
+
+            
+            <nav class="mt-12 flex justify-center space-x-10 lg:mt-0 lg:items-center lg:space-x-6">
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/email.png)" href="mailto:keith@hlfshell.ai" aria-label="Email">
+                </a>
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/discord.png)" href="https://discord.com/users/164461831182614528" aria-label="Discord">
+                </a>
+                
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/github.svg)"
+                    href="https://github.com/hlfshell"
+                    target="_blank" rel="me">
+                    github
+                </a>
+                
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/rss.svg)"
+                    href="https://www.hlfshell.ai/index.xml"
+                    target="_blank" rel="alternate">
+                    rss
+                </a>
+                
+            </nav>
+            
+        </div>
+    </div>
+</header>
+
+
+  <main
+    class="site-main prose prose-neutral relative mx-auto min-h-[calc(100%-10rem)] max-w-3xl px-8 pb-24 pt-16 dark:prose-invert">
+    
+<article class="post post-detail" data-post-url="/posts/proposal-robotic-complex-task-rl-training/" data-article="true">
+  <header class="mb-10">
+    <a class="article-label" href="/articles/">Article</a>
+    
+    <h1 class="my-0! pb-2.5">A Proposal for Research</h1>
+    <p class="text-sm opacity-60"><time datetime="2025-07-13T14:43:01-07:00">Jul 13, 2025</time> · Keith Chester</p>
+    
+<nav class="post-keywords not-prose" aria-label="Post keywords">
+  <a href="/tags/ai/" rel="tag">ai</a><a href="/tags/robotics/" rel="tag">robotics</a><a href="/tags/reinforcement-learning/" rel="tag">reinforcement learning</a>
+</nav>
+
+
+  </header>
+  
+
+
+
+
+
+
+
+
+
+  <section class="post-content"><p>If I had the budget/compute power and time to research anything at the moment, this is what I would try researching. It&rsquo;ll make sense in a bit, I swear.</p>
+<p><img src="/images/proposal-robotic-complex-tasks-rl-training/proposal.png" alt="Proposal"></p>
+<h1 id="the-problem">The Problem</h1>
+<p>Training robotic policies to perform complex tasks is incredibly difficult. We have some success with generalist policies and existing reinforcement learning research, but they typically have limits on what they can accomplish.</p>
+<h2 id="the-routing-agent-architecture">The Routing Agent Architecture</h2>
+<p>A common pattern right now in robotics is to have a VLA (Vision Language Action Model) consume world state, vision, and some other inputs to generate a set plan, which in turn is utilized to call routing across varous sub systems/agents of the robot. This is very much like my <a href="/posts/llm-task-planner/">capstone thesis project</a> from back in &lsquo;23.</p>
+<p>These subsystems then are a combination of typical hard coded robotic actions, good old-fashioned standard control systems, and some individual task-focused RL agents. For instance, if we were to ask an armed robot to get me a snack (say, a clementine) in the kitchen, the robot would:</p>
+<ol>
+<li>
+<p>Load current world state data/context with current vision, deciding on a plan of action</p>
+<ul>
+<li>Plans <em>might</em> be generated in parallel, again like <a href="/posts/llm-task-planner/">my capstone thesis</a>, or checked against affordance functions, like <a href="/posts/llms-and-robotics-papers-2023/#saycan">SayCan</a> or some other judge method to select the best course of action.</li>
+</ul>
+</li>
+<li>
+<p>This plan is typically executed in series, calling internal functions as a agentic system would call tools. For our example, the first action would likely be navigating to the table where the robot knows where the orange is (let&rsquo;s just assume it does, for simplicity). This would be the VLA referring to the location in its memory in some manner, and then the navigation task would determine some real world coordinates associated with it, and navigate the robot to that location via some typical SLAM system.</p>
+</li>
+<li>
+<p>Once there, the VLA may check for the presence of the orange, but to do the actual grabbing, the VLA calls an appropriate submodel trained for that style of task, sometimes hyper specific. This can be a designed program, mixing vision models with hard coded control systems and instructions, or a full on reinforcement learning agent. The RL agent is, itself, a separately trained model. (Note - <a href="https://arxiv.org/abs/2106.01345">decision transformers</a> [<a href="/talks/#decision-transformers">my slides on the topic</a>] or other behavioral cloning-esque methods) could be utilized instead of RL.</p>
+</li>
+<li>
+<p>And then navigate back to the user waiting or their treat.</p>
+</li>
+</ol>
+<p>This may seem like robots are essentially a set of multiple agents working together across microservices, and, well, yeah - that&rsquo;s exactly how modern robotics generally works. While I do think that&rsquo;s the best way to build out these incredibly complicated self-contained systems, I do so with only the experience of more complex builds always reaching for ROS. It&rsquo;s a classic case of <a href="/posts/conways-corollary/">Conway&rsquo;s Law</a>, wherein the structure of the system is a reflection of the organization that built it. Since most robotics sofware packages are built by academics, whom in turn want to focus entirely on their focus or specialization within the vast field of robotics, no one wants to have to rebuild the navigation system and Kalman Filters for the umpteenth time. The result - lots of subsystemss that plug into one another in a manner that allows you to easily swap out any component for any other, sometimes with only a small translation layer between the two.</p>
+<p>This approach does work, surprisingly well even despite the sheer level of complexity, for many types of applications. But there&rsquo;s a reason you don&rsquo;t see individual robots doing complicated and dangerous and expensive tasks - they don&rsquo;t work reliably enough. Even specialized robotic builds - ones wherein the robot is specically built and programmed to complete a singular task - can be enormously complicated and requires significant engineering experience to make robust enough to be worth the substantial investment. You can&rsquo;t scale this to work in many environments for many different tasks.</p>
+<h2 id="general-robot-reporting-for-duty">General Robot, reporting for duty</h2>
+<p>To combat this, we have <em><strong>generalist policies</strong></em>, which are exactly what they sound like. Attempts at building robot models that can individually perform all needed computation for deciding how to solve a task and handle it. You can see research in this manner across</p>
+<ul>
+<li>
+<p><a href="https://arxiv.org/pdf/2212.06817">RT-1</a></p>
+</li>
+<li>
+<p><a href="https://arxiv.org/abs/2307.15818">RT-2</a> | [<a href="/posts/llms-and-robotics-papers-2023/#rt2">post</a>]</p>
+</li>
+<li>
+<p><a href="https://arxiv.org/pdf/2205.06175">Gato</a></p>
+</li>
+<li>
+<p><a href="https://diffusion-policy.cs.columbia.edu/">Diffusion Policy</a></p>
+</li>
+</ul>
+<p>Note that these are often called visuomotor or sensoriomotor models, as the model is outputting some value that maps directly to motor control in some manner.</p>
+<p>These models tend to be gigantic, and training them is difficult. They struggle with long horizon or multi-step tasks, with some recent research attempting to combat this by breaking it into subtasks.</p>
+<h3 id="an-aside">An aside</h3>
+<p>I was going to write more about that research, then maybe a bit more about current generalist policies successes and shortcomings, but frankly that immediately looked like a rabbit hole that I want to dive down into. That would, of course, completely detract from the point of this post, so I am going to just throw up my hands and reserve the joys of that deep research on future me. It <em>has</em> been awhile since I talked about <a href="/posts/llms-and-robotics-papers-2023/">the latest robotics AI papers</a>.</p>
+<p>This also underlines one of my caveats for this post - I am not as well read on the current state of the art as I&rsquo;d like, but more importantly I&rsquo;m not claiming that the idea I am proposing is necessarily original. I am simply unaware of anyone else proposing this particular combination of recent innovations.</p>
+<h1 id="my-proposal">My Proposal</h1>
+<p>So what&rsquo;s the idea I&rsquo;m excited about and proposing about how to create better long horizon generalist policies? This:</p>
+<p><img src="/images/proposal-robotic-complex-tasks-rl-training/proposal.png" alt="Proposal"></p>
+<p>Now, step by step:</p>
+<ol>
+<li>The task is fed into the Task Breakdown with the observable state - what the robot could realistically observe.</li>
+<li>A model generates a plan of action. This <em>could</em> be a multi step process, but for now we&rsquo;ll just assume it&rsquo;s a one-shot operation. The output is a series of sub tasks.</li>
+</ol>
+<p>At this point, we&rsquo;ll follow the <span style="color: green">green</span> path - we&rsquo;ll come back to the <span style="color: red">red</span> path.</p>
+<ol start="3">
+<li>
+<p>The subtasks are fed, in order, to the policy π, which is our target trained model.</p>
+</li>
+<li>
+<p>The policy π produces a set of actions which affects the state. We then&hellip;</p>
+</li>
+<li>
+<p>Observe the new state so that policy π can generate more actions until&hellip;</p>
+</li>
+<li>
+<p>We hit a terminal state for the subtask. When this occurs, the episode&rsquo;s trajectory is appended to the full task&rsquo;s trajectory. We are also optionally collecting additional hidden data from the simulation (if it&rsquo;s available). Aspects of the world state the robot could not necessarily observe at inference but might be useful for judging and adjusting the model in training.</p>
+</li>
+<li>
+<p>Once we have hit a task-level terminal state, we feed the total trajectory (with a note of what subdivisions exist for subtasks) into our learning policy.</p>
+</li>
+</ol>
+<p>Let&rsquo;s jump back to our <span style="color: red">red</span> path for a moment.</p>
+<ol start="3">
+<li>
+<p>The subtasks are sent over to our GRM. What&rsquo;s that?</p>
+</li>
+<li>
+<p>The GRM (Generative Reward Model) is an idea ripped from DeepSeek - I write and speak about it in depth <a href="/posts/deepseek-grm-spct/">here</a>. It&rsquo;s a model specifically designed to create a set of criterion to judge a goal, and then used to judge and justify that goal. We&rsquo;re using it here to create a set of criterion for the movements and actions of the robot given the state. We use it here to create a set of &ldquo;expected movements&rdquo; and other criterion for each sub task, as well as the total combined task.</p>
+</li>
+</ol>
+<p>Our paths combined, let&rsquo;s continue:</p>
+<ol start="8">
+<li>
+<p>This is where the idea hits a big question mark - are we even close to this level of visual reasoning? Using the generated criterion as a backdrop, we use a visual reasoning model to determine what the robot is doing throughout the trajectories. This is then fed into a judge model to determine how closely the robot is following the defined criterion from the GRM.</p>
+</li>
+<li>
+<p>We calculate the reward, noting subtask per turn rewards and overall task reward, per the methodology I just <a href="/posts/multi-turn-credit-assignment/">wrote and spoke about</a>.</p>
+</li>
+<li>
+<p>Given our reward, we then utilize a training algorithm (PPO? Some other variant?) to update the policy π, which is&hellip;</p>
+</li>
+<li>
+<p>Then utilized to go through the whole process again.</p>
+</li>
+</ol>
+<h1 id="next-steps">Next Steps</h1>
+<p>There is no next steps, at least not for me. I don&rsquo;t have the time or funds to pursue it at this juncture, but the idea kept itching at the back of my mind. I needed to write it down, express it aloud to scratch at that mental nagging.</p>
+<p>Maybe one day I&rsquo;ll be able ot try sometihng along these lines, or maybe it&rsquo;ll inspire someone else. Or I&rsquo;ll realize in the future this was a naive idea and laugh. But at least the idea is out there now.</p>
+</section>
+  <footer class="mt-12"><a href="/posts/">← All posts</a></footer>
+</article>
+
+  </main>
+
+  <footer class="opaco mx-auto flex h-[5rem] max-w-3xl items-center px-8 text-[0.9em] opacity-60">
+  <div class="mr-auto">
+    &copy; 2026
+    <a class="link" href="https://www.hlfshell.ai/">Keith Chester</a>
+  </div>
+</footer>
+  
+<div id="dark-mode-toggle-container" class="dark-mode-toggle-desktop">
+  <button
+    id="dark-mode-toggle-btn"
+    aria-label="Toggle dark mode"
+    class="dark-mode-btn"
+  >
+    <svg id="dark-mode-icon-sun" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+    <svg id="dark-mode-icon-moon" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+  </button>
+</div>
+
+
+<button
+  id="dark-mode-toggle-btn-mobile"
+  aria-label="Toggle dark mode"
+  class="dark-mode-btn-mobile"
+  style="display: none;"
+>
+  <svg id="dark-mode-icon-sun-mobile" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="5"></circle>
+    <line x1="12" y1="1" x2="12" y2="3"></line>
+    <line x1="12" y1="21" x2="12" y2="23"></line>
+    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+    <line x1="1" y1="12" x2="3" y2="12"></line>
+    <line x1="21" y1="12" x2="23" y2="12"></line>
+    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+  </svg>
+  <svg id="dark-mode-icon-moon-mobile" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+  </svg>
+</button>
+
+<script src="/dark-mode.min.b568a66b0d7c0efda3c292bc00af70bad247e2bb74ed44de8738b70e2fd14e98.js"></script>
+
+  <script>
+    function updateSelectedImage(src, thumbnail) {
+        const gallery = thumbnail.closest('.post');
+        const selectedImage = gallery.querySelector('.selected-image');
+        if (!selectedImage) return;
+        selectedImage.src = src;
+
+        
+        const thumbnails = gallery.querySelectorAll('.thumbnail-image');
+        thumbnails.forEach(img => img.classList.remove('selected-thumbnail'));
+
+        
+        thumbnail.classList.add('selected-thumbnail');
+    }
+
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.post').forEach(gallery => {
+            const firstThumbnail = gallery.querySelector('.thumbnail-image');
+            if (firstThumbnail) updateSelectedImage(firstThumbnail.src, firstThumbnail);
+        });
+    });
+</script>
+
+</body>
+
+</html>

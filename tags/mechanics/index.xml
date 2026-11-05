@@ -1,0 +1,897 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>hlfshell</title>
+    <link>https://www.hlfshell.ai/</link>
+    <description>Posts from Keith Chester on AI, robotics, and software development</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-US</language>
+    <managingEditor>keith@hlfshell.ai (Keith Chester)</managingEditor>
+    
+    <lastBuildDate>Sun, 18 Oct 2026 21:03:17 -0700</lastBuildDate>
+    <atom:link href="https://www.hlfshell.ai/tags/mechanics/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>Awesome engineering - a one motor drone</title>
+      <link>https://www.hlfshell.ai/posts/one-motor-drone/</link>
+      <pubDate>Sun, 18 Oct 2026 21:03:17 -0700</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/posts/one-motor-drone/</guid>
+      <description>&amp;lt;p&amp;gt;Every now and then you come across some incredible engineering that you just have to share.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;This is one of those videos. Strap in and enjoy.&amp;lt;/p&amp;gt;</description>
+      <category>robotics</category><category>engineering</category><category>drones</category>
+      <content:encoded><![CDATA[<p>Every now and then you come across some incredible engineering that you just have to share.</p>
+<p>This is one of those videos. Strap in and enjoy.</p>
+]]></content:encoded>
+      
+    </item>
+    
+    <item>
+      <title>scaffold &#43; toolbox: local environments as Go services</title>
+      <link>https://www.hlfshell.ai/posts/scaffold-and-toolbox/</link>
+      <pubDate>Sat, 10 Oct 2026 09:37:14 -0700</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/posts/scaffold-and-toolbox/</guid>
+      <description>&amp;lt;p style=&amp;#34;text-align: center;&amp;#34;&amp;gt;
+  &amp;lt;a href=&amp;#34;https://github.com/hlfshell/scaffold&amp;#34;&amp;gt;
+    &amp;lt;img src=&amp;#34;/images/scaffold/scaffold.png&amp;#34; alt=&amp;#34;Scaffold logo&amp;#34; width=&amp;#34;280&amp;#34; style=&amp;#34;display: block; width: 280px; max-width: 100%; height: auto; margin: 0 auto;&amp;#34;&amp;gt;
+  &amp;lt;/a&amp;gt;
+&amp;lt;/p&amp;gt;
+
+&amp;lt;p&amp;gt;About a year ago &amp;lt;a href=&amp;#34;/posts/docker-harness-modular-databases/&amp;#34;&amp;gt;I updated docker-harness&amp;lt;/a&amp;gt;, a tool I&amp;amp;rsquo;ve used in several of my golang projects in order to generate realistic integration tests by making it easy to create complex environmental stacks locally. The idea was simple - at some point you &amp;lt;em&amp;gt;have&amp;lt;/em&amp;gt; to test the SQL you write against a real database. Or the network call against the real service. If you can self host it easily in a reusable wrapper, why not?&amp;lt;/p&amp;gt;</description>
+      <category>golang</category><category>docker</category>
+      <content:encoded><![CDATA[<p>
+  <a href="https://github.com/hlfshell/scaffold">
+    <img src="https://www.hlfshell.ai/images/scaffold/scaffold.png" alt="Scaffold logo" width="280">
+  </a>
+</p>
+
+<p>About a year ago <a href="https://www.hlfshell.ai/posts/docker-harness-modular-databases/">I updated docker-harness</a>, a tool I&rsquo;ve used in several of my golang projects in order to generate realistic integration tests by making it easy to create complex environmental stacks locally. The idea was simple - at some point you <em>have</em> to test the SQL you write against a real database. Or the network call against the real service. If you can self host it easily in a reusable wrapper, why not?</p>
+<p>After updating it, I realized that maybe I could take it from a test-focused library to a generic environmental one, where I dive deeper on the unique idea I kind of played with in <a href="https://github.com/hlfshell/docker-harness">docker-harness</a>. Maybe it could be a useful enough tool that local clones of environments could be quickly deployable?</p>
+<p>So I started playing with the idea, extending the idea of a set of stacks that are modular and composable; a common theme across my work apparently. The result is <a href="https://github.com/hlfshell/scaffold">scaffold</a> - a Go library for composing environments and stacks out of smaller pieces / services. A service has a small lifecycle: create it, clean it up, and read its logs. A stack groups those services into an environment an application or developer tool can manage. I&rsquo;ve been using it to emulate a super complicated distributed microservice platform with lots of disparate pieces to unlock easy local development for my coworkers.</p>
+<p><a href="https://github.com/hlfshell/scaffold-toolbox">scaffold-toolbox</a> was created as an addendum, supplying premade stacks to build from. Each toolbox entry is its own Go module. View it as a LEGO set to start building your quick launch envs.</p>
+]]></content:encoded>
+      
+    </item>
+    
+    <item>
+      <title>sandboxed</title>
+      <link>https://www.hlfshell.ai/posts/sandboxed-encrypted-filesystem/</link>
+      <pubDate>Sat, 03 Oct 2026 16:02:00 -0700</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/posts/sandboxed-encrypted-filesystem/</guid>
+      <description>&amp;lt;img src=&amp;#34;/images/sandboxed/sandboxed.png&amp;#34; alt=&amp;#34;sandboxed logo&amp;#34; width=&amp;#34;300&amp;#34; style=&amp;#34;display: block; max-width: 100%; height: auto; margin-inline: auto;&amp;#34;&amp;gt;
+
+&amp;lt;p&amp;gt;The most common theme in most of my golang libraries is - &amp;amp;ldquo;I needed it for another larger project&amp;amp;rdquo;. Queue a side quest and boom, new library. &amp;lt;a href=&amp;#34;https://github.com/hlfshell/sandboxed&amp;#34;&amp;gt;sandboxed&amp;lt;/a&amp;gt; is no different.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;&amp;lt;a href=&amp;#34;https://github.com/hlfshell/sandboxed&amp;#34;&amp;gt;sandboxed&amp;lt;/a&amp;gt; is a Go virtual filesystem for storing untrusted data as encrypted chunks. The original project driving the &amp;lt;em&amp;gt;need&amp;lt;/em&amp;gt; for this is still too early; I&amp;amp;rsquo;ll talk more about it when I have something substantial to share. I wanted the ability to download arbitrary binary data and protect the system from it.&amp;lt;/p&amp;gt;</description>
+      <category>golang</category><category>storage</category><category>encryption</category>
+      <content:encoded><![CDATA[
+<img src="https://www.hlfshell.ai/images/sandboxed/sandboxed.png" alt="sandboxed logo" width="300">
+
+<p>The most common theme in most of my golang libraries is - &ldquo;I needed it for another larger project&rdquo;. Queue a side quest and boom, new library. <a href="https://github.com/hlfshell/sandboxed">sandboxed</a> is no different.</p>
+<p><a href="https://github.com/hlfshell/sandboxed">sandboxed</a> is a Go virtual filesystem for storing untrusted data as encrypted chunks. The original project driving the <em>need</em> for this is still too early; I&rsquo;ll talk more about it when I have something substantial to share. I wanted the ability to download arbitrary binary data and protect the system from it.</p>
+<p>This might make a few of you go <em>&ldquo;why the hell would you want to do that?&rdquo;</em>; well, wait for the other project. Others might point out that a virtual machine would be a great way to isolate the payload. No argument here. I have my reasons for wanting to avoid virtualization here.</p>
+<p>So what does <a href="https://github.com/hlfshell/sandboxed">sandboxed</a> do? It presents an <code>fs</code> interface for use in golang where a manifest file tracks individual files within the &ldquo;file system&rdquo;. Every file is streamed through a per file encryption buffer when writing data to disk. The encryption is less about security of data exfiltration and more about unpredictable scrambling of potentially malicious payloads.</p>
+<p>You are still susceptible to malicious payloads at time of reading (or, and please don&rsquo;t do this, execution) but that can be handled with care towards what you&rsquo;re handling at any point.</p>
+<p><a href="https://github.com/hlfshell/sandboxed">sandboxed</a> is mostly about protecting the host system from at-rest data triggering exploits from scanning / read attacks.</p>
+]]></content:encoded>
+      
+    </item>
+    
+    <item>
+      <title>On AI Usage and Work Attribution</title>
+      <link>https://www.hlfshell.ai/posts/ai-and-my-projects/</link>
+      <pubDate>Sat, 03 Oct 2026 09:00:00 -0700</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/posts/ai-and-my-projects/</guid>
+      <description>&amp;lt;p&amp;gt;I&amp;amp;rsquo;ve been making things for a long time. While the destination was always fantastic - little is as catharic as making something truly novel &amp;lt;em&amp;gt;exist&amp;lt;/em&amp;gt; - the journey is oft as important. My skills and experience that have powered my career and defined my character are hard earned through chasing that creator high.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;AI threatens that. I do not harbor the (frankly, justified) zealous hatred that many artists voice; nor do I adhere to their boycotting of the tools. I am not an AI maximalist tech bro, though. I also can&amp;amp;rsquo;t deny that the act of creating that so thoroughly defined a significant chunk of &amp;lt;em&amp;gt;me&amp;lt;/em&amp;gt; has been cheapened.&amp;lt;/p&amp;gt;</description>
+      <category>ai</category><category>software development</category>
+      
+    </item>
+    
+    <item>
+      <title>I am unreasonably excited about Taalas</title>
+      <link>https://www.hlfshell.ai/posts/taalas-model-specific-ai-chips/</link>
+      <pubDate>Tue, 07 Apr 2026 09:32:18 +0000</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000038/</guid>
+      <description>&amp;lt;p&amp;gt;I find myself unreasonably excited for the work that Taalas is doing. They&amp;amp;rsquo;re turning open weight models directly into ASICs (application specific integrated circuits) so that the chip essentially acts as the model - and only as the model. You get raw transistor switching speed within the model. Not only does this result in incredibly fast computation (~15k tokens a second for llama 8b!) but you are doing so at ridiculously low power consumption and efficiency.&amp;lt;/p&amp;gt;</description>
+      <category>ai</category><category>hardware</category>
+      <content:encoded><![CDATA[<p>I find myself unreasonably excited for the work that Taalas is doing. They&rsquo;re turning open weight models directly into ASICs (application specific integrated circuits) so that the chip essentially acts as the model - and only as the model. You get raw transistor switching speed within the model. Not only does this result in incredibly fast computation (~15k tokens a second for llama 8b!) but you are doing so at ridiculously low power consumption and efficiency.</p>
+<p>I&rsquo;ve heard some rumors that are tempting and I hope are true. First - a Qwen 27B model is in the works; this is a great model that can do a lot of the simpler tasks you&rsquo;d want from local AI, and can even do a bit of coding well. Importantly it&rsquo;s a very strong tool calling agent, so it could very easily hand off tasks to additional AIs when needing capable compute. Supposedly cost to produce the board is ~$400 (again - unstantiated rumors here) which would mean an attractive $800 price tag.</p>
+<p>If we start to look at large models - 70b and 120b open models - being translated to this style of chip, we could be looking at an explosion of local AI that completely changes the costs (both monetary and power consumption) of AI application. But&hellip;</p>
+<p>I truly don&rsquo;t expect that they will ever make it to selling consumer boards; I fully expect them to either find themselves gobbled up by NVIDIA to secure potential competition, or for someone like Google/Samsung/Apple to buy them to build out the equivalent for phones.</p>
+]]></content:encoded>
+      
+    </item>
+    
+    <item>
+      <title>Firecracker &#43; poprocks (DEVx)</title>
+      <link>https://www.hlfshell.ai/posts/firecracker-poprocks-devx-talk/</link>
+      <pubDate>Tue, 24 Mar 2026 11:40:13 -0700</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000037/</guid>
+      <description>&amp;lt;p&amp;gt;I just gave a talk at &amp;lt;a href=&amp;#34;https://devx.network&amp;#34;&amp;gt;DEVx&amp;lt;/a&amp;gt; giving a very early alpha preview of &amp;lt;a href=&amp;#34;https://github.com/hlfshell/poprocks&amp;#34;&amp;gt;poprocks&amp;lt;/a&amp;gt;, a module providing simple golang primitives for building and working with Firecracker microvms. While it can be used serverside, I talk about utilizing it instead as a client side solution for isolated, malicious actor &amp;amp;ldquo;safe&amp;amp;rdquo; execution environments - especially for AI agents.&amp;lt;/p&amp;gt;</description>
+      <category>ai</category><category>devx</category><category>talks</category>
+      <content:encoded><![CDATA[<p>I just gave a talk at <a href="https://devx.network">DEVx</a> giving a very early alpha preview of <a href="https://github.com/hlfshell/poprocks">poprocks</a>, a module providing simple golang primitives for building and working with Firecracker microvms. While it can be used serverside, I talk about utilizing it instead as a client side solution for isolated, malicious actor &ldquo;safe&rdquo; execution environments - especially for AI agents.</p>
+]]></content:encoded>
+      
+    </item>
+    
+    <item>
+      <title>What comes after the token discount bubble pops?</title>
+      <link>https://www.hlfshell.ai/posts/coding-agent-token-discounts/</link>
+      <pubDate>Tue, 17 Mar 2026 12:14:27 -0800</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000036/</guid>
+      <description>&amp;lt;p&amp;gt;Coding agents are amazing - sure. I&amp;amp;rsquo;m a fan and heavy user of them too, especially CLI agents. &amp;lt;strong&amp;gt;BUT&amp;lt;/strong&amp;gt; - the existing coding subscriptions &amp;lt;em&amp;gt;heavily&amp;lt;/em&amp;gt; discount token usage, to the point that most users are unaware of just how many tokens they are actually burning at any given moment to run their agents. This blissful ignorance is perfectly fine as long as the discounsts continue; the pain of running the agents aren&amp;amp;rsquo;t being felt by the end user.&amp;lt;/p&amp;gt;</description>
+      <category>ai</category><category>coding agents</category>
+      <content:encoded><![CDATA[<p>Coding agents are amazing - sure. I&rsquo;m a fan and heavy user of them too, especially CLI agents. <strong>BUT</strong> - the existing coding subscriptions <em>heavily</em> discount token usage, to the point that most users are unaware of just how many tokens they are actually burning at any given moment to run their agents. This blissful ignorance is perfectly fine as long as the discounsts continue; the pain of running the agents aren&rsquo;t being felt by the end user.</p>
+<p>Why are they so heavily discounted? There&rsquo;s a race to secure funding and users by the big AI model providers, resulting in heavily (prohibitively and unsustainably) discounted tokens to try and build a user base with dependence on them as a provider. Either users will have no choice but to deal with price hikes, or one of these providers will be the &ldquo;last man standing&rdquo; and finally make good on their untenable investor promises.</p>
+<p>When the AI economic bubble pops for these providers (which, barring any major discovery in terms of hardware / model architecture, <em>will</em> happen), we&rsquo;re likely going to see a large increase in token pricing. The next step? I see three possible outcomes.</p>
+<p><strong>1</strong> - Tooling favors mixed model approaches, where specially tuned agents appropriately route to different model sizes of varying costs based on user preferences for costs and task categorization. We don&rsquo;t need Claude Opus to center a div, but we do need it for a very complex architectural change. It wouldn&rsquo;t surprise me that, for internal cost saving, this approach is implemented by the providers themselves as a singular packaged model endpoint or incorporated into the tooling.</p>
+<p><strong>2</strong> - We see a sharp rise of business-focused large scale token pricing packages, similar to how we see reserved instance pricing in cloud infrastructure. Buying a years worth of tokens up front based on projected dev usage nets businesses discounts. This doesn&rsquo;t bode great for model providers though - it creates a larger scale race to the bottom.</p>
+<p><strong>3</strong> - Developers and product builders start buying the best possible pro-sumer hardware for headless agent machines (current day equivalent at time of posting would be something like an <a href="https://forum.level1techs.com/t/strix-halo-ryzen-ai-max-395-llm-benchmark-results/233796?utm_source=chatgpt.com">AMD Strix Halo Processor</a>, like the <a href="https://frame.work/desktop">Framework Desktop</a> (<a href="https://community.frame.work/t/amd-strix-halo-ryzen-ai-max-395-gpu-llm-performance-tests/72521?utm_source=chatgpt.com">which can run heavily quantized 70B models</a>) ) to run smaller models that can do MOST work, but can call out or pass over to a more expensive model as need be. A kind of local model play on # 1.</p>
+<p>I&rsquo;m personally hoping for some mixture of 3 and 2. I would love to be able to run models locally, but understand that the hardware scale is a <em>long</em> way out from becoming cheaper or consumer grade. Being able to reserve token pricing in bulk to hand off on &ldquo;capable enough&rdquo; models to occasionally &ldquo;upscale&rdquo; is likely key.</p>
+<p>Plus I just prefer local, user owned compute.</p>
+]]></content:encoded>
+      
+    </item>
+    
+    <item>
+      <title>ARC-AGI-3 beta is live!</title>
+      <link>https://www.hlfshell.ai/posts/arc-agi-3-beta/</link>
+      <pubDate>Thu, 29 Jan 2026 10:00:00 -0800</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000035/</guid>
+      <description>&amp;lt;p&amp;gt;For the past few months I&amp;amp;rsquo;ve been working for the &amp;lt;a href=&amp;#34;https://arcprize.org&amp;#34;&amp;gt;ARC Prize&amp;lt;/a&amp;gt; - a non profit organization built around the idea of an &amp;lt;code&amp;gt;Abstract and Reasoning Corpus&amp;lt;/code&amp;gt; - a set of reasoning games that are easy for humans to quickly and efficiently figure out, play, and solve - but near impossible for even the most cutting edge models. [&amp;lt;a href=&amp;#34;https://arxiv.org/abs/1911.01547&amp;#34;&amp;gt;Paper&amp;lt;/a&amp;gt;]&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;&amp;amp;hellip;and today we &amp;lt;a href=&amp;#34;https://xcancel.com/arcprize/status/2016938079924474295&amp;#34;&amp;gt;officially launched&amp;lt;/a&amp;gt; the beta of our toolkit and three games for the public to try out!&amp;lt;/p&amp;gt;</description>
+      <category>arc</category><category>ai</category><category>agents</category>
+      <content:encoded><![CDATA[<p>For the past few months I&rsquo;ve been working for the <a href="https://arcprize.org">ARC Prize</a> - a non profit organization built around the idea of an <code>Abstract and Reasoning Corpus</code> - a set of reasoning games that are easy for humans to quickly and efficiently figure out, play, and solve - but near impossible for even the most cutting edge models. [<a href="https://arxiv.org/abs/1911.01547">Paper</a>]</p>
+<p>&hellip;and today we <a href="https://xcancel.com/arcprize/status/2016938079924474295">officially launched</a> the beta of our toolkit and three games for the public to try out!</p>
+<p>For <a href="https://three.arcprize.org/">ARC-AGI-3</a>, we&rsquo;ve prepped over 150 games to test AI. I&rsquo;ve been building out tooling (most notably the <a href="https://github.com/arcprize/arc-agi-3-benchmarking/">benchmarking agent tools</a>) to make it dead simple to test and research models and various agentic architectures.</p>
+<p>Using this tooling (and I have more to release soon!) I&rsquo;ve also been researching how models reason about these games. I&rsquo;m trying to develop new architectures and techniques to maximize performance of the models and zero in on how these models reason internally and understand uniquely abstract state spaces. This is acutally quite difficult; these games are deceptively simple - outright easy for humans - but even so-called-superhuman LLMs and AI products can&rsquo;t solve a single one of them.</p>
+<p>Check it out and feel free to reach out to me to chat about it.</p>
+]]></content:encoded>
+      
+    </item>
+    
+    <item>
+      <title>threadsafe_datastore</title>
+      <link>https://www.hlfshell.ai/posts/threadsafe-datastore/</link>
+      <pubDate>Tue, 06 Jan 2026 16:45:00 -0800</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000034/</guid>
+      <description>&amp;lt;p&amp;gt;Just released &amp;lt;a href=&amp;#34;https://github.com/hlfshell/threadsafe_datastore&amp;#34;&amp;gt;threadsafe_datastore&amp;lt;/a&amp;gt;, a simple, convenient thread-safe data store for Python.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;I kept rebuilding this feature to pass around context within AI agents working on the same data across multiple threads. I kept wanting a simple atomic datastore that was convenient to work with. I originally built it for &amp;lt;a href=&amp;#34;https://arkaine.dev&amp;#34;&amp;gt;arkaine&amp;lt;/a&amp;gt; | &amp;lt;a href=&amp;#34;https://github.com/hlfshell/arkaine&amp;#34;&amp;gt;git&amp;lt;/a&amp;gt; |. So - here it is as a stand alone package for easier use. I also improved context management for real easy multi-step operations in case you need to do something real custom.&amp;lt;/p&amp;gt;</description>
+      <category>python</category><category>ai</category>
+      <content:encoded><![CDATA[<p>Just released <a href="https://github.com/hlfshell/threadsafe_datastore">threadsafe_datastore</a>, a simple, convenient thread-safe data store for Python.</p>
+<p>I kept rebuilding this feature to pass around context within AI agents working on the same data across multiple threads. I kept wanting a simple atomic datastore that was convenient to work with. I originally built it for <a href="https://arkaine.dev">arkaine</a> | <a href="https://github.com/hlfshell/arkaine">git</a> |. So - here it is as a stand alone package for easier use. I also improved context management for real easy multi-step operations in case you need to do something real custom.</p>
+<div class="highlight"><pre tabindex="0"><code class="language-python"><span><span><span>from</span> threadsafe_datastore <span>import</span> Datastore
+</span></span><span><span>
+</span></span><span><span>store <span>=</span> Datastore()
+</span></span><span><span>store[<span>&#34;counter&#34;</span>] <span>=</span> <span>0</span>
+</span></span><span><span>store<span>.</span>increment(<span>&#34;counter&#34;</span>, <span>5</span>)  <span># Returns 5</span>
+</span></span><span><span>
+</span></span><span><span><span># Nested dictionary support</span>
+</span></span><span><span>store[<span>&#34;nested&#34;</span>] <span>=</span> {<span>&#34;items&#34;</span>: []}
+</span></span><span><span>store<span>.</span>append([<span>&#34;nested&#34;</span>, <span>&#34;items&#34;</span>], <span>&#34;value1&#34;</span>)
+</span></span><span><span>
+</span></span><span><span><span># Thread safe multi-step w/ context management:</span>
+</span></span><span><span><span>with</span> store <span>as</span> unlocked:
+</span></span><span><span>    unlocked[<span>&#34;a&#34;</span>] <span>=</span> <span>1</span>
+</span></span><span><span>
+</span></span><span><span>    <span># This would be unsafe without the context:</span>
+</span></span><span><span>    unlocked[<span>&#34;b&#34;</span>] <span>=</span> unlocked<span>.</span>get(<span>&#34;a&#34;</span>, <span>0</span>) <span>+</span> <span>1</span>
+</span></span></code></pre></div><p>Give it a try: <code>pip install threadsafe-datastore</code></p>
+]]></content:encoded>
+      
+    </item>
+    
+    <item>
+      <title>Salary Negotiation Live on HiredCoach</title>
+      <link>https://www.hlfshell.ai/posts/hiredcoach-salary-negotiation/</link>
+      <pubDate>Wed, 03 Dec 2025 21:30:00 -0800</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000033/</guid>
+      <description>&amp;lt;p&amp;gt;Right off the bat I had users asking for salary negotiation as a feature on &amp;lt;a href=&amp;#34;https://hiredcoach.ai&amp;#34;&amp;gt;HiredCoach&amp;lt;/a&amp;gt;. Apparently I&amp;amp;rsquo;m not the only one that dreads the process of asking for more money and the tension the conversation can have.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;It&amp;amp;rsquo;s live now. I went from idea to prototype in about a day, and only a few more days for the feature to be 99% there. I definitely can think of a few things I&amp;amp;rsquo;d like to improve on it but I want it in the hands of users first.&amp;lt;/p&amp;gt;</description>
+      <category>hiredcoach</category>
+      <content:encoded><![CDATA[<p>Right off the bat I had users asking for salary negotiation as a feature on <a href="https://hiredcoach.ai">HiredCoach</a>. Apparently I&rsquo;m not the only one that dreads the process of asking for more money and the tension the conversation can have.</p>
+<p>It&rsquo;s live now. I went from idea to prototype in about a day, and only a few more days for the feature to be 99% there. I definitely can think of a few things I&rsquo;d like to improve on it but I want it in the hands of users first.</p>
+]]></content:encoded>
+      
+    </item>
+    
+    <item>
+      <title>Updated SafeStop</title>
+      <link>https://www.hlfshell.ai/posts/safestop-update/</link>
+      <pubDate>Wed, 03 Dec 2025 21:27:51 -0800</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000032/</guid>
+      <description>&amp;lt;p&amp;gt;About five years ago (ok, that hurt to type. The days are long but the years are short&amp;amp;hellip;) I wrote &amp;lt;a href=&amp;#34;https://github.com/hlfshell/safestop&amp;#34;&amp;gt;SafeStop&amp;lt;/a&amp;gt;. I had made it to coordinate proper shutdown protocols across multiple services running in a large monolith application.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;I decided to renew it, modernize it, and added some dependency features (so service &amp;lt;code&amp;gt;B&amp;lt;/code&amp;gt; can shutdown after service &amp;lt;code&amp;gt;A&amp;lt;/code&amp;gt; is shutdown, etc).&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;Another product of my recent golang kick.&amp;lt;/p&amp;gt;</description>
+      <category>golang</category>
+      <content:encoded><![CDATA[<p>About five years ago (ok, that hurt to type. The days are long but the years are short&hellip;) I wrote <a href="https://github.com/hlfshell/safestop">SafeStop</a>. I had made it to coordinate proper shutdown protocols across multiple services running in a large monolith application.</p>
+<p>I decided to renew it, modernize it, and added some dependency features (so service <code>B</code> can shutdown after service <code>A</code> is shutdown, etc).</p>
+<p>Another product of my recent golang kick.</p>
+]]></content:encoded>
+      
+    </item>
+    
+    <item>
+      <title>justfiles can feel magical</title>
+      <link>https://www.hlfshell.ai/posts/justfiles/</link>
+      <pubDate>Tue, 18 Nov 2025 10:09:31 -0700</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/posts/justfiles/</guid>
+      <description>&amp;lt;p&amp;gt;I&amp;amp;rsquo;ve long been a fan of task runners within projects - I find they&amp;amp;rsquo;re practically required once you have a project or group operating beyond a certain level of complexity. There are just too many one liner terminal commands to memorize, too many differing syntaxes across dozens of tools operating across different stacks&amp;amp;hellip; it&amp;amp;rsquo;s madness.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;Typically engineers (at least the ones that eventually give up on the muscle memory approach) combat it with either a host of bash scripts or Makefiles through tons of &amp;lt;code&amp;gt;.phony&amp;lt;/code&amp;gt; targets. Makefiles can be a bit obtuse in applications not actively using it for C/C&#43;&#43; management, and bash scripts can end up nightmarish in complexity and maintainability. Similarly there&amp;amp;rsquo;s a lot of work to just get to the level of UI completeness that we are used to in our tools.&amp;lt;/p&amp;gt;</description>
+      <category>tools</category><category>hiredcoach</category>
+      
+    </item>
+    
+    <item>
+      <title>structured-parse release</title>
+      <link>https://www.hlfshell.ai/posts/structured-parse-release/</link>
+      <pubDate>Tue, 18 Nov 2025 09:15:00 -0700</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000031/</guid>
+      <description>&amp;lt;p&amp;gt;Just released &amp;lt;a href=&amp;#34;https://github.com/hlfshell/structured-parse&amp;#34;&amp;gt;structured-parse&amp;lt;/a&amp;gt;, a multi-language parser for block labeled LLM output. It&amp;amp;rsquo;s based on the parser I had built for &amp;lt;a href=&amp;#34;https://arkaine.dev&amp;#34;&amp;gt;arkaine&amp;lt;/a&amp;gt;.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;Here&amp;amp;rsquo;s what I mean by &amp;amp;ldquo;block labeleled&amp;amp;rdquo; output:&amp;lt;/p&amp;gt;
+&amp;lt;pre tabindex=&amp;#34;0&amp;#34;&amp;gt;&amp;lt;code&amp;gt;Thought: I need to search for information about robots
+Action: search
+Action Input: {&amp;amp;#34;query&amp;amp;#34;: &amp;amp;#34;robots and why they&amp;amp;#39;re so cool&amp;amp;#34;, &amp;amp;#34;max_results&amp;amp;#34;: 5}
+&amp;lt;/code&amp;gt;&amp;lt;/pre&amp;gt;&amp;lt;p&amp;gt;This output is not only more human readable, but also easier for LLMs to produce. But there&amp;amp;rsquo;s a catch - LLMs tend to still introduce nondeterministic volatility towards these outputs; humans are just good about reading through that. &amp;lt;code&amp;gt;structured-parse&amp;lt;/code&amp;gt; is a robust parser that can deal with this, allowing LLMs to reliably follow instructions and allowing your code to parse it into clean, typed data structures.&amp;lt;/p&amp;gt;</description>
+      <category>golang</category><category>llm</category><category>python</category><category>typescript</category><category>ai</category>
+      <content:encoded><![CDATA[<p>Just released <a href="https://github.com/hlfshell/structured-parse">structured-parse</a>, a multi-language parser for block labeled LLM output. It&rsquo;s based on the parser I had built for <a href="https://arkaine.dev">arkaine</a>.</p>
+<p>Here&rsquo;s what I mean by &ldquo;block labeleled&rdquo; output:</p>
+<pre tabindex="0"><code>Thought: I need to search for information about robots
+Action: search
+Action Input: {&#34;query&#34;: &#34;robots and why they&#39;re so cool&#34;, &#34;max_results&#34;: 5}
+</code></pre><p>This output is not only more human readable, but also easier for LLMs to produce. But there&rsquo;s a catch - LLMs tend to still introduce nondeterministic volatility towards these outputs; humans are just good about reading through that. <code>structured-parse</code> is a robust parser that can deal with this, allowing LLMs to reliably follow instructions and allowing your code to parse it into clean, typed data structures.</p>
+<p><code>structured-parse</code> is written in Go with exports to TypeScript/JavaScript and Python via WebAssembly; so it&rsquo;s all golang at its core.</p>
+<p>Give it a try!</p>
+]]></content:encoded>
+      
+    </item>
+    
+    <item>
+      <title>docker-harness got a mini-makeover</title>
+      <link>https://www.hlfshell.ai/posts/docker-harness-modular-databases/</link>
+      <pubDate>Wed, 12 Nov 2025 09:15:00 -0700</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000030/</guid>
+      <description>&amp;lt;p&amp;gt;Just pushed a pretty significant update to &amp;lt;a href=&amp;#34;https://github.com/hlfshell/docker-harness&amp;#34;&amp;gt;docker-harness&amp;lt;/a&amp;gt;. It was a tool I created originally to power some of my &amp;lt;a href=&amp;#34;/posts/golang-quick-test-containers/&amp;#34;&amp;gt;Docker containerized database tests&amp;lt;/a&amp;gt;.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;I pulled out the dependencies for each database to modularize it a bit. Each database module (MySQL, PostgreSQL, Redis, Memcached) now has its own &amp;lt;code&amp;gt;go.mod&amp;lt;/code&amp;gt; and &amp;lt;code&amp;gt;go.sum&amp;lt;/code&amp;gt;, which means you only pull in the dependencies for the databases you actually need.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;Also added some dependency updates, taking out old dependencies that weren&amp;amp;rsquo;t needed anymore, while also ensuring that anything that has been deprecated or abandoned wasn&amp;amp;rsquo;t being used.&amp;lt;/p&amp;gt;</description>
+      <category>golang</category><category>docker</category>
+      <content:encoded><![CDATA[<p>Just pushed a pretty significant update to <a href="https://github.com/hlfshell/docker-harness">docker-harness</a>. It was a tool I created originally to power some of my <a href="https://www.hlfshell.ai/posts/golang-quick-test-containers/">Docker containerized database tests</a>.</p>
+<p>I pulled out the dependencies for each database to modularize it a bit. Each database module (MySQL, PostgreSQL, Redis, Memcached) now has its own <code>go.mod</code> and <code>go.sum</code>, which means you only pull in the dependencies for the databases you actually need.</p>
+<p>Also added some dependency updates, taking out old dependencies that weren&rsquo;t needed anymore, while also ensuring that anything that has been deprecated or abandoned wasn&rsquo;t being used.</p>
+]]></content:encoded>
+      
+    </item>
+    
+    <item>
+      <title>Missing arkaine already</title>
+      <link>https://www.hlfshell.ai/posts/missing-arkaine/</link>
+      <pubDate>Sat, 18 Oct 2025 23:44:09 -0700</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000029/</guid>
+      <description>&amp;lt;p&amp;gt;Recently I took on a contract job to fill the coffers a bit while &amp;lt;a href=&amp;#34;https://hiredcoach.ai&amp;#34;&amp;gt;HiredCoach&amp;lt;/a&amp;gt; handles its initial launch. Nothing that I can talk that much about publicly, but I can reveal that it&amp;amp;rsquo;s your typical AI office assistant for a particular business process. As specific as it is exciting a description, I&amp;amp;rsquo;m sure.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;Given that I recently wrote an &amp;lt;a href=&amp;#34;/posts/arkaine/&amp;#34;&amp;gt;entire article about the highs and lows of my custom framework&amp;lt;/a&amp;gt;, &amp;lt;a href=&amp;#34;https://arkaine.dev&amp;#34;&amp;gt;arkaine&amp;lt;/a&amp;gt; - and within I mention that I lkely won&amp;amp;rsquo;t continue developemnt &amp;lt;em&amp;gt;on that particular implementation of those ideas&amp;lt;/em&amp;gt; I wouldn&amp;amp;rsquo;t exactly want to pull it out for a client hoping for their PoC to be easily maintainable for future developers as they pursue it; it&amp;amp;rsquo;s too esoteric a framework and oto tied to my own development preferences.&amp;lt;/p&amp;gt;</description>
+      <category>ai</category><category>arkaine</category>
+      <content:encoded><![CDATA[<p>Recently I took on a contract job to fill the coffers a bit while <a href="https://hiredcoach.ai">HiredCoach</a> handles its initial launch. Nothing that I can talk that much about publicly, but I can reveal that it&rsquo;s your typical AI office assistant for a particular business process. As specific as it is exciting a description, I&rsquo;m sure.</p>
+<p>Given that I recently wrote an <a href="https://www.hlfshell.ai/posts/arkaine/">entire article about the highs and lows of my custom framework</a>, <a href="https://arkaine.dev">arkaine</a> - and within I mention that I lkely won&rsquo;t continue developemnt <em>on that particular implementation of those ideas</em> I wouldn&rsquo;t exactly want to pull it out for a client hoping for their PoC to be easily maintainable for future developers as they pursue it; it&rsquo;s too esoteric a framework and oto tied to my own development preferences.</p>
+<p>That being said, I still have difficulty finding a replacement that works in the way I enjoy or rate highly. I find myself wishing for several of the features and niceties I baked into <a href="https://arkaine.dev">arkaine</a>. I view it as a reassuring sign that I was onto something with a few ideas there.</p>
+<p>As an additional note - Web research agents that are useful are hard to get right. I&rsquo;ve built these three times now and still feel like they are tricky to make them reliable and performant.</p>
+<p>I started working on &ldquo;<code>arkaine 2.0</code>&rdquo; (which will likely be the <code>0.1.0</code>); whether I continue on it remains to be seen, as it is architectually a gigantic change. I&rsquo;m playing with Merkle trees and more controlled syncing paired with better serialization and compression, as well sa more flexible composable functions without falling into the overly verbose repetitive context nesting we ran into before.</p>
+]]></content:encoded>
+      
+    </item>
+    
+    <item>
+      <title>arkaine - an experiment in AI tooling</title>
+      <link>https://www.hlfshell.ai/posts/arkaine/</link>
+      <pubDate>Fri, 19 Sep 2025 12:10:23 -0700</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/posts/arkaine/</guid>
+      <description>&amp;lt;h1 id=&amp;#34;tldr&amp;#34;&amp;gt;&amp;lt;em&amp;gt;tl;dr&amp;lt;/em&amp;gt;&amp;lt;/h1&amp;gt;
+&amp;lt;p&amp;gt;&amp;lt;em&amp;gt;I talk about the ideas behind and efforts expended to build my AI framework, &amp;lt;a href=&amp;#34;https://arkaine.dev&amp;#34;&amp;gt;arkaine&amp;lt;/a&amp;gt;. What worked? What didn&amp;amp;rsquo;t? Does it have a future?&amp;lt;/em&amp;gt;&amp;lt;/p&amp;gt;
+&amp;lt;hr&amp;gt;
+&amp;lt;h1 id=&amp;#34;arkaine-briefly&amp;#34;&amp;gt;arkaine, briefly&amp;lt;/h1&amp;gt;
+&amp;lt;p&amp;gt;I decided a few months ago to create an AI framework for making &amp;lt;em&amp;gt;&amp;lt;strong&amp;gt;agents&amp;lt;/strong&amp;gt;&amp;lt;/em&amp;gt;. I use that term loosely because the actual definition changes based on what your focus is, what level of understanding of the inner workings of these models are, whether or not you were born under a blue moon, etc. The definition that I used for arkaine, which I don&amp;amp;rsquo;t necessarily think I would even use as my personal definition of &amp;lt;em&amp;gt;&amp;lt;strong&amp;gt;agent&amp;lt;/strong&amp;gt;&amp;lt;/em&amp;gt; is:&amp;lt;/p&amp;gt;</description>
+      <category>ai</category><category>agents</category><category>arkaine</category><category>python</category>
+      
+    </item>
+    
+    <item>
+      <title>A Proposal for Research</title>
+      <link>https://www.hlfshell.ai/posts/proposal-robotic-complex-task-rl-training/</link>
+      <pubDate>Sun, 13 Jul 2025 14:43:01 -0700</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/posts/proposal-robotic-complex-task-rl-training/</guid>
+      <description>&amp;lt;p&amp;gt;If I had the budget/compute power and time to research anything at the moment, this is what I would try researching. It&amp;amp;rsquo;ll make sense in a bit, I swear.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;&amp;lt;img src=&amp;#34;/images/proposal-robotic-complex-tasks-rl-training/proposal.png&amp;#34; alt=&amp;#34;Proposal&amp;#34;&amp;gt;&amp;lt;/p&amp;gt;
+&amp;lt;h1 id=&amp;#34;the-problem&amp;#34;&amp;gt;The Problem&amp;lt;/h1&amp;gt;
+&amp;lt;p&amp;gt;Training robotic policies to perform complex tasks is incredibly difficult. We have some success with generalist policies and existing reinforcement learning research, but they typically have limits on what they can accomplish.&amp;lt;/p&amp;gt;
+&amp;lt;h2 id=&amp;#34;the-routing-agent-architecture&amp;#34;&amp;gt;The Routing Agent Architecture&amp;lt;/h2&amp;gt;
+&amp;lt;p&amp;gt;A common pattern right now in robotics is to have a VLA (Vision Language Action Model) consume world state, vision, and some other inputs to generate a set plan, which in turn is utilized to call routing across varous sub systems/agents of the robot. This is very much like my &amp;lt;a href=&amp;#34;/posts/llm-task-planner/&amp;#34;&amp;gt;capstone thesis project&amp;lt;/a&amp;gt; from back in &amp;amp;lsquo;23.&amp;lt;/p&amp;gt;</description>
+      <category>ai</category><category>robotics</category><category>reinforcement learning</category>
+      
+    </item>
+    
+    <item>
+      <title>Multi-Turn Credit Assignment with LLM Agents</title>
+      <link>https://www.hlfshell.ai/posts/multi-turn-credit-assignment/</link>
+      <pubDate>Thu, 10 Jul 2025 09:32:49 -0700</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/posts/multi-turn-credit-assignment/</guid>
+      <description>&amp;lt;h1 id=&amp;#34;tldr&amp;#34;&amp;gt;&amp;lt;em&amp;gt;&amp;lt;strong&amp;gt;tldr;&amp;lt;/strong&amp;gt;&amp;lt;/em&amp;gt;&amp;lt;/h1&amp;gt;
+&amp;lt;p&amp;gt;&amp;lt;em&amp;gt;A paper caught my eye, proposing a way to treat individual agent calls in multi-turn agent training as individual steps. The key contribution - an easy, intuitive method of assigning credit to each step, for quicker training.&amp;lt;/em&amp;gt;&amp;lt;/p&amp;gt;
+
+&amp;lt;center&amp;gt;
+&amp;lt;iframe width=&amp;#34;480&amp;#34; height=&amp;#34;270&amp;#34; class=&amp;#34;rounded-xl&amp;#34; src=&amp;#34;https://www.youtube.com/embed/85pcXwmespY?autoplay=0&amp;#34;
+    frameborder=&amp;#34;0&amp;#34;
+    allow=&amp;#34;accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture&amp;#34;
+    allowfullscreen&amp;gt;
+&amp;lt;/iframe&amp;gt;
+&amp;lt;br/&amp;gt;
+&amp;lt;/center&amp;gt;
+
+&amp;lt;p&amp;gt;[&amp;lt;a href=&amp;#34;https://arxiv.org/abs/2505.11821&amp;#34;&amp;gt;Paper&amp;lt;/a&amp;gt;] | [&amp;lt;a href=&amp;#34;https://docs.google.com/presentation/d/10jIWbB6SEWsfYOVM5oKRX_74koRTkykYXNFLgGFJrQQ/edit?usp=sharing&amp;#34;&amp;gt;Slides&amp;lt;/a&amp;gt;] | [&amp;lt;a href=&amp;#34;https://www.youtube.com/watch?v=85pcXwmespY&amp;#34;&amp;gt;Video&amp;lt;/a&amp;gt;]&amp;lt;/p&amp;gt;
+&amp;lt;hr&amp;gt;
+&amp;lt;h2 id=&amp;#34;introduction&amp;#34;&amp;gt;Introduction&amp;lt;/h2&amp;gt;
+&amp;lt;p&amp;gt;A paper - &amp;lt;a href=&amp;#34;https://arxiv.org/abs/2505.11821&amp;#34;&amp;gt;Reinforcing Multi-Turn Reasoning in LLM Agents via Turn-Level Credit Assignment&amp;lt;/a&amp;gt; - caught my eye, prompting me to present a paper club on it. the paper presents a simple, novel idea in how to mathematically assign credit to an agent with multi-turn trajectories. While focused on agentic LLM training (and even then in a critizisable limited manner), I suspect that it could be applied to additional model archetypes.&amp;lt;/p&amp;gt;</description>
+      <category>ai</category><category>agents</category><category>reinforcement learning</category>
+      
+    </item>
+    
+    <item>
+      <title>DeepSeek V3 &#43; GRM SPCT: Self-Improving AI Reward Models</title>
+      <link>https://www.hlfshell.ai/posts/deepseek-v3-grm-spct-talk/</link>
+      <pubDate>Fri, 16 May 2025 11:00:13 -0700</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000028/</guid>
+      <description>&amp;lt;p&amp;gt;I recently gave a talk on DeepSeek V3 training improvements and the fascinating ideas behind GRM and SPCT. The talk took awhile to get posted, so here it is! Be sure to checkout the &amp;lt;a href=&amp;#34;/posts/deepseek-grm-spct/&amp;#34;&amp;gt;blogpost&amp;lt;/a&amp;gt; as well for a bit more on GRM and SPCT.&amp;lt;/p&amp;gt;</description>
+      <category>ai</category><category>deepseek</category>
+      <content:encoded><![CDATA[<p>I recently gave a talk on DeepSeek V3 training improvements and the fascinating ideas behind GRM and SPCT. The talk took awhile to get posted, so here it is! Be sure to checkout the <a href="https://www.hlfshell.ai/posts/deepseek-grm-spct/">blogpost</a> as well for a bit more on GRM and SPCT.</p>
+]]></content:encoded>
+      
+    </item>
+    
+    <item>
+      <title>The Physical Turing Test: Nvidia&#39;s Vision for Embodied AI</title>
+      <link>https://www.hlfshell.ai/posts/nvidia-physical-turing-test/</link>
+      <pubDate>Sat, 10 May 2025 10:10:05 -0700</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000027/</guid>
+      <description>&amp;lt;p&amp;gt;It&amp;amp;rsquo;s certaintly a fascinating time for robotics. I am generally pessimistic of the current state, and likely fates, of much of the current landscape of the robotics industry, but it is undeniable we are rapidly unlocking new capabilities and research is flying forward.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;This talk acts as an excellent high level overview of the key innovations to our approach of utilizing reinforcement learning for better performance of robots with our VLMs / VLAs for a more general audience.&amp;lt;/p&amp;gt;</description>
+      <category>ai</category><category>robotics</category>
+      <content:encoded><![CDATA[<p>It&rsquo;s certaintly a fascinating time for robotics. I am generally pessimistic of the current state, and likely fates, of much of the current landscape of the robotics industry, but it is undeniable we are rapidly unlocking new capabilities and research is flying forward.</p>
+<p>This talk acts as an excellent high level overview of the key innovations to our approach of utilizing reinforcement learning for better performance of robots with our VLMs / VLAs for a more general audience.</p>
+<p>If you want a slightly deeper dive (though admittingly out of date with the pace the field has moved) checkout my overview of <a href="https://www.hlfshell.ai/posts/llms-and-robotics-papers-2023/">LLM research aligned with robotics from 2023</a>, and <a href="https://www.hlfshell.ai/posts/llm-task-planner/">my thesis work</a> of using LLMs to utilize heuristic knowledge to understand context of requests and environments. If I were to do a similar project today, I would certainly take a more agentic route. I certainly wish I had written <a href="https://arkaine.dev">arkaine</a> prior to that project - it would have avoided so many headaches.</p>
+]]></content:encoded>
+      
+    </item>
+    
+    <item>
+      <title>Clever tooling for a 3d printed arm</title>
+      <link>https://www.hlfshell.ai/posts/3d-printed-robot-arm-tooling/</link>
+      <pubDate>Fri, 09 May 2025 23:18:09 -0700</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000026/</guid>
+      <description>&amp;lt;p&amp;gt;I&amp;amp;rsquo;ve seen dozens and dozens of open source robotic arm projects; probably because of my own addiction to mechanical automatons paired with my unending desire (despite a lack of need) for a robotic arm of my own.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;This one caught my eye however as it has a particularly clever accessory method without the need to of a complex end effector tool changer. If they can route power/data control signals out to the accessories next I rather like the idea.&amp;lt;/p&amp;gt;</description>
+      <category>robotics</category><category>3d printing</category><category>robotic arm</category>
+      <content:encoded><![CDATA[<p>I&rsquo;ve seen dozens and dozens of open source robotic arm projects; probably because of my own addiction to mechanical automatons paired with my unending desire (despite a lack of need) for a robotic arm of my own.</p>
+<p>This one caught my eye however as it has a particularly clever accessory method without the need to of a complex end effector tool changer. If they can route power/data control signals out to the accessories next I rather like the idea.</p>
+<p>I wonder if perhaps a more direct approach should be utilized and the base end effector / finger gripper should be simply an accessory itself.</p>
+]]></content:encoded>
+      
+    </item>
+    
+    <item>
+      <title>Mechanical Movement References</title>
+      <link>https://www.hlfshell.ai/posts/mechanical-movement-references/</link>
+      <pubDate>Thu, 08 May 2025 13:12:07 -0700</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000025/</guid>
+      <description>&amp;lt;p&amp;gt;As &amp;lt;a href=&amp;#34;/feed/000024/&amp;#34;&amp;gt;I&amp;amp;rsquo;ve mentioned before&amp;lt;/a&amp;gt;, I&amp;amp;rsquo;ve been trying to learn to draw lately, initially inspired by a desire to be able to properly convey the &amp;lt;a href=&amp;#34;https://www.youtube.com/watch?v=jIKUgS_BPa8&amp;#34;&amp;gt;headaches with pictures&amp;lt;/a&amp;gt; in my head to on-paper representations. Plus I&amp;amp;rsquo;m eager to increase my practice in &amp;lt;a href=&amp;#34;feed/000009/&amp;#34;&amp;gt;visualizatio nand intuition&amp;lt;/a&amp;gt;.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;&amp;lt;em&amp;gt;But&amp;lt;/em&amp;gt; drawing references tend to be oriented towards the more popular subjects of nature, people, animals. Very few people are as enamored by the mechanical movements of machines as I am, apparently. As a result - references can be hard to come by for practice.&amp;lt;/p&amp;gt;</description>
+      <category>drawing</category><category>mechanics</category>
+      <content:encoded><![CDATA[<p>As <a href="https://www.hlfshell.ai/feed/000024/">I&rsquo;ve mentioned before</a>, I&rsquo;ve been trying to learn to draw lately, initially inspired by a desire to be able to properly convey the <a href="https://www.youtube.com/watch?v=jIKUgS_BPa8">headaches with pictures</a> in my head to on-paper representations. Plus I&rsquo;m eager to increase my practice in <a href="feed/000009/">visualizatio nand intuition</a>.</p>
+<p><em>But</em> drawing references tend to be oriented towards the more popular subjects of nature, people, animals. Very few people are as enamored by the mechanical movements of machines as I am, apparently. As a result - references can be hard to come by for practice.</p>
+<p>Enter these sources; not just for drawing practice, but to also inspire mechanical solutions to your own projects.</p>
+]]></content:encoded>
+      
+    </item>
+    
+    <item>
+      <title>DeepSeek GRM and SPCT - Complex Domain Rewards</title>
+      <link>https://www.hlfshell.ai/posts/deepseek-grm-spct/</link>
+      <pubDate>Sat, 03 May 2025 16:58:49 -0700</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/posts/deepseek-grm-spct/</guid>
+      <description>&amp;lt;center&amp;gt;
+&amp;lt;iframe width=&amp;#34;560&amp;#34; height=&amp;#34;315&amp;#34; src=&amp;#34;https://www.youtube.com/embed/xJoTI2GDHbw?si=ff2Awyb8ctLX9Zsc&amp;#34; title=&amp;#34;YouTube video player&amp;#34; frameborder=&amp;#34;0&amp;#34; allow=&amp;#34;accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share&amp;#34; referrerpolicy=&amp;#34;strict-origin-when-cross-origin&amp;#34; allowfullscreen&amp;gt;&amp;lt;/iframe&amp;gt;
+&amp;lt;/center&amp;gt;
+
+&amp;lt;p&amp;gt;Recently, I gave a &amp;lt;a href=&amp;#34;https://www.youtube.com/watch?v=xJoTI2GDHbw&amp;#34;&amp;gt;talk&amp;lt;/a&amp;gt; on several of &amp;lt;a href=&amp;#34;https://arxiv.org/abs/2412.19437&amp;#34;&amp;gt;DeepSeek&amp;amp;rsquo;s innovations&amp;lt;/a&amp;gt;, which were as extensive as they were complicated. The particular clever discovery that best captured my imagination was their development of &amp;lt;a href=&amp;#34;https://arxiv.org/abs/2504.02495&amp;#34;&amp;gt;GRM and SPCT&amp;lt;/a&amp;gt;.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;Most AI models — be they &amp;amp;ldquo;simply&amp;amp;rdquo; instruction-based or reasoning — tend to focus on coding or mathematics domains. This makes sense; when training you need to provide some form of signal for backpropagation. Typically, this is done as pairwise -  &amp;lt;code&amp;gt;A &amp;amp;gt; B&amp;lt;/code&amp;gt; among some number of generated outputs - or as scalar values, typically &amp;lt;code&amp;gt;{0, 1}&amp;lt;/code&amp;gt; as a pass/fail. Math and coding prompts have some testable, verifiable expected output, and thus we can, at scale and automatically, determine if the model is achieving the goal we set for it. It would take an impossible legion of domain experts to review and score outputs during training.&amp;lt;/p&amp;gt;</description>
+      <category>ai</category><category>deepseek</category><category>reinforcement learning</category>
+      
+    </item>
+    
+    <item>
+      <title>Moldable Design</title>
+      <link>https://www.hlfshell.ai/posts/clay-references-for-cad-design/</link>
+      <pubDate>Sat, 03 May 2025 16:49:20 -0700</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000024/</guid>
+      <description>&amp;lt;p&amp;gt;Currently I&amp;amp;rsquo;m going through the struggles of learning to draw from a very poor foundation of sub-stick figure talent &amp;lt;em&amp;gt;and&amp;lt;/em&amp;gt; primarily spurred on by the desire to convert the vague ideas in my head to actual designed physical objects, this video spoke to me. The creator walks through the creaton of his clay making set, all to allow him to shape tiny, organic shapes that he can then photograph to act as &amp;amp;ldquo;good-enough&amp;amp;rdquo; references for CAD modeling design. A simple idea, well executed.&amp;lt;/p&amp;gt;</description>
+      <category>drawing</category><category>design</category>
+      <content:encoded><![CDATA[<p>Currently I&rsquo;m going through the struggles of learning to draw from a very poor foundation of sub-stick figure talent <em>and</em> primarily spurred on by the desire to convert the vague ideas in my head to actual designed physical objects, this video spoke to me. The creator walks through the creaton of his clay making set, all to allow him to shape tiny, organic shapes that he can then photograph to act as &ldquo;good-enough&rdquo; references for CAD modeling design. A simple idea, well executed.</p>
+]]></content:encoded>
+      
+    </item>
+    
+    <item>
+      <title>go-arkaine-parser</title>
+      <link>https://www.hlfshell.ai/posts/go-arkaine-parser/</link>
+      <pubDate>Sun, 27 Apr 2025 13:52:10 -0700</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000023/</guid>
+      <description>&amp;lt;p&amp;gt;Back when I was working on &amp;lt;a href=&amp;#34;https://github.com/hlfshell/coppermind&amp;#34;&amp;gt;coppermind&amp;lt;/a&amp;gt; at the heyday of GPT3.5&amp;amp;rsquo;s initial world shattering release, I had&amp;amp;hellip; difficulty finding good ways to deal with parsing the stochastic LLM outputs.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;I got better at this when I started work on &amp;lt;a href=&amp;#34;https://arkaine.dev&amp;#34;&amp;gt;arkaine&amp;lt;/a&amp;gt;, eventually developing a pretty useful and reliable parsing pattern.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;With an idea that would be best served as a golang app requiring interacting with LLMs I decided to do a quick port of the parser to an idiomatic golang module.&amp;lt;/p&amp;gt;</description>
+      <category>arkaine</category><category>golang</category><category>ai</category>
+      <content:encoded><![CDATA[<p>Back when I was working on <a href="https://github.com/hlfshell/coppermind">coppermind</a> at the heyday of GPT3.5&rsquo;s initial world shattering release, I had&hellip; difficulty finding good ways to deal with parsing the stochastic LLM outputs.</p>
+<p>I got better at this when I started work on <a href="https://arkaine.dev">arkaine</a>, eventually developing a pretty useful and reliable parsing pattern.</p>
+<p>With an idea that would be best served as a golang app requiring interacting with LLMs I decided to do a quick port of the parser to an idiomatic golang module.</p>
+<p>So if you need AI parsing for your golang project, check out <a href="https://github.com/hlfshell/go-arkaine-parser">go-arkaine-parser</a>.</p>
+]]></content:encoded>
+      
+    </item>
+    
+    <item>
+      <title>eli5-equations</title>
+      <link>https://www.hlfshell.ai/posts/eli5-equations-launch/</link>
+      <pubDate>Sat, 26 Apr 2025 23:17:31 -0500</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000022/</guid>
+      <description>&amp;lt;p&amp;gt;Did some work on &amp;lt;a href=&amp;#34;https://eli5equation.com&amp;#34;&amp;gt;eli5equation&amp;lt;/a&amp;gt;, cleaning up and fully deploying &amp;lt;a href=&amp;#34;/feed/000006/&amp;#34;&amp;gt;prior one day project&amp;lt;/a&amp;gt;. We&amp;amp;rsquo;ll see if people find it useful. I find it super useful when tackling new AI papers.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;I also gave it a bit of a glowup too. And yeah, still powered by &amp;lt;a href=&amp;#34;https://arkaine.dev&amp;#34;&amp;gt;arkaine&amp;lt;/a&amp;gt;.&amp;lt;/p&amp;gt;</description>
+      <category>arkaine</category><category>ai</category><category>math</category>
+      <content:encoded><![CDATA[<p>Did some work on <a href="https://eli5equation.com">eli5equation</a>, cleaning up and fully deploying <a href="https://www.hlfshell.ai/feed/000006/">prior one day project</a>. We&rsquo;ll see if people find it useful. I find it super useful when tackling new AI papers.</p>
+<p>I also gave it a bit of a glowup too. And yeah, still powered by <a href="https://arkaine.dev">arkaine</a>.</p>
+]]></content:encoded>
+      
+    </item>
+    
+    <item>
+      <title>hiredcoach</title>
+      <link>https://www.hlfshell.ai/posts/launching-hiredcoach/</link>
+      <pubDate>Fri, 25 Apr 2025 10:36:12 -0500</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000021/</guid>
+      <description>&amp;lt;p&amp;gt;I have been busy due to a flood of inspiration to work on projects. Pleasant, but also exhausting.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;The only updates to &amp;lt;a href=&amp;#34;https://arkaine.dev&amp;#34;&amp;gt;arkaine&amp;lt;/a&amp;gt; has been to fix an issue with default arguments in the &amp;lt;code&amp;gt;ParallelList&amp;lt;/code&amp;gt; flow tool. The reason for the freeze in development is an accidental startup.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;How does one go &amp;amp;ldquo;oops, I made a startup?&amp;amp;rdquo; Basically, I decided to quickly develop a series of simple apps that utilized arkaine and would demonstrate its usage. Then combine them into a large post walking through the examples.&amp;lt;/p&amp;gt;</description>
+      <category>hiredcoach</category><category>startup</category><category>ai</category><category>arkaine</category>
+      <content:encoded><![CDATA[<p>I have been busy due to a flood of inspiration to work on projects. Pleasant, but also exhausting.</p>
+<p>The only updates to <a href="https://arkaine.dev">arkaine</a> has been to fix an issue with default arguments in the <code>ParallelList</code> flow tool. The reason for the freeze in development is an accidental startup.</p>
+<p>How does one go &ldquo;oops, I made a startup?&rdquo; Basically, I decided to quickly develop a series of simple apps that utilized arkaine and would demonstrate its usage. Then combine them into a large post walking through the examples.</p>
+<p>The very first one you saw a prototype for in an earlier post wherein I made <a href="https://www.hlfshell.ai/feed/000015/">a interview practice question generator</a>. This was a simple script, but the results struck me as promising. Why <em><strong>not</strong></em> build a nice site around it so that other people can use it? And so started <code>hiredcoach</code></p>
+<p>I really liked what I started to see, and realized that this could actually be useful to people if offered as a service. So that&rsquo;s what I&rsquo;m aiming to do - try and build out a startup from it as quickly as possible. I&rsquo;m at ~12 days of development effort. I had hoped to get it out in 2 weeks - 3 or 4 still seems a possibility.</p>
+<p>I&rsquo;ll post here when I launch and my initial thoughts. I temper my anxiety of startup launching with thoughts that the worst case is a nice line item in my resume upon failure.</p>
+]]></content:encoded>
+      
+    </item>
+    
+    <item>
+      <title>reflecta</title>
+      <link>https://www.hlfshell.ai/posts/reflecta-journal-prompts/</link>
+      <pubDate>Tue, 22 Apr 2025 21:14:54 -0500</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000020/</guid>
+      <description>&amp;lt;p&amp;gt;Given my &amp;lt;a href=&amp;#34;/feed/000019/&amp;#34;&amp;gt;recent weekend foray&amp;lt;/a&amp;gt; into &amp;lt;a href=&amp;#34;https://replit.com&amp;#34;&amp;gt;Replit&amp;lt;/a&amp;gt;, I wanted to try a simple solo project to &amp;amp;ldquo;kick the wheels&amp;amp;rdquo; and test drive Replit a bit more.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;It took about 2 hours from idea conception to deployed product with integrated &amp;lt;a href=&amp;#34;https://deepseek.com/&amp;#34;&amp;gt;DeepSeek AI&amp;lt;/a&amp;gt; - not too bad!&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;&amp;lt;a href=&amp;#34;https://reflecta.hlfshell.ai&amp;#34;&amp;gt;reflecta&amp;lt;/a&amp;gt; is a simple journal prompting app (trying to avoid overly cheesey prompts at that) that allows you to specify categories to focus on, and provides the prompt. The UI is designed to be as simple and calming as possible. As an added feature, there&amp;amp;rsquo;s an integrated chat feature with &amp;lt;a href=&amp;#34;/posts/grpo/&amp;#34;&amp;gt;DeepSeek&amp;amp;rsquo;s R1&amp;lt;/a&amp;gt; to reword, retheme, or discuss the prompt.&amp;lt;/p&amp;gt;</description>
+      <category>reflecta</category><category>ai</category><category>replit</category>
+      <content:encoded><![CDATA[<p>Given my <a href="https://www.hlfshell.ai/feed/000019/">recent weekend foray</a> into <a href="https://replit.com">Replit</a>, I wanted to try a simple solo project to &ldquo;kick the wheels&rdquo; and test drive Replit a bit more.</p>
+<p>It took about 2 hours from idea conception to deployed product with integrated <a href="https://deepseek.com/">DeepSeek AI</a> - not too bad!</p>
+<p><a href="https://reflecta.hlfshell.ai">reflecta</a> is a simple journal prompting app (trying to avoid overly cheesey prompts at that) that allows you to specify categories to focus on, and provides the prompt. The UI is designed to be as simple and calming as possible. As an added feature, there&rsquo;s an integrated chat feature with <a href="https://www.hlfshell.ai/posts/grpo/">DeepSeek&rsquo;s R1</a> to reword, retheme, or discuss the prompt.</p>
+<p>It&rsquo;s always refreshing to quickly pump out small projects like this. Hopefully some people find it helpful!</p>
+<p>I&rsquo;ll be playing with <a href="https://replit.com">Replit</a> on a few other &ldquo;mini-app&rdquo; ideas to see if any of them get into a releaseable state.</p>
+]]></content:encoded>
+      
+    </item>
+    
+    <item>
+      <title>SDx Replit Hackathon</title>
+      <link>https://www.hlfshell.ai/posts/sdx-replit-hackathon/</link>
+      <pubDate>Mon, 21 Apr 2025 21:14:54 -0500</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000019/</guid>
+      <description>&amp;lt;p&amp;gt;This past weekend I participated in the &amp;lt;a href=&amp;#34;https://lu.ma/vibecodeday?tk=xYLQOI&amp;#34;&amp;gt;Replit Hackathon&amp;lt;/a&amp;gt; held by &amp;lt;a href=&amp;#34;https://sdx.community&amp;#34;&amp;gt;SDx&amp;lt;/a&amp;gt;. It was a fun event.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;It may seem odd trying my hand at vibe coding, given its weird hype and counter culture built around it, and the fact that I am a skilled and experienced developer. I wanted to explore it, see what the tools and workflow was like, learn what is possible without my traditional approach to problems.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;To that end my three person team worked on a fascinating concept. We called it adict - demonstrating that naming still remains one of the hardest aspects of some projects - an app that used profiles of simulacrums of people with varying backgrounds - gender, age, beliefs, region, job, income, education level, etc - and tasked AI with determinnig the mental and emotional response of that individual to a given ad. Yes, there&amp;amp;rsquo;s lots of room for error there, but it&amp;amp;rsquo;s a 4 hour hackathon, so bare with me there.&amp;lt;/p&amp;gt;</description>
+      <category>vibe coding</category><category>sdx</category><category>replit</category>
+      <content:encoded><![CDATA[<p>This past weekend I participated in the <a href="https://lu.ma/vibecodeday?tk=xYLQOI">Replit Hackathon</a> held by <a href="https://sdx.community">SDx</a>. It was a fun event.</p>
+<p>It may seem odd trying my hand at vibe coding, given its weird hype and counter culture built around it, and the fact that I am a skilled and experienced developer. I wanted to explore it, see what the tools and workflow was like, learn what is possible without my traditional approach to problems.</p>
+<p>To that end my three person team worked on a fascinating concept. We called it adict - demonstrating that naming still remains one of the hardest aspects of some projects - an app that used profiles of simulacrums of people with varying backgrounds - gender, age, beliefs, region, job, income, education level, etc - and tasked AI with determinnig the mental and emotional response of that individual to a given ad. Yes, there&rsquo;s lots of room for error there, but it&rsquo;s a 4 hour hackathon, so bare with me there.</p>
+<p>I used <a href="https://arkaine.dev">arkaine</a> to build out the agent that would consume the ad, a profile, and then utilized <a href="https://blog.google/technology/google-deepmind/gemini-model-thinking-updates-march-2025/">Gemini 2.5 Pro</a> to develop the response. It worked pretty well!</p>
+<p>We did, however, have significant issue tying the backend to the frontend through Replit. A constant cycle of frontend errors that ultimately should have been dealt with manually ate too much of our time and resulted in a poor final product. But that&rsquo;s ok - we learned a lot!</p>
+<p><a href="https://replit.com">Replit</a> seems to be awesome at getting a quick outline and mock up done, but then struggles with the more complex tasks. I&rsquo;ve experimented with different workflows for it, but it does seem often circuitious to get certain bugs fixed. My own intuition on where the tool would struggle - edge cases that were not predictable or common for the unique piece of software you&rsquo;re making - proved accurate.</p>
+<p>That being said, I <em>do</em> like Replit. If, for nothing else, then quick prototypes and mockups. I think people underestimate how powerful that can be. Hell I think most people underestimate how <em>simple</em> most software solutions can (and should) be. Bespoke custom software isn&rsquo;t a bad thing. It&rsquo;s where everything we use now grew from. Maybe we&rsquo;ll see a resurgence of in house tech solutions without the expensive overhead and billion subscriptions SaaS has devolved into.</p>
+<p>I expect a fair amount of growth from Replit&rsquo;s tools and I&rsquo;m excited to keep an eye on it. I&rsquo;m not as bullish as the hype cycle hucksters are, but I do think it&rsquo;s a promising tool.</p>
+]]></content:encoded>
+      
+    </item>
+    
+    <item>
+      <title>Resistance with Data Preservation</title>
+      <link>https://www.hlfshell.ai/posts/sciop-data-preservation/</link>
+      <pubDate>Fri, 18 Apr 2025 22:17:39 -0500</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000018/</guid>
+      <description>&amp;lt;p&amp;gt;I am a reserved and ultimately shy individual, dealing with his own life is a way that best suits me. Recently, however, I have found a way, however small, to provide my own resistance with my skillset and resources.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;&amp;lt;a href=&amp;#34;https://sciop.net/&amp;#34;&amp;gt;SciOp&amp;lt;/a&amp;gt; is a movement to backup government datasets and sights as they are targeted and removed for not toeing the party line. Since I have plenty of open space on my NAS, I&amp;amp;rsquo;m dedicating a few terabytes to the effort.&amp;lt;/p&amp;gt;</description>
+      <category>politics</category>
+      <content:encoded><![CDATA[<p>I am a reserved and ultimately shy individual, dealing with his own life is a way that best suits me. Recently, however, I have found a way, however small, to provide my own resistance with my skillset and resources.</p>
+<p><a href="https://sciop.net/">SciOp</a> is a movement to backup government datasets and sights as they are targeted and removed for not toeing the party line. Since I have plenty of open space on my NAS, I&rsquo;m dedicating a few terabytes to the effort.</p>
+<p>So far I&rsquo;ve backed up transgender protection and support resources, NOAA and climate change datasets, and some NIH datasets.</p>
+<p>SciOp also provides a set of <a href="https://sciop.net/feeds">feeds</a> that allows your backup to be automated to targeted and &ldquo;endangered&rdquo; datasets that we know are actively being removed, not just under threat, to ensure greater success in preservation.</p>
+<p>If you have the tech setup for it I recommend checking it out.</p>
+]]></content:encoded>
+      
+    </item>
+    
+    <item>
+      <title>Cursor &#43; Other AI Tools</title>
+      <link>https://www.hlfshell.ai/posts/cursor-and-ai-development-tools/</link>
+      <pubDate>Mon, 07 Apr 2025 13:36:19 -0500</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000017/</guid>
+      <description>&amp;lt;p&amp;gt;I&amp;amp;rsquo;ve long since embraced AI integrations into my AI, and I&amp;amp;rsquo;ve experimented with several of the new app builders. I&amp;amp;rsquo;m going to avoid commenting on the &amp;lt;em&amp;gt;&amp;amp;ldquo;vibe&amp;amp;rdquo;&amp;lt;/em&amp;gt; coding meme that&amp;amp;rsquo;s going on, I will say I&amp;amp;rsquo;ve enjoyed some of the efficiencies gained. A few months ago per the suggestion of several peers I swapped from &amp;lt;a href=&amp;#34;https://code.visualstudio.com/&amp;#34;&amp;gt;VS Code&amp;lt;/a&amp;gt; w/ &amp;lt;a href=&amp;#34;https://copilot.github.com/&amp;#34;&amp;gt;Copilot&amp;lt;/a&amp;gt; to &amp;lt;a href=&amp;#34;https://cursor.sh/&amp;#34;&amp;gt;Cursor&amp;lt;/a&amp;gt;. It took some adjustment of workflow to incorporate Cursor into a viable tool worthy of its subscription cost, but once certain hurdles were overcome I found it certainly accelerated me. The release of &amp;lt;code&amp;gt;Claude 3.7-sonnet&amp;lt;/code&amp;gt; came with a promise of drastically increased performance in code, which I found to be&amp;amp;hellip; not true. In fact, I noticed a significant decrease in performance&amp;amp;hellip;&amp;lt;/p&amp;gt;</description>
+      <category>ai tools</category><category>cursor</category>
+      <content:encoded><![CDATA[<p>I&rsquo;ve long since embraced AI integrations into my AI, and I&rsquo;ve experimented with several of the new app builders. I&rsquo;m going to avoid commenting on the <em>&ldquo;vibe&rdquo;</em> coding meme that&rsquo;s going on, I will say I&rsquo;ve enjoyed some of the efficiencies gained. A few months ago per the suggestion of several peers I swapped from <a href="https://code.visualstudio.com/">VS Code</a> w/ <a href="https://copilot.github.com/">Copilot</a> to <a href="https://cursor.sh/">Cursor</a>. It took some adjustment of workflow to incorporate Cursor into a viable tool worthy of its subscription cost, but once certain hurdles were overcome I found it certainly accelerated me. The release of <code>Claude 3.7-sonnet</code> came with a promise of drastically increased performance in code, which I found to be&hellip; not true. In fact, I noticed a significant decrease in performance&hellip;</p>
+<p>&hellip;until I finally upgraded Cursor to its current version. The new agentic approach powered by <code>Claude 3.7-sonnet</code> has been <em><strong>significantly</strong></em> better, outperforming my expectations by far. It is far better with large contexts, tying together multiple systems, and behaving in predictable and desirable manners.</p>
+<p>I&rsquo;ve also experimented with <a href="https://bolt.new/">Bolt</a>, <a href="https://v0.dev/">v0</a>, <a href="https://www.lovable.dev/">lovable</a>, and <a href="https://replit.com/">Replit</a>. While I&rsquo;ve snagged a few front end pieces from each, I&rsquo;m yet to fully embrace the full &ldquo;one-shot&rdquo; builders. I&rsquo;m hesitant to necessarily say they&rsquo;re not ready though, as my experiments with them have admittingly been small experiments, not a full fledged dive allowing my workflow to warp to the tool versus the alternative.</p>
+<p>There seems there are even more AI tools I&rsquo;m yet to experiment with, each with a workflow from what I&rsquo;m used to. I hope to sometime in the near future dive further into these. To that end I will be attempting a pause on my Cursor subscription this month; at that point I will embrace <a href="https://windsurf.dev/">Windsurf</a> for a small while, see if I enjoy an increased velocity or novel capabilities. I am also very much looking forward to the <a href="https://lu.ma/vibecodeday?tk=xYLQOI">Replit sponsored SDx hackathon</a> later this month; I want to see <em>what</em> in my workflow approach I am doing wrong to fully enjoy the tool.</p>
+]]></content:encoded>
+      
+    </item>
+    
+    <item>
+      <title>DeepSeek &#43; Inference-Time Scaling and Generalist Reward Modeling</title>
+      <link>https://www.hlfshell.ai/posts/deepseek-generalist-reward-modeling/</link>
+      <pubDate>Sat, 05 Apr 2025 11:06:55 -0500</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000016/</guid>
+      <description>&amp;lt;p&amp;gt;DeepSeek released another cool paper expanding on reinforcement learning for LLM alignment. Building off of their prior work (which I talk about &amp;lt;a href=&amp;#34;/posts/grpo/&amp;#34;&amp;gt;here&amp;lt;/a&amp;gt;), they introduce two new methods.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;The first - &amp;lt;strong&amp;gt;Rejective Fine-Tuning&amp;lt;/strong&amp;gt; (&amp;lt;em&amp;gt;RFT&amp;lt;/em&amp;gt;) - They have a pre-trained model produce &amp;lt;code&amp;gt;N&amp;lt;/code&amp;gt; responses. Then the collected responses are combined in a prompt wherein the model is instructed to produce &amp;lt;strong&amp;gt;principles&amp;lt;/strong&amp;gt; for evaluating the responses, &amp;lt;strong&amp;gt;critiques&amp;lt;/strong&amp;gt; of each response, and a &amp;lt;strong&amp;gt;reward score&amp;lt;/strong&amp;gt; for each based on the generated principles. The process utilizes a human judge to critique its critiques, teaching the model to produce these evaluations eventually without human feedback.&amp;lt;/p&amp;gt;</description>
+      <category>ai</category><category>deepseek</category>
+      <content:encoded><![CDATA[<p>DeepSeek released another cool paper expanding on reinforcement learning for LLM alignment. Building off of their prior work (which I talk about <a href="https://www.hlfshell.ai/posts/grpo/">here</a>), they introduce two new methods.</p>
+<p>The first - <strong>Rejective Fine-Tuning</strong> (<em>RFT</em>) - They have a pre-trained model produce <code>N</code> responses. Then the collected responses are combined in a prompt wherein the model is instructed to produce <strong>principles</strong> for evaluating the responses, <strong>critiques</strong> of each response, and a <strong>reward score</strong> for each based on the generated principles. The process utilizes a human judge to critique its critiques, teaching the model to produce these evaluations eventually without human feedback.</p>
+<p>The goal of this is to move the reward function from a simple scalar value to a language derived scalar value. If the model is being trained on domains that don&rsquo;t translate well to automatic correctness, this improves performance. This is why reasoning models are generally focused to this point on mathematics, coding, and similar domains - there&rsquo;s easy and clear ground truth results to evaluate against. However, in more subjective domains (like ethics, open-ended questions, etc.), a scalar value is not easily derived without human intervention.</p>
+<p>Once the model is proficient at generating these evaluations, the second method - <strong>Self-Principled Critique Tuning</strong> (<em>SPCT</em>) - is introduced. This method uses reinforcement learning to adaptively improve the model&rsquo;s ability to generate critiques and principles without human intervention. A sort of feedback loop now begins, wherein the model generates its own evaluation criteria, critiques, and responses, assigns scores, and then receives rewards based on how well it ranks the responses against known human preferences. <a href="https://www.hlfshell.ai/posts/grpo">GRPO</a> is still used for policy optimization, but the model is learning without direct human ratings or real time human raters.</p>
+<p>Finally, they introduce <strong>Inference-Time Sampling and Voting</strong> to further enhance the robustness of the reward model during inference by sampling multiple outputs and aggregating them through a voting mechanism. Essentially - have a language model generate multiple responses, then have the trained reward model judge each response. Finally, choose the highest rated one at inference time to improve performance. It feels like a great improvement to <a href="https://arxiv.org/abs/2203.11171">self-consistency</a> mechanisms.</p>
+]]></content:encoded>
+      
+    </item>
+    
+    <item>
+      <title>Interview Practice App</title>
+      <link>https://www.hlfshell.ai/posts/interview-practice-app/</link>
+      <pubDate>Wed, 26 Mar 2025 21:48:59 -0500</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000015/</guid>
+      <description>&amp;lt;p&amp;gt;One of the great parts of building out tools like &amp;lt;a href=&amp;#34;https://arkaine.dev&amp;#34;&amp;gt;arkaine&amp;lt;/a&amp;gt; is that it allows me to sit down and just &amp;lt;em&amp;gt;build&amp;lt;/em&amp;gt; for a bit to test the framework. After some quick experimentation I have a great agent that:&amp;lt;/p&amp;gt;
+&amp;lt;ol&amp;gt;
+&amp;lt;li&amp;gt;
+&amp;lt;p&amp;gt;Takes in a resume and a job description&amp;lt;/p&amp;gt;
+&amp;lt;/li&amp;gt;
+&amp;lt;li&amp;gt;
+&amp;lt;p&amp;gt;Considers additional topics to research to build out a knowledge base of what certain acroynms, skills, and technologies mean, and what are industry standards and expectations are&amp;lt;/p&amp;gt;</description>
+      <category>ai</category><category>arkaine</category>
+      <content:encoded><![CDATA[<p>One of the great parts of building out tools like <a href="https://arkaine.dev">arkaine</a> is that it allows me to sit down and just <em>build</em> for a bit to test the framework. After some quick experimentation I have a great agent that:</p>
+<ol>
+<li>
+<p>Takes in a resume and a job description</p>
+</li>
+<li>
+<p>Considers additional topics to research to build out a knowledge base of what certain acroynms, skills, and technologies mean, and what are industry standards and expectations are</p>
+</li>
+<li>
+<p>Searches the web for those topics with arkaine&rsquo;s research agents, building a knowledge base of relevant information</p>
+</li>
+<li>
+<p>Builds a list of questions that an interview should ask and&hellip;</p>
+</li>
+<li>
+<p>Converts the questions to natural sounding language and uses TTS to create a virtual interviewer. (This part is&hellip; it works. But sometimes it&rsquo;s too heavy on the pausing and filler words)</p>
+</li>
+</ol>
+<p>So far it&rsquo;s working surprisingly well for a simple prototype script. I&rsquo;ll probably expand on it quite a bit, especially since I haven&rsquo;t utilized speech-to-text to allow the user to answer (and an agent to judge their response) yet.</p>
+<p>Here are some examples (the TTS is handled by <a href="https://www.openai.fm/">OpenAI&rsquo;s gpt-4o-mini-tts</a>):</p>
+
+<center>
+     <audio src="https://www.hlfshell.ai/audio/feed/interview-pal-1.mp3"></audio>
+</center>
+
+
+<center>
+     <audio src="https://www.hlfshell.ai/audio/feed/interview-pal-2.mp3"></audio>
+</center>
+
+
+<center>
+     <audio src="https://www.hlfshell.ai/audio/feed/interview-pal-3.mp3"></audio>
+</center>
+
+]]></content:encoded>
+      
+    </item>
+    
+    <item>
+      <title>arkaine 0.0.21; next steps</title>
+      <link>https://www.hlfshell.ai/posts/arkaine-speech-tools-and-next-steps/</link>
+      <pubDate>Sun, 23 Mar 2025 22:37:18 -0500</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000014/</guid>
+      <description>&amp;lt;p&amp;gt;Version &amp;lt;code&amp;gt;0.0.21&amp;lt;/code&amp;gt; of &amp;lt;a href=&amp;#34;https://arkaine.dev&amp;#34;&amp;gt;&amp;lt;code&amp;gt;arkaine&amp;lt;/code&amp;gt;&amp;lt;/a&amp;gt; is out, including the finalized format for the text to speech tooling, equivalent speech to text tooling (though, admittingly, I currently lack a locally hosted option for this), and the &amp;lt;a href=&amp;#34;https://www.anthropic.com/engineering/claude-think-tool&amp;#34;&amp;gt;think&amp;lt;/a&amp;gt; tool I &amp;lt;a href=&amp;#34;/feed/000013/&amp;#34;&amp;gt;mentioned earlier&amp;lt;/a&amp;gt;.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;There&amp;amp;rsquo;s still a lot of features that I want to add, and some I&amp;amp;rsquo;m in the middle of; adding a chat interface to Spellbook and expanding the number of possible chat interfaces would be fun, and I already started the process a month ago. Similarly I half a ~60% completed OCR implementation and a redefining of how researchers utilize resources (necessary for handling non website object search, like your own books/documents)&amp;amp;hellip; but right now I&amp;amp;rsquo;m thinking of taking a moment to just building with what I have and creating something useful for people as is.&amp;lt;/p&amp;gt;</description>
+      <category>ai</category><category>arkaine</category>
+      <content:encoded><![CDATA[<p>Version <code>0.0.21</code> of <a href="https://arkaine.dev"><code>arkaine</code></a> is out, including the finalized format for the text to speech tooling, equivalent speech to text tooling (though, admittingly, I currently lack a locally hosted option for this), and the <a href="https://www.anthropic.com/engineering/claude-think-tool">think</a> tool I <a href="https://www.hlfshell.ai/feed/000013/">mentioned earlier</a>.</p>
+<p>There&rsquo;s still a lot of features that I want to add, and some I&rsquo;m in the middle of; adding a chat interface to Spellbook and expanding the number of possible chat interfaces would be fun, and I already started the process a month ago. Similarly I half a ~60% completed OCR implementation and a redefining of how researchers utilize resources (necessary for handling non website object search, like your own books/documents)&hellip; but right now I&rsquo;m thinking of taking a moment to just building with what I have and creating something useful for people as is.</p>
+]]></content:encoded>
+      
+    </item>
+    
+    <item>
+      <title>Just give me a second to think...</title>
+      <link>https://www.hlfshell.ai/posts/think-tool-for-agents/</link>
+      <pubDate>Sat, 22 Mar 2025 21:03:27 -0500</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000013/</guid>
+      <description>&amp;lt;p&amp;gt;I simply &amp;lt;em&amp;gt;love&amp;lt;/em&amp;gt; when simple ideas get tested and proven to be quite effective. It&amp;amp;rsquo;s a clear sign of slowly feeling out how to best understand the system at hand. Such a delight popped up when I saw that &amp;lt;a href=&amp;#34;https://www.anthropic.com/&amp;#34;&amp;gt;Anthropic&amp;lt;/a&amp;gt; had revealed that simply &amp;lt;a href=&amp;#34;https://www.anthropic.com/engineering/claude-think-tool&amp;#34;&amp;gt;adding a no-op tool with a &amp;amp;ldquo;thought&amp;amp;rdquo; argument called &amp;amp;ldquo;think&amp;amp;rdquo;&amp;lt;/a&amp;gt;, allowing the agent to just output its thought in the chain of Action -&amp;amp;gt; Result generation, improved performance on complicated tasks.&amp;lt;/p&amp;gt;</description>
+      <category>ai</category><category>arkaine</category>
+      <content:encoded><![CDATA[<p>I simply <em>love</em> when simple ideas get tested and proven to be quite effective. It&rsquo;s a clear sign of slowly feeling out how to best understand the system at hand. Such a delight popped up when I saw that <a href="https://www.anthropic.com/">Anthropic</a> had revealed that simply <a href="https://www.anthropic.com/engineering/claude-think-tool">adding a no-op tool with a &ldquo;thought&rdquo; argument called &ldquo;think&rdquo;</a>, allowing the agent to just output its thought in the chain of Action -&gt; Result generation, improved performance on complicated tasks.</p>
+<p>&hellip;of course, I also have already <a href="https://github.com/hlfshell/arkaine/commit/9ba92e1158542512d6d82d7b2c05745a89d00bf9">implemented it in arkaine</a>; I&rsquo;ll give it a more thorough testing with some more complicated agents later.</p>
+]]></content:encoded>
+      
+    </item>
+    
+    <item>
+      <title>arkaine 0.0.20 - TTS</title>
+      <link>https://www.hlfshell.ai/posts/arkaine-text-to-speech/</link>
+      <pubDate>Thu, 20 Mar 2025 21:33:51 -0500</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000012/</guid>
+      <description>&amp;lt;p&amp;gt;Inspired by OpenAI&amp;amp;rsquo;s newest &amp;lt;a href=&amp;#34;https://openai.fm&amp;#34;&amp;gt;text to speech models&amp;lt;/a&amp;gt;, I decided to finally take a crack at text to speech on &amp;lt;a href=&amp;#34;https://arkaine.dev&amp;#34;&amp;gt;arkaine&amp;lt;/a&amp;gt;. To that end, I published &amp;lt;code&amp;gt;0.0.20&amp;lt;/code&amp;gt; of arkaine with a beta build of text to speech tools, support OpenAI, Google, and Kokoro for local execution. Check them out in the &amp;lt;a href=&amp;#34;https://arkaine.dev/toolbox&amp;#34;&amp;gt;toolbox&amp;lt;/a&amp;gt;!&amp;lt;/p&amp;gt;</description>
+      <category>arkaine</category><category>ai</category>
+      <content:encoded><![CDATA[<p>Inspired by OpenAI&rsquo;s newest <a href="https://openai.fm">text to speech models</a>, I decided to finally take a crack at text to speech on <a href="https://arkaine.dev">arkaine</a>. To that end, I published <code>0.0.20</code> of arkaine with a beta build of text to speech tools, support OpenAI, Google, and Kokoro for local execution. Check them out in the <a href="https://arkaine.dev/toolbox">toolbox</a>!</p>
+]]></content:encoded>
+      
+    </item>
+    
+    <item>
+      <title>arkaine docs</title>
+      <link>https://www.hlfshell.ai/posts/arkaine-documentation/</link>
+      <pubDate>Tue, 18 Mar 2025 20:57:18 -0500</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000011/</guid>
+      <description>&amp;lt;p&amp;gt;My framework &amp;lt;a href=&amp;#34;https://github.com/hlfshell/arkaine&amp;#34;&amp;gt;arkaine&amp;lt;/a&amp;gt;, which I &amp;lt;a href=&amp;#34;/feed/000001/&amp;#34;&amp;gt;quickly presented a bit ago&amp;lt;/a&amp;gt;, finally has some nice documentation for it. I had &amp;lt;a href=&amp;#34;https://v0.dev&amp;#34;&amp;gt;v0&amp;lt;/a&amp;gt; do an initial pass on it, which I rather liked. After two quick rounds of prompting on their free tier I downloaded the project and tried my hand at expanding it from there. It&amp;amp;rsquo;s my first tailwind/next.js project, but it was surprisingly easy. Granted it&amp;amp;rsquo;s a simple page relative to a typical SPA or backend service, but hey, I&amp;amp;rsquo;ll take the wins where I can get them.&amp;lt;/p&amp;gt;</description>
+      <category>arkaine</category><category>ai</category>
+      <content:encoded><![CDATA[<p>My framework <a href="https://github.com/hlfshell/arkaine">arkaine</a>, which I <a href="https://www.hlfshell.ai/feed/000001/">quickly presented a bit ago</a>, finally has some nice documentation for it. I had <a href="https://v0.dev">v0</a> do an initial pass on it, which I rather liked. After two quick rounds of prompting on their free tier I downloaded the project and tried my hand at expanding it from there. It&rsquo;s my first tailwind/next.js project, but it was surprisingly easy. Granted it&rsquo;s a simple page relative to a typical SPA or backend service, but hey, I&rsquo;ll take the wins where I can get them.</p>
+<p>Check out the documentation, especially the <a href="https://arkaine.dev/toolbox">toolbox</a>, and see if you can get inspired to build anything cool with <a href="https://arkaine.dev">arkaine</a>.</p>
+]]></content:encoded>
+      
+    </item>
+    
+    <item>
+      <title>BitNet b1.58 Reloaded</title>
+      <link>https://www.hlfshell.ai/posts/bitnet-b158-paper-club/</link>
+      <pubDate>Mon, 17 Mar 2025 10:43:21 -0500</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000010/</guid>
+      <description>&amp;lt;p&amp;gt;The paper club I host will be covering &amp;lt;code&amp;gt;BitNet b1.58 Reloaded: State-of-the-art Performance Also on Smaller Networks&amp;lt;/code&amp;gt;! I&amp;amp;rsquo;ve been looking forward to this one since I read the &amp;lt;a href=&amp;#34;https://arxiv.org/abs/2402.17764&amp;#34;&amp;gt;original paper on 1.58 bit nets&amp;lt;/a&amp;gt;. Join us and learn about the future of trinary and LLMs!&amp;lt;/p&amp;gt;</description>
+      <category>ai</category>
+      <content:encoded><![CDATA[<p>The paper club I host will be covering <code>BitNet b1.58 Reloaded: State-of-the-art Performance Also on Smaller Networks</code>! I&rsquo;ve been looking forward to this one since I read the <a href="https://arxiv.org/abs/2402.17764">original paper on 1.58 bit nets</a>. Join us and learn about the future of trinary and LLMs!</p>
+]]></content:encoded>
+      
+    </item>
+    
+    <item>
+      <title>Mathematica</title>
+      <link>https://www.hlfshell.ai/posts/mathematica-intuition-and-imagination/</link>
+      <pubDate>Sun, 16 Mar 2025 10:39:43 -0500</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000009/</guid>
+      <description>&amp;lt;p&amp;gt;I picked up David Bessis&amp;amp;rsquo; &amp;lt;em&amp;gt;Mathematica&amp;lt;/em&amp;gt; on a whim. It focused on a discussion of what math truly was to one accomplished in it, and how the public&amp;amp;rsquo;s understanding of what mathematicians do is wildly, grossly inaccurate. The book&amp;amp;rsquo;s premise: language is a poor medium for transmission of intuition itself, whereas math and logical proofs are overkill but required to express it. Mathematics, he argues, is the art of intuition and imagination, &amp;lt;em&amp;gt;not calculation&amp;lt;/em&amp;gt;, trying its best damndest to define it. But, since intuition is so beyond language, we have to invent new concepts and symbols in which to grasp it and communicate it.&amp;lt;/p&amp;gt;</description>
+      <category>books</category><category>math</category>
+      <content:encoded><![CDATA[<p>I picked up David Bessis&rsquo; <em>Mathematica</em> on a whim. It focused on a discussion of what math truly was to one accomplished in it, and how the public&rsquo;s understanding of what mathematicians do is wildly, grossly inaccurate. The book&rsquo;s premise: language is a poor medium for transmission of intuition itself, whereas math and logical proofs are overkill but required to express it. Mathematics, he argues, is the art of intuition and imagination, <em>not calculation</em>, trying its best damndest to define it. But, since intuition is so beyond language, we have to invent new concepts and symbols in which to grasp it and communicate it.</p>
+<p>I enjoyed it, and have certainly spent time thinking on its lessons, but wished it delved more into direct hands-on walkthroughs of intuition in which to further illustrate the separation of language and logic, or perhaps more solid advice on directly attacking the problem of intuition growth.</p>
+]]></content:encoded>
+      
+    </item>
+    
+    <item>
+      <title>GRPO in DeepSeek-R1</title>
+      <link>https://www.hlfshell.ai/posts/grpo/</link>
+      <pubDate>Fri, 14 Mar 2025 13:38:00 -0700</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/posts/grpo/</guid>
+      <description>&amp;lt;h1 id=&amp;#34;tldr&amp;#34;&amp;gt;&amp;lt;em&amp;gt;&amp;lt;strong&amp;gt;tldr&amp;lt;/strong&amp;gt;&amp;lt;/em&amp;gt;&amp;lt;/h1&amp;gt;
+&amp;lt;p&amp;gt;&amp;lt;em&amp;gt;I recently gave a talk at the &amp;lt;a href=&amp;#34;https://sdx.community&amp;#34;&amp;gt;SDx&amp;lt;/a&amp;gt; paper club which I run on the paper &amp;lt;a href=&amp;#34;https://arxiv.org/abs/2501.12948&amp;#34;&amp;gt;DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning&amp;lt;/a&amp;gt;. I wanted to take a moment to blog out some of the talk, specifically how their reinforcement learning approach worked.&amp;lt;/em&amp;gt;&amp;lt;/p&amp;gt;
+&amp;lt;hr&amp;gt;
+
+&amp;lt;center&amp;gt;
+&amp;lt;iframe width=&amp;#34;480&amp;#34; height=&amp;#34;270&amp;#34; class=&amp;#34;rounded-xl&amp;#34; src=&amp;#34;https://www.youtube.com/embed/03VmmDJV8sM?autoplay=0&amp;#34;
+    frameborder=&amp;#34;0&amp;#34;
+    allow=&amp;#34;accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture&amp;#34;
+    allowfullscreen&amp;gt;
+&amp;lt;/iframe&amp;gt;
+&amp;lt;br/&amp;gt;
+&amp;lt;i&amp;gt;The recording the day of failed, so this is a rerecording the next morning.&amp;lt;/i&amp;gt;
+&amp;lt;/center&amp;gt;
+
+&amp;lt;hr&amp;gt;
+&amp;lt;p&amp;gt;Above is the talk (and &amp;lt;a href=&amp;#34;https://docs.google.com/presentation/d/1qcb9x68nbZ6ZNyA2UH39X_Yvkd1Ahr8Ou2jZY9COQ2o/edit?usp=sharing&amp;#34;&amp;gt;here&amp;amp;rsquo;s the slides&amp;lt;/a&amp;gt;) I gave at an &amp;lt;a href=&amp;#34;https://sdx.community&amp;#34;&amp;gt;SDx&amp;lt;/a&amp;gt; paper club. I wanted to take a moment to blog out some of the talk:&amp;lt;/p&amp;gt;</description>
+      <category>ai</category><category>deepseek</category><category>reinforcement learning</category>
+      
+    </item>
+    
+    <item>
+      <title>Liquid Time Constant Neural Networks</title>
+      <link>https://www.hlfshell.ai/posts/liquid-time-constant-neural-networks/</link>
+      <pubDate>Fri, 14 Mar 2025 13:23:09 -0500</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000008/</guid>
+      <description>&amp;lt;p&amp;gt;Last night &amp;lt;a href=&amp;#34;https://www.linkedin.com/in/adam-econ-smith/&amp;#34;&amp;gt;Adam&amp;lt;/a&amp;gt; gave a great presentation at the &amp;lt;a href=&amp;#34;https://sdx.community&amp;#34;&amp;gt;SDx&amp;lt;/a&amp;gt; paper club. The idea of using ODE solvers as an activation function was 🤯. It&amp;amp;rsquo;s heavily used in robotics, so I&amp;amp;rsquo;ll likely be doing a deep dive at some point; specifically building a neuron that uses the paper&amp;amp;rsquo;s techniques to better understand the inner workings.&amp;lt;/p&amp;gt;</description>
+      <category>ai</category><category>math</category>
+      <content:encoded><![CDATA[<p>Last night <a href="https://www.linkedin.com/in/adam-econ-smith/">Adam</a> gave a great presentation at the <a href="https://sdx.community">SDx</a> paper club. The idea of using ODE solvers as an activation function was 🤯. It&rsquo;s heavily used in robotics, so I&rsquo;ll likely be doing a deep dive at some point; specifically building a neuron that uses the paper&rsquo;s techniques to better understand the inner workings.</p>
+]]></content:encoded>
+      
+    </item>
+    
+    <item>
+      <title>DeepSeek R1</title>
+      <link>https://www.hlfshell.ai/posts/deepseek-r1-talk/</link>
+      <pubDate>Tue, 11 Mar 2025 22:05:43 -0500</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000007/</guid>
+      <description>&amp;lt;p&amp;gt;A few weeks ago I gave a talk at an SDx paper club covering the DeepSeek R1 Paper. I talked in depth about the advancements made and the implications of their success with GRPO (group relative policy optimization) powered reinforcement learning.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;The recording at the event borked so I re-recorded it the next day. Enjoy!&amp;lt;/p&amp;gt;</description>
+      <category>ai</category>
+      <content:encoded><![CDATA[<p>A few weeks ago I gave a talk at an SDx paper club covering the DeepSeek R1 Paper. I talked in depth about the advancements made and the implications of their success with GRPO (group relative policy optimization) powered reinforcement learning.</p>
+<p>The recording at the event borked so I re-recorded it the next day. Enjoy!</p>
+]]></content:encoded>
+      
+    </item>
+    
+    <item>
+      <title>eli5-equations</title>
+      <link>https://www.hlfshell.ai/posts/eli5-equations-prototype/</link>
+      <pubDate>Sun, 09 Mar 2025 22:05:43 -0500</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000006/</guid>
+      <description>&amp;lt;p&amp;gt;I&amp;amp;rsquo;ve been working on &amp;lt;a href=&amp;#34;https://github.com/hlfshell/arkainae&amp;#34;&amp;gt;arkaine&amp;lt;/a&amp;gt;&amp;amp;rsquo;s OCr service all weekend, and need a break. I&amp;amp;rsquo;ve been toying with the idea of an equation explainer that copies the style I present complicated math in my paper club presentations. I&amp;amp;rsquo;ve decided to step away from arkaine and try using it a bit in a prototype. Hence: &amp;lt;a href=&amp;#34;https://github.com/hlfshell/eli5-equations&amp;#34;&amp;gt;eli5-equations&amp;lt;/a&amp;gt;.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;Want to get a walk through of a complicated equation? Pass it in with some context and see if your evening is a bit enlightened. I&amp;amp;rsquo;ll do a further write up on this later probably.&amp;lt;/p&amp;gt;</description>
+      <category>arkaine</category><category>ai</category><category>math</category>
+      <content:encoded><![CDATA[<p>I&rsquo;ve been working on <a href="https://github.com/hlfshell/arkainae">arkaine</a>&rsquo;s OCr service all weekend, and need a break. I&rsquo;ve been toying with the idea of an equation explainer that copies the style I present complicated math in my paper club presentations. I&rsquo;ve decided to step away from arkaine and try using it a bit in a prototype. Hence: <a href="https://github.com/hlfshell/eli5-equations">eli5-equations</a>.</p>
+<p>Want to get a walk through of a complicated equation? Pass it in with some context and see if your evening is a bit enlightened. I&rsquo;ll do a further write up on this later probably.</p>
+]]></content:encoded>
+      
+    </item>
+    
+    <item>
+      <title>Mini hack-a-thon</title>
+      <link>https://www.hlfshell.ai/posts/sdx-o3-mini-hackathon/</link>
+      <pubDate>Sat, 08 Feb 2025 20:01:19 -0500</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000005/</guid>
+      <description>&amp;lt;p&amp;gt;Today I attended a &amp;lt;a href=&amp;#34;https://lu.ma/o3mini&amp;#34;&amp;gt;mini-hackathon&amp;lt;/a&amp;gt; via &amp;lt;a href=&amp;#34;https://www.sdx.community/&amp;#34;&amp;gt;SDx&amp;lt;/a&amp;gt;. I attended to solo work on some &amp;lt;a href=&amp;#34;https://github.com/hlfshell/arkaine&amp;#34;&amp;gt;arkaine&amp;lt;/a&amp;gt; agents and to be present as a mentor/advisory role for other attendees. It was a short 6 hour affair, mainly focused on playing with the new OpenAI &amp;lt;a href=&amp;#34;https://openai.com/index/openai-o3-mini/&amp;#34;&amp;gt;o3-mini&amp;lt;/a&amp;gt;. It also helps to be inspired by seeing other people creatively applying AI to a quick weekend project.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;I ended up building a great prototype of a research agent - the original goal of arkaine for myself. It needs some work - I definitely ran into rate limiting issues and need to get the agent to better understand report generation at the end. Expect this to get added in to arkaine soon. Pushing myself to finish the project in the time allotted was also a great exercise in rapid prototyping. As for the other projects - there were quite a few that wowed me. I&amp;amp;rsquo;m certainly looking forward to the next time I can dive in and code surrounded by other makers.&amp;lt;/p&amp;gt;</description>
+      <category>arkaine</category><category>ai</category><category>sdx</category>
+      <content:encoded><![CDATA[<p>Today I attended a <a href="https://lu.ma/o3mini">mini-hackathon</a> via <a href="https://www.sdx.community/">SDx</a>. I attended to solo work on some <a href="https://github.com/hlfshell/arkaine">arkaine</a> agents and to be present as a mentor/advisory role for other attendees. It was a short 6 hour affair, mainly focused on playing with the new OpenAI <a href="https://openai.com/index/openai-o3-mini/">o3-mini</a>. It also helps to be inspired by seeing other people creatively applying AI to a quick weekend project.</p>
+<p>I ended up building a great prototype of a research agent - the original goal of arkaine for myself. It needs some work - I definitely ran into rate limiting issues and need to get the agent to better understand report generation at the end. Expect this to get added in to arkaine soon. Pushing myself to finish the project in the time allotted was also a great exercise in rapid prototyping. As for the other projects - there were quite a few that wowed me. I&rsquo;m certainly looking forward to the next time I can dive in and code surrounded by other makers.</p>
+]]></content:encoded>
+      
+    </item>
+    
+    <item>
+      <title>Increased creativity by thinking longer</title>
+      <link>https://www.hlfshell.ai/posts/s1-test-time-scaling/</link>
+      <pubDate>Wed, 05 Feb 2025 15:32:00 -0500</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000004/</guid>
+      <description>&amp;lt;p&amp;gt;Here&amp;amp;rsquo;s an ingenious set of hacks to cheaply modify the behavior of existing LLMs to reason better. Most notably was the detecting the initial use of the &amp;lt;code&amp;gt;&amp;amp;lt;/think&amp;amp;gt;&amp;lt;/code&amp;gt; tag and instead replacing it with a second-guessing term (best performing was &amp;lt;strong&amp;gt;&amp;amp;ldquo;Wait&amp;amp;rdquo;&amp;lt;/strong&amp;gt;). This forced the model to think longer, which in turn improved performance on tasks significantly.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;I&amp;amp;rsquo;ll likely be doing a deeper dive for my upcoming paper club presentation.&amp;lt;/p&amp;gt;</description>
+      <category>ai</category>
+      <content:encoded><![CDATA[<p>Here&rsquo;s an ingenious set of hacks to cheaply modify the behavior of existing LLMs to reason better. Most notably was the detecting the initial use of the <code>&lt;/think&gt;</code> tag and instead replacing it with a second-guessing term (best performing was <strong>&ldquo;Wait&rdquo;</strong>). This forced the model to think longer, which in turn improved performance on tasks significantly.</p>
+<p>I&rsquo;ll likely be doing a deeper dive for my upcoming paper club presentation.</p>
+]]></content:encoded>
+      
+    </item>
+    
+    <item>
+      <title>DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning</title>
+      <link>https://www.hlfshell.ai/posts/deepseek-r1-paper-club/</link>
+      <pubDate>Tue, 04 Feb 2025 17:19:31 -0500</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000003/</guid>
+      <description>&amp;lt;p&amp;gt;We&amp;amp;rsquo;re kicking off 2025&amp;amp;rsquo;s paper club series via &amp;lt;a href=&amp;#34;https://sdx.community&amp;#34;&amp;gt;SDx&amp;lt;/a&amp;gt; again on February 18th @ 6:30 pm. I&amp;amp;rsquo;ll be presenting &amp;lt;strong&amp;gt;DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning&amp;lt;/strong&amp;gt;. Join in if you&amp;amp;rsquo;re in the area and want to deep dive some of the recent cutting edge discoveries.&amp;lt;/p&amp;gt;</description>
+      <category>ai</category><category>meetup</category>
+      <content:encoded><![CDATA[<p>We&rsquo;re kicking off 2025&rsquo;s paper club series via <a href="https://sdx.community">SDx</a> again on February 18th @ 6:30 pm. I&rsquo;ll be presenting <strong>DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning</strong>. Join in if you&rsquo;re in the area and want to deep dive some of the recent cutting edge discoveries.</p>
+]]></content:encoded>
+      
+    </item>
+    
+    <item>
+      <title>I&#39;m afraid I can&#39;t do that, Dave...</title>
+      <link>https://www.hlfshell.ai/posts/removing-llm-refusals/</link>
+      <pubDate>Tue, 04 Feb 2025 15:13:21 -0500</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000002/</guid>
+      <description>&amp;lt;p&amp;gt;I found myself looking into the effects of censorship removal from LLMs - particularly the recent popular kid on the block Deepseek R-1. It seems that the model becomes uncooperative against certain topics that don&amp;amp;rsquo;t align with party doctrine. I came a cross a generic refusals removal repository linked here which made me chuckle - it&amp;amp;rsquo;s just control vectors fine tuned into the model, which I discussed &amp;lt;a href=&amp;#34;/posts/representation-engineering&amp;#34;&amp;gt;here&amp;lt;/a&amp;gt;.&amp;lt;/p&amp;gt;</description>
+      <category>ai</category>
+      <content:encoded><![CDATA[<p>I found myself looking into the effects of censorship removal from LLMs - particularly the recent popular kid on the block Deepseek R-1. It seems that the model becomes uncooperative against certain topics that don&rsquo;t align with party doctrine. I came a cross a generic refusals removal repository linked here which made me chuckle - it&rsquo;s just control vectors fine tuned into the model, which I discussed <a href="https://www.hlfshell.ai/posts/representation-engineering">here</a>.</p>
+]]></content:encoded>
+      
+    </item>
+    
+    <item>
+      <title>(Rapidly) introducing arkaine</title>
+      <link>https://www.hlfshell.ai/posts/introducing-arkaine/</link>
+      <pubDate>Mon, 03 Feb 2025 11:35:18 -0500</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000001/</guid>
+      <description>&amp;lt;p&amp;gt;I recently gave (an unfortunately rushed) talk about &amp;lt;a href=&amp;#34;https://github.com/hlfshell/arkaine&amp;#34;&amp;gt;arkaine&amp;lt;/a&amp;gt; - a maker-focused agentic AI framework I&amp;amp;rsquo;ve been spending most of my time building. Slides for the talk are &amp;lt;a href=&amp;#34;https://docs.google.com/presentation/d/1-l4JspCHKlRoPWaXjftrOfuP3bsAID3Bje_xHzQG_kI/edit?usp=sharing&amp;#34;&amp;gt;here&amp;lt;/a&amp;gt;&amp;lt;/p&amp;gt;</description>
+      <category>ai</category>
+      <content:encoded><![CDATA[<p>I recently gave (an unfortunately rushed) talk about <a href="https://github.com/hlfshell/arkaine">arkaine</a> - a maker-focused agentic AI framework I&rsquo;ve been spending most of my time building. Slides for the talk are <a href="https://docs.google.com/presentation/d/1-l4JspCHKlRoPWaXjftrOfuP3bsAID3Bje_xHzQG_kI/edit?usp=sharing">here</a></p>
+]]></content:encoded>
+      
+    </item>
+    
+    <item>
+      <title>Diffusion Models Are Real-Time Game Engines</title>
+      <link>https://www.hlfshell.ai/posts/gamengen/</link>
+      <pubDate>Tue, 17 Sep 2024 14:25:00 -0700</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/posts/gamengen/</guid>
+      <description>&amp;lt;video width=100% controls&amp;gt;
+    &amp;lt;source src=&amp;#34;/videos/gamengen/DOOM.mp4&amp;#34; type=&amp;#34;video/mp4&amp;#34;&amp;gt;
+    Your browser does not support the video tag.
+&amp;lt;/video&amp;gt;
+    
+
+&amp;lt;p&amp;gt;Google Deepmind recently released &amp;lt;em&amp;gt;&amp;lt;strong&amp;gt;Diffusion Models Are Real-Time Game Engines&amp;lt;/strong&amp;gt;&amp;lt;/em&amp;gt; [&amp;lt;a href=&amp;#34;https://gamengen.github.io/&amp;#34;&amp;gt;Site&amp;lt;/a&amp;gt;] | [&amp;lt;a href=&amp;#34;https://arxiv.org/pdf/2408.14837&amp;#34;&amp;gt;Paper&amp;lt;/a&amp;gt;], a fascinating paper wherein a modified &amp;lt;a href=&amp;#34;https://arxiv.org/pdf/2112.10752&amp;#34;&amp;gt;Stable Diffusion model&amp;lt;/a&amp;gt; acts as the game engine for the classic game of &amp;lt;em&amp;gt;DOOM&amp;lt;/em&amp;gt;. Player actions are fed directly into the model (which they called &amp;lt;code&amp;gt;GameNGen&amp;lt;/code&amp;gt;), which outputs a generated image of the next frame 20 times a second. The game state and display is entirely handled by the model itself.&amp;lt;/p&amp;gt;</description>
+      <category>ai</category><category>diffusion</category><category>world models</category>
+      
+    </item>
+    
+    <item>
+      <title>Google DeepMind&#39;s Grandmaster-Level Chess Without Search</title>
+      <link>https://www.hlfshell.ai/posts/deepmind-grandmaster-chess-without-search/</link>
+      <pubDate>Mon, 12 Aug 2024 09:30:00 -0700</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/posts/deepmind-grandmaster-chess-without-search/</guid>
+      <description>&amp;lt;h1 id=&amp;#34;tldr&amp;#34;&amp;gt;&amp;lt;em&amp;gt;tl;dr&amp;lt;/em&amp;gt;&amp;lt;/h1&amp;gt;
+&amp;lt;p&amp;gt;&amp;lt;em&amp;gt;Google DeepMind released a paper claiming that, without search, a transformer architecture can be utilized to achieve grandmaster level play in chess. But what does that mean? I&amp;amp;rsquo;m giving a &amp;lt;a href=&amp;#34;https://lu.ma/1ionnmtn&amp;#34;&amp;gt;paper club&amp;lt;/a&amp;gt; talk on the subject, so I decided to write up my own analysis of the paper.&amp;lt;/em&amp;gt;&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;[&amp;lt;a href=&amp;#34;https://arxiv.org/abs/2402.04494&amp;#34;&amp;gt;Paper&amp;lt;/a&amp;gt;] | [&amp;lt;a href=&amp;#34;https://github.com/google-DeepMind/searchless_chess&amp;#34;&amp;gt;Code&amp;lt;/a&amp;gt;] | [&amp;lt;a href=&amp;#34;https://docs.google.com/presentation/d/1gvmQo0pCujpqhTabphbI_a3-qk8o7xKXvQMUUovw6Ks/edit?usp=sharing&amp;#34;&amp;gt;My Slides&amp;lt;/a&amp;gt;]&amp;lt;/p&amp;gt;
+&amp;lt;hr&amp;gt;
+&amp;lt;h1 id=&amp;#34;chess-without-search&amp;#34;&amp;gt;Chess Without* Search&amp;lt;/h1&amp;gt;
+&amp;lt;p&amp;gt;This paper got a fair amount of press, but it seems that much of the discussion surrounding it is confused. This is partially due to the title of the paper, and partially due to the hype cycle press that surround AI research. It isn&amp;amp;rsquo;t a groundbreaking &amp;lt;em&amp;gt;chess&amp;lt;/em&amp;gt; paper; but it &amp;lt;em&amp;gt;is&amp;lt;/em&amp;gt; an interesting paper demonstrating capabilities of self-attention architectures and their ability to grasp complex domains.&amp;lt;/p&amp;gt;</description>
+      <category>ai</category><category>chess</category>
+      
+    </item>
+    
+  </channel>
+</rss>

@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<html class="not-ready text-base" style="--bg: "
+  lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, shrink-to-fit=no"
+  />
+
+  
+  <title>Multi-Turn Credit Assignment with LLM Agents - hlfshell</title>
+
+  <link rel="canonical" href="https://www.hlfshell.ai/posts/multi-turn-credit-assignment/" />
+  <meta name="keywords" content="article, ai, agents, reinforcement learning" />
+
+  
+  <meta name="theme-color" />
+
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  
+  
+  
+  <meta name="description" content="tldr;
+A paper caught my eye, proposing a way to treat individual agent calls in multi-turn agent training as individual steps. The key contribution - an easy, intuitive method of assigning credit to each step, for quicker training.
+
+
+
+
+
+
+
+[Paper] | [Slides] | [Video]
+
+Introduction
+A paper - Reinforcing Multi-Turn Reasoning in LLM Agents via Turn-Level Credit Assignment - caught my eye, prompting me to present a paper club on it. the paper presents a simple, novel idea in how to mathematically assign credit to an agent with multi-turn trajectories. While focused on agentic LLM training (and even then in a critizisable limited manner), I suspect that it could be applied to additional model archetypes." />
+  <meta name="author" content="Keith Chester" />
+  
+
+  
+  
+  
+  
+  
+  
+  
+  <link rel="preload stylesheet" as="style" href="https://www.hlfshell.ai/main.min.49015fcd024b0c5ec1aaa8a12d109cd8687a4d0c8c16e1005838383fadb28608.css" />
+
+  
+  <script
+    defer
+    src="https://www.hlfshell.ai/highlight.min.js"
+    onload="document.querySelectorAll('pre code:not([data-lang])').forEach((block) => hljs.highlightElement(block));"
+  ></script>
+  
+
+  
+  
+  
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/images/avatar.png" />
+  
+  
+
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/github.svg" />
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/rss.svg" />
+  
+  
+
+  
+  
+  <link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/katex.min.css"
+  integrity="sha384-lPx0C4zIUZLpveABMwOFcFeGZwsvKBJfhJ85FN1PYOV7xApBcFMhcAEMVKF8loOI"
+  crossorigin="anonymous"
+/>
+<script
+  defer
+  src="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/katex.min.js"
+  integrity="sha384-19KE2cFb3U+RUWmyhBz7aLOGDG8WrRC6hE3oY/HTZZlAAVWYTdmvLC//+TIV3zUx"
+  crossorigin="anonymous"
+></script>
+<script
+  defer
+  src="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/contrib/auto-render.min.js"
+  integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz"
+  crossorigin="anonymous"
+  onload="renderMathInElement(document.body);"
+></script>
+
+  
+  
+  
+
+  
+  <link rel="icon" href="https://www.hlfshell.ai/favicon.ico" />
+  <link rel="apple-touch-icon" href="https://www.hlfshell.ai/apple-touch-icon.png" />
+
+  
+  <meta name="generator" content="Hugo 0.166.0">
+
+  
+  
+
+  
+  
+  
+  
+  
+  <meta property="og:url" content="https://www.hlfshell.ai/posts/multi-turn-credit-assignment/">
+	<meta property="og:site_name" content="hlfshell">
+	<meta property="og:title" content="Multi-Turn Credit Assignment with LLM Agents">
+	<meta property="og:description" content="tldr; A paper caught my eye, proposing a way to treat individual agent calls in multi-turn agent training as individual steps. The key contribution - an easy, intuitive method of assigning credit to each step, for quicker training.
+[Paper] | [Slides] | [Video]
+Introduction A paper - Reinforcing Multi-Turn Reasoning in LLM Agents via Turn-Level Credit Assignment - caught my eye, prompting me to present a paper club on it. the paper presents a simple, novel idea in how to mathematically assign credit to an agent with multi-turn trajectories. While focused on agentic LLM training (and even then in a critizisable limited manner), I suspect that it could be applied to additional model archetypes.">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2025-07-10T09:32:49-07:00">
+		<meta property="article:modified_time" content="2025-07-10T09:32:49-07:00">
+		<meta property="article:tag" content="Articles">
+		<meta property="article:tag" content="Ai">
+		<meta property="article:tag" content="Agents">
+		<meta property="article:tag" content="Reinforcement Learning">
+
+  
+  
+	<meta itemprop="name" content="Multi-Turn Credit Assignment with LLM Agents">
+	<meta itemprop="description" content="tldr; A paper caught my eye, proposing a way to treat individual agent calls in multi-turn agent training as individual steps. The key contribution - an easy, intuitive method of assigning credit to each step, for quicker training.
+[Paper] | [Slides] | [Video]
+Introduction A paper - Reinforcing Multi-Turn Reasoning in LLM Agents via Turn-Level Credit Assignment - caught my eye, prompting me to present a paper club on it. the paper presents a simple, novel idea in how to mathematically assign credit to an agent with multi-turn trajectories. While focused on agentic LLM training (and even then in a critizisable limited manner), I suspect that it could be applied to additional model archetypes.">
+	<meta itemprop="datePublished" content="2025-07-10T09:32:49-07:00">
+	<meta itemprop="dateModified" content="2025-07-10T09:32:49-07:00">
+	<meta itemprop="wordCount" content="957">
+	<meta itemprop="keywords" content="Articles,Ai,Agents,Reinforcement Learning">
+  
+  
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Multi-Turn Credit Assignment with LLM Agents">
+	<meta name="twitter:description" content="tldr; A paper caught my eye, proposing a way to treat individual agent calls in multi-turn agent training as individual steps. The key contribution - an easy, intuitive method of assigning credit to each step, for quicker training.
+[Paper] | [Slides] | [Video]
+Introduction A paper - Reinforcing Multi-Turn Reasoning in LLM Agents via Turn-Level Credit Assignment - caught my eye, prompting me to present a paper club on it. the paper presents a simple, novel idea in how to mathematically assign credit to an agent with multi-turn trajectories. While focused on agentic LLM training (and even then in a critizisable limited manner), I suspect that it could be applied to additional model archetypes.">
+
+  
+  
+</head>
+
+
+<body class="text-black duration-200 ease-out dark:text-white">
+  <header class="mx-auto flex h-[5rem] max-w-5xl px-8 lg:justify-center">
+    <div class="relative z-50 mr-auto flex items-center">
+        <a class="-translate-x-[1px] -translate-y-[1px] text-2xl font-semibold" href="https://www.hlfshell.ai/">
+      <div class="text-center font-medium flex items-center justify-center" style="gap: 1.2rem;">
+                hlfshell
+        <img src="/images/avatar.png" alt="Keith Chester" class="rounded-full" style="display: inline; width:30px">
+            </div>
+        </a>
+    </div>
+
+    <button class="btn-menu relative z-50 -mr-8 flex h-[5rem] w-[5rem] shrink-0 cursor-pointer flex-col items-center justify-center gap-2.5 lg:hidden"
+        type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation"></button>
+
+    
+    <script>
+        
+        const htmlClass = document.documentElement.classList;
+        setTimeout(() => {
+            htmlClass.remove('not-ready');
+        }, 10);
+
+        
+        const btnMenu = document.querySelector('.btn-menu');
+        btnMenu.addEventListener('click', () => {
+            btnMenu.setAttribute('aria-expanded', htmlClass.toggle('open'));
+        });
+    </script>
+
+    <div id="site-navigation"
+        class="nav-wrapper fixed inset-x-0 top-full z-40 flex h-full select-none flex-col justify-center pb-16 duration-200 dark:bg-black lg:static lg:h-auto lg:flex-row lg:!bg-transparent lg:pb-0 lg:transition-none">
+        <div id="nav-bg" class="container mx-auto px-4">
+            <div id="nav-links" class="flex flex-col lg:flex-row justify-center items-center w-full">
+                <nav class="lg:flex lg:flex-row lg:items-center lg:space-x-6 w-full justify-center"
+                    style="padding-right: 15px;">
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal" href="/posts/">Posts</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal" href="/articles/">Articles</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal"
+                        href="/projects">Projects</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal"
+                        href="/talks">Talks</a>
+                </nav>
+            </div>
+
+            
+            <nav class="mt-12 flex justify-center space-x-10 lg:mt-0 lg:items-center lg:space-x-6">
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/email.png)" href="mailto:keith@hlfshell.ai" aria-label="Email">
+                </a>
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/discord.png)" href="https://discord.com/users/164461831182614528" aria-label="Discord">
+                </a>
+                
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/github.svg)"
+                    href="https://github.com/hlfshell"
+                    target="_blank" rel="me">
+                    github
+                </a>
+                
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/rss.svg)"
+                    href="https://www.hlfshell.ai/index.xml"
+                    target="_blank" rel="alternate">
+                    rss
+                </a>
+                
+            </nav>
+            
+        </div>
+    </div>
+</header>
+
+
+  <main
+    class="site-main prose prose-neutral relative mx-auto min-h-[calc(100%-10rem)] max-w-3xl px-8 pb-24 pt-16 dark:prose-invert">
+    
+<article class="post post-detail" data-post-url="/posts/multi-turn-credit-assignment/" data-article="true">
+  <header class="mb-10">
+    <a class="article-label" href="/articles/">Article</a>
+    
+    <h1 class="my-0! pb-2.5">Multi-Turn Credit Assignment with LLM Agents</h1>
+    <p class="text-sm opacity-60"><time datetime="2025-07-10T09:32:49-07:00">Jul 10, 2025</time> · Keith Chester</p>
+    
+<nav class="post-keywords not-prose" aria-label="Post keywords">
+  <a href="/tags/ai/" rel="tag">ai</a><a href="/tags/agents/" rel="tag">agents</a><a href="/tags/reinforcement-learning/" rel="tag">reinforcement learning</a>
+</nav>
+
+
+  </header>
+  
+
+
+
+
+
+
+
+
+
+  <section class="post-content"><h1 id="tldr"><em><strong>tldr;</strong></em></h1>
+<p><em>A paper caught my eye, proposing a way to treat individual agent calls in multi-turn agent training as individual steps. The key contribution - an easy, intuitive method of assigning credit to each step, for quicker training.</em></p>
+
+<center>
+<iframe width="480" height="270" class="rounded-xl" src="https://www.youtube.com/embed/85pcXwmespY?autoplay=0"
+    frameborder="0"
+    allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowfullscreen>
+</iframe>
+<br/>
+</center>
+
+<p>[<a href="https://arxiv.org/abs/2505.11821">Paper</a>] | [<a href="https://docs.google.com/presentation/d/10jIWbB6SEWsfYOVM5oKRX_74koRTkykYXNFLgGFJrQQ/edit?usp=sharing">Slides</a>] | [<a href="https://www.youtube.com/watch?v=85pcXwmespY">Video</a>]</p>
+<hr>
+<h2 id="introduction">Introduction</h2>
+<p>A paper - <a href="https://arxiv.org/abs/2505.11821">Reinforcing Multi-Turn Reasoning in LLM Agents via Turn-Level Credit Assignment</a> - caught my eye, prompting me to present a paper club on it. the paper presents a simple, novel idea in how to mathematically assign credit to an agent with multi-turn trajectories. While focused on agentic LLM training (and even then in a critizisable limited manner), I suspect that it could be applied to additional model archetypes.</p>
+<hr>
+<h2 id="the-challenge">The Challenge</h2>
+<p>Reinforcement learning can be notoriously difficult in complex domains because it&rsquo;s hard to tell the model exactly what actions were beneficial or detrimental. How can you determine, mathematically, what actions directly contributed to a specific outcome? Even with experts designing heuristics and engineering rewards to build a set curriculum, there&rsquo;s still a disconnect from the final score, the model&rsquo;s behavior, and the resulting adjustment to the model from the outcome.</p>
+<p>Consider a robot arm being trained to throw a basketball through a hoop. You <em>could</em> design a set of rewards wherein you can reward picking up the ball, tossing it at a set speed, the arc of the ball, and proximity of the ball to the net. This doesn&rsquo;t really work in practice though - it is unclear when the rewards are jumbled together what actions actually contributed to the final reward as they&rsquo;re all combined when it comes time to adjust the model. Plus reinforcement learning is notorious at finding ways to &ldquo;cheat&rdquo; scores - as demonstrated when <a href="/posts/evolving-traffic-control/">I tried to evolve traffic light controllers</a>.</p>
+<p>The more common alternative is to utilize <strong>sparse rewards</strong> - reward only <code>0</code> or <code>1</code> to the agent if it succeeds what you want it to do, or not. We&rsquo;ve acheived amazing things with this simple framework, but it means that long running continuous tasks or multi-step tasks are very difficult to train. This is one of the prime reasons reinforcement learning is so sample inefficient and often difficult to reproduce stable behavior.</p>
+<hr>
+<h2 id="turn-level-training">Turn-Level Training</h2>
+<p>Typically, training a model to perform a multi-step task would look like the following (note that the paper, and my talk, focuses on LLM agents, but this could in theory be applied to any agent architecture):</p>
+<p><img src="/images/multi-turn-credit-assignment/back_prop.png" alt="Standard Agent Training"></p>
+<p>The core idea - the agent produces an output based on a state, which is fed into the same agent agent again (for the LLMs, it&rsquo;s a set of tokens in the generated prompt - it&rsquo;s the observation of state for more basic models). This is repeated for each turn (be it a predefined length or variable), until we hit a terminal state. The reward is then calculated in whatever manner the designers have chosen, and then a back propagation (or whatever methodology for adjusting model the model). The longer the series of steps (turns, for this paper), the more disconnect between what the model did at an earlier step than the final outcome.</p>
+<p>The paper&rsquo;s authors suggest an alternative:</p>
+<p><img src="/images/multi-turn-credit-assignment/multi_turn_backprop.png" alt="Multi Turn Back Prop"></p>
+<p>For a singular trajectory rollout, take the model output for the individual steps and apply a calculated turn-based reward that also incorporates some ratio of the final outcome. The authors adjusted <code>GRPO</code> (which I talk about at length <a href="/posts/grpo/">here</a>) - which is an adjustment of PPO for LLM training, discussed <a href="/posts/ppo-pick-and-place/">here</a> - but this technique adaptable to any learning algorithm. The mathematics are as such (with latex coloring aided by my <a href="https://eli5equation.com/">ELI5 Equation Tool</a>):</p>
+<p><img src="/images/multi-turn-credit-assignment/GRPO_explained.png" alt="GRPO"></p>
+<p>The core change from standard GRPO lies within the advantage term. Advantage is typically:</p>
+<p>$$A_i = \frac{Q_i(s, a)}{V(s)}$$</p>
+<p>Where <code>Q</code> is the Q-value - the reward given for a given state and the resulting action - and <code>V</code> is the value function - the expected return for a given state. Or, reworded - <em>how good</em> is the action we took from this state versus <em>the expected average</em> of what one would achieve in that state. This makes the <code>A</code> advantage a measure of <em><strong>how good or bad was this action compared to what we could normally achieve in that state</strong></em>? To incorpoate multi-turn rewards for that specific turn, we instead do:</p>
+<p><img src="/images/multi-turn-credit-assignment/advantage_eq.png" alt="MT-GRPO Advantage Equation"></p>
+<p>For non terminal turns, the advantage is the resulting turn reward scored with the added final outcome reward score multiplied by a value <code>λ</code> (a relevance factor). For terminal turns, the advantage is just the final outcome reward score. The relevance in this paper was set to <code>0.2</code>, but could be a hyperparameter adjusted if you know the expected turn action (which was the case in this paper) or for the particular tool activation the agent chose.</p>
+<p>The math, clarified:</p>
+<p><img src="/images/multi-turn-credit-assignment/advantage_eq_explained.png" alt="Advantage explanation"></p>
+<p>This subtle change empowers the agent to better attribute success and failure, resulting in stronger learning signals and overall improved reasoning capabilities. It&rsquo;s clever in its simplicity.</p>
+<hr>
+<h2 id="limitations-and-open-questions">Limitations and Open Questions</h2>
+<p>While the results are promising, the paper has a notably narrow scope The environment used a simplified Wikipedia search and answer task, limiting itself to a hard-set expected 2-turn agent. It also uses simplified <code>verifiers</code> - their term for the logic checking LLM model output to generate rewards.</p>
+<p>This leaves me with a few open questions</p>
+<ul>
+<li>How well does the multi-turn advantage generalize to more dynamic and less structured environments? Or non LLM focused models?</li>
+<li>Does this methodology hold up on variable length or longer turn agents?</li>
+<li>Could integrating richer reward generation models, like DeepSeek&rsquo;s <strong>GRM</strong> (<a href="/posts/deepseek-grm-spct/">discussed here</a>), further enhance the method&rsquo;s flexibility and capability?</li>
+</ul>
+<p>I am <em>fascinated</em> by the idea of having a complex robotics agent utilizing this to generalize a model&rsquo;s performance in long term mixed-action tasks by utilizing a generative reward model approach with this.</p>
+</section>
+  <footer class="mt-12"><a href="/posts/">← All posts</a></footer>
+</article>
+
+  </main>
+
+  <footer class="opaco mx-auto flex h-[5rem] max-w-3xl items-center px-8 text-[0.9em] opacity-60">
+  <div class="mr-auto">
+    &copy; 2026
+    <a class="link" href="https://www.hlfshell.ai/">Keith Chester</a>
+  </div>
+</footer>
+  
+<div id="dark-mode-toggle-container" class="dark-mode-toggle-desktop">
+  <button
+    id="dark-mode-toggle-btn"
+    aria-label="Toggle dark mode"
+    class="dark-mode-btn"
+  >
+    <svg id="dark-mode-icon-sun" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+    <svg id="dark-mode-icon-moon" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+  </button>
+</div>
+
+
+<button
+  id="dark-mode-toggle-btn-mobile"
+  aria-label="Toggle dark mode"
+  class="dark-mode-btn-mobile"
+  style="display: none;"
+>
+  <svg id="dark-mode-icon-sun-mobile" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="5"></circle>
+    <line x1="12" y1="1" x2="12" y2="3"></line>
+    <line x1="12" y1="21" x2="12" y2="23"></line>
+    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+    <line x1="1" y1="12" x2="3" y2="12"></line>
+    <line x1="21" y1="12" x2="23" y2="12"></line>
+    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+  </svg>
+  <svg id="dark-mode-icon-moon-mobile" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+  </svg>
+</button>
+
+<script src="/dark-mode.min.b568a66b0d7c0efda3c292bc00af70bad247e2bb74ed44de8738b70e2fd14e98.js"></script>
+
+  <script>
+    function updateSelectedImage(src, thumbnail) {
+        const gallery = thumbnail.closest('.post');
+        const selectedImage = gallery.querySelector('.selected-image');
+        if (!selectedImage) return;
+        selectedImage.src = src;
+
+        
+        const thumbnails = gallery.querySelectorAll('.thumbnail-image');
+        thumbnails.forEach(img => img.classList.remove('selected-thumbnail'));
+
+        
+        thumbnail.classList.add('selected-thumbnail');
+    }
+
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.post').forEach(gallery => {
+            const firstThumbnail = gallery.querySelector('.thumbnail-image');
+            if (firstThumbnail) updateSelectedImage(firstThumbnail.src, firstThumbnail);
+        });
+    });
+</script>
+
+</body>
+
+</html>

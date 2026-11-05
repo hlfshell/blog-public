@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<html class="not-ready text-base" style="--bg: "
+  lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, shrink-to-fit=no"
+  />
+
+  
+  <title>Reinforcement Learning with a Pick and Place Robotic Arm - hlfshell</title>
+
+  <link rel="canonical" href="https://www.hlfshell.ai/posts/ppo-pick-and-place/" />
+  <meta name="keywords" content="article, robotics, reinforcement learning" />
+
+  
+  <meta name="theme-color" />
+
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  
+  
+  
+  <meta name="description" content="tldr
+I created a custom robotic arm environment where the arm is rewarded if it sorts shapes a certain way, and then punished if it knocks them off a table. I used OpenAI&rsquo;s PPO method to be somewhat successful. If you want to skip to the code, go here.
+
+The why
+Reinforcement learning is a topic that&rsquo;s endlessly fascinating to me. I had great success working through Deep Reinforcement Learning in Action, creating a generic Deep Q solver for several classic OpenAI gym environments. (You can find my work on that here). Observe terrified astronauts as HAL takes control and attempts to get them to the surface of the moon:" />
+  <meta name="author" content="Keith Chester" />
+  
+
+  
+  
+  
+  
+  
+  
+  
+  <link rel="preload stylesheet" as="style" href="https://www.hlfshell.ai/main.min.49015fcd024b0c5ec1aaa8a12d109cd8687a4d0c8c16e1005838383fadb28608.css" />
+
+  
+  <script
+    defer
+    src="https://www.hlfshell.ai/highlight.min.js"
+    onload="document.querySelectorAll('pre code:not([data-lang])').forEach((block) => hljs.highlightElement(block));"
+  ></script>
+  
+
+  
+  
+  
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/images/avatar.png" />
+  
+  
+
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/github.svg" />
+  
+  <link rel="preload" as="image" href="https://www.hlfshell.ai/rss.svg" />
+  
+  
+
+  
+  
+  <link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/katex.min.css"
+  integrity="sha384-lPx0C4zIUZLpveABMwOFcFeGZwsvKBJfhJ85FN1PYOV7xApBcFMhcAEMVKF8loOI"
+  crossorigin="anonymous"
+/>
+<script
+  defer
+  src="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/katex.min.js"
+  integrity="sha384-19KE2cFb3U+RUWmyhBz7aLOGDG8WrRC6hE3oY/HTZZlAAVWYTdmvLC//+TIV3zUx"
+  crossorigin="anonymous"
+></script>
+<script
+  defer
+  src="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/contrib/auto-render.min.js"
+  integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz"
+  crossorigin="anonymous"
+  onload="renderMathInElement(document.body);"
+></script>
+
+  
+  
+  
+
+  
+  <link rel="icon" href="https://www.hlfshell.ai/favicon.ico" />
+  <link rel="apple-touch-icon" href="https://www.hlfshell.ai/apple-touch-icon.png" />
+
+  
+  <meta name="generator" content="Hugo 0.166.0">
+
+  
+  
+
+  
+  
+  
+  
+  
+  <meta property="og:url" content="https://www.hlfshell.ai/posts/ppo-pick-and-place/">
+	<meta property="og:site_name" content="hlfshell">
+	<meta property="og:title" content="Reinforcement Learning with a Pick and Place Robotic Arm">
+	<meta property="og:description" content="tldr I created a custom robotic arm environment where the arm is rewarded if it sorts shapes a certain way, and then punished if it knocks them off a table. I used OpenAI’s PPO method to be somewhat successful. If you want to skip to the code, go here.
+The why Reinforcement learning is a topic that’s endlessly fascinating to me. I had great success working through Deep Reinforcement Learning in Action, creating a generic Deep Q solver for several classic OpenAI gym environments. (You can find my work on that here). Observe terrified astronauts as HAL takes control and attempts to get them to the surface of the moon:">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2023-08-02T10:20:16-07:00">
+		<meta property="article:modified_time" content="2023-08-02T10:20:16-07:00">
+		<meta property="article:tag" content="Articles">
+		<meta property="article:tag" content="Robotics">
+		<meta property="article:tag" content="Reinforcement Learning">
+
+  
+  
+	<meta itemprop="name" content="Reinforcement Learning with a Pick and Place Robotic Arm">
+	<meta itemprop="description" content="tldr I created a custom robotic arm environment where the arm is rewarded if it sorts shapes a certain way, and then punished if it knocks them off a table. I used OpenAI’s PPO method to be somewhat successful. If you want to skip to the code, go here.
+The why Reinforcement learning is a topic that’s endlessly fascinating to me. I had great success working through Deep Reinforcement Learning in Action, creating a generic Deep Q solver for several classic OpenAI gym environments. (You can find my work on that here). Observe terrified astronauts as HAL takes control and attempts to get them to the surface of the moon:">
+	<meta itemprop="datePublished" content="2023-08-02T10:20:16-07:00">
+	<meta itemprop="dateModified" content="2023-08-02T10:20:16-07:00">
+	<meta itemprop="wordCount" content="7252">
+	<meta itemprop="keywords" content="Articles,Robotics,Reinforcement Learning">
+  
+  
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Reinforcement Learning with a Pick and Place Robotic Arm">
+	<meta name="twitter:description" content="tldr I created a custom robotic arm environment where the arm is rewarded if it sorts shapes a certain way, and then punished if it knocks them off a table. I used OpenAI’s PPO method to be somewhat successful. If you want to skip to the code, go here.
+The why Reinforcement learning is a topic that’s endlessly fascinating to me. I had great success working through Deep Reinforcement Learning in Action, creating a generic Deep Q solver for several classic OpenAI gym environments. (You can find my work on that here). Observe terrified astronauts as HAL takes control and attempts to get them to the surface of the moon:">
+
+  
+  
+</head>
+
+
+<body class="text-black duration-200 ease-out dark:text-white">
+  <header class="mx-auto flex h-[5rem] max-w-5xl px-8 lg:justify-center">
+    <div class="relative z-50 mr-auto flex items-center">
+        <a class="-translate-x-[1px] -translate-y-[1px] text-2xl font-semibold" href="https://www.hlfshell.ai/">
+      <div class="text-center font-medium flex items-center justify-center" style="gap: 1.2rem;">
+                hlfshell
+        <img src="/images/avatar.png" alt="Keith Chester" class="rounded-full" style="display: inline; width:30px">
+            </div>
+        </a>
+    </div>
+
+    <button class="btn-menu relative z-50 -mr-8 flex h-[5rem] w-[5rem] shrink-0 cursor-pointer flex-col items-center justify-center gap-2.5 lg:hidden"
+        type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation"></button>
+
+    
+    <script>
+        
+        const htmlClass = document.documentElement.classList;
+        setTimeout(() => {
+            htmlClass.remove('not-ready');
+        }, 10);
+
+        
+        const btnMenu = document.querySelector('.btn-menu');
+        btnMenu.addEventListener('click', () => {
+            btnMenu.setAttribute('aria-expanded', htmlClass.toggle('open'));
+        });
+    </script>
+
+    <div id="site-navigation"
+        class="nav-wrapper fixed inset-x-0 top-full z-40 flex h-full select-none flex-col justify-center pb-16 duration-200 dark:bg-black lg:static lg:h-auto lg:flex-row lg:!bg-transparent lg:pb-0 lg:transition-none">
+        <div id="nav-bg" class="container mx-auto px-4">
+            <div id="nav-links" class="flex flex-col lg:flex-row justify-center items-center w-full">
+                <nav class="lg:flex lg:flex-row lg:items-center lg:space-x-6 w-full justify-center"
+                    style="padding-right: 15px;">
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal" href="/posts/">Posts</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal" href="/articles/">Articles</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal"
+                        href="/projects">Projects</a>
+                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal"
+                        href="/talks">Talks</a>
+                </nav>
+            </div>
+
+            
+            <nav class="mt-12 flex justify-center space-x-10 lg:mt-0 lg:items-center lg:space-x-6">
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/email.png)" href="mailto:keith@hlfshell.ai" aria-label="Email">
+                </a>
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/discord.png)" href="https://discord.com/users/164461831182614528" aria-label="Discord">
+                </a>
+                
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/github.svg)"
+                    href="https://github.com/hlfshell"
+                    target="_blank" rel="me">
+                    github
+                </a>
+                
+                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+                    style="--url: url(/rss.svg)"
+                    href="https://www.hlfshell.ai/index.xml"
+                    target="_blank" rel="alternate">
+                    rss
+                </a>
+                
+            </nav>
+            
+        </div>
+    </div>
+</header>
+
+
+  <main
+    class="site-main prose prose-neutral relative mx-auto min-h-[calc(100%-10rem)] max-w-3xl px-8 pb-24 pt-16 dark:prose-invert">
+    
+<article class="post post-detail" data-post-url="/posts/ppo-pick-and-place/" data-article="true">
+  <header class="mb-10">
+    <a class="article-label" href="/articles/">Article</a>
+    
+    <h1 class="my-0! pb-2.5">Reinforcement Learning with a Pick and Place Robotic Arm</h1>
+    <p class="text-sm opacity-60"><time datetime="2023-08-02T10:20:16-07:00">Aug 2, 2023</time> · Keith Chester</p>
+    
+<nav class="post-keywords not-prose" aria-label="Post keywords">
+  <a href="/tags/robotics/" rel="tag">robotics</a><a href="/tags/reinforcement-learning/" rel="tag">reinforcement learning</a>
+</nav>
+
+
+  </header>
+  
+
+
+
+
+
+
+
+
+
+  <section class="post-content"><h1 id="tldr">tldr</h1>
+<p><em>I created a custom robotic arm environment where the arm is rewarded if it sorts shapes a certain way, and then punished if it knocks them off a table. I used OpenAI&rsquo;s PPO method to be somewhat successful. If you want to skip to the code, go <a href="https://github.com/hlfshell/rbe595-rl-project">here</a>.</em></p>
+<p><img src="/images/ppo-pick-and-place/1block.gif" alt="Results"></p>
+<h1 id="the-why">The why</h1>
+<p>Reinforcement learning is a topic that&rsquo;s endlessly fascinating to me. I had great success working through <a href="https://www.manning.com/books/deep-reinforcement-learning-in-action">Deep Reinforcement Learning in Action</a>, creating a generic Deep Q solver for several classic OpenAI gym environments. (You can find my work on that <a href="https://github.com/hlfshell/deep_q_network">here</a>). Observe terrified astronauts as HAL takes control and attempts to get them to the surface of the moon:</p>
+<p><img src="/images/ppo-pick-and-place/lunar_lander.gif" alt="Deep Q Lunar Lander"></p>
+<p>This was fun, but I wanted to try and get a closer to real-life applications of the tech. When my robotics reinforcement learning class came to a close, I really wanted to do the final project with a realistic robotics-oriented task. I also wanted to try a continuous action space problem, since my established knowledge of reinforcement learning was completely around discrete action spaces. With less than 3 weeks to do a complete project, I got to work.</p>
+<h1 id="worlds-to-choose">Worlds to choose</h1>
+<p>I began looking for virtual environments I could get a quasi-realistic setup. I found numerous environments recommended for OpenAI&rsquo;s <code>gym</code>, a python library created to create a generic interface for experimenting with RL techniques. Unfortunately OpenAI abandoned <code>gym</code> ages ago (OpenAI generally abandoned most of their robotics and RL research in favor of their language models, for better or worse). A new group created <code>gymnasium</code>, an open source port that is still maintained, while trying to maintain the same interface. It&rsquo;s a great project, but this is just the symptom of a problem with a lot of RL work - specifically, a lot of environments aren&rsquo;t well maintained.</p>
+<p>Many of the environments that I came across was a pain to get working, requiring deprecated Python versions like <code>3.6</code> or deprecated versions of <code>gym</code> (and not compatible with <code>gymnasium</code>). Even while utilizing custom virtual environments for Python, installing the older versions (which can be a pain to get running by themselves) there tended to be bugs a lot of buggy environments. What seems to be the case with academic-focused code is that once the project is debuted and the paper submitted, there is little incentive to continue to support the endeavor. Of course I say this with my own open source work getting similar treatment. Pot, kettle, black, etc.</p>
+<p>Below I list a few of the cooler environments I found that maybe you can use for your own RL projects, but keep in mind that some of them are going to require some elbow grease to get running. Similarly, if you aim to do this kind of work yourself, expect there to be headaches early in getting the environments to run. Considered environments were:</p>
+<ul>
+<li><a href="https://github.com/PKU-MARL/DexterousHands/">Dexterous Hands</a> - an extremely cool simulator based off of OpenAI&rsquo;s <a href="https://openai.com/research/learning-dexterity">dexterity robotics research</a>.
+<img src="/images/ppo-pick-and-place/dexhands.gif" alt="Dexterous Hands"></li>
+<li><a href="https://dexterous-manipulation.github.io/">Dexterous Gym</a> - similar to the above, with an additional <a href="https://arxiv.org/abs/2009.05104">paper</a> for reference.
+<img src="/images/ppo-pick-and-place/dexgym.gif" alt="Dexterous Gym"></li>
+<li><a href="https://clvrai.github.io/furniture/">IKEA Furniture Building</a> - utilize various robotic arm platforms to try and assemble IKEA furniture, created for evaluating learning algorithms.
+<img src="/images/ppo-pick-and-place/ikea.gif" alt="IKEA"></li>
+<li><a href="https://github.com/Unity-Technologies/ml-agents/blob/develop/docs/Learning-Environment-Examples.md">Unity Learning Environments</a> - More game-oriented, which would be fine if it wasn&rsquo;t for my preference of a robotics-oriented focus. Also it&rsquo;s been awhile since I&rsquo;ve done anything in C++ or Unity, so it would require significant effort to ramp back to a productive level with it.
+<img src="/images/ppo-pick-and-place/unitysoccer.png" alt="Unity Learning Environments"></li>
+<li><a href="https://github.com/qgallouedec/panda-gym">Panda-Gym</a> - a <code>gym</code> style library based off of the collaborative 7-axis Panda robot arm, it presents several pre-made tasks and had good support for custom building your own environment. It was built on <code>pybullet</code> which meant I could tap into some physics engine features too like collision detection.
+<img src="/images/ppo-pick-and-place/pandastack.png" alt="Panda Gym"></li>
+</ul>
+<p>&hellip;and many, many more.</p>
+<p>A fully custom environment was an option as well. As long as the environment can simulate a realistic robotic scenario and be controllable/configurable for repeated automated usage it&rsquo;s an option. I looked into possible using <a href="https://cyberbotics.com/">Webots</a>, <a href="https://gazebosim.org/home">Gazebo</a> via ROS, and <a href="https://pybullet.org/wordpress/">PyBullet</a> to create a custom environment. Our three week timeline and my complete lack of skill in modeling meant that I couldn&rsquo;t realistically pursue this avenue. I had created multiple custom environments in <a href="https://www.pygame.org/news">Pygame</a> but I&rsquo;m not sure you can do 3d in Pygame, and I&rsquo;d have to code the entirety of a physics engine. Eep.</p>
+<p>One driver for eliminating some environments was also a strong desire to try to do an RL project entirely consuming just camera inputs instead of state environment variables (essentially directly inputting key state values to the agent). I&rsquo;ll talk more about where this went awry real quick later, but for now know that it was a factor in my choice.</p>
+<p>In the end I selected <a href="https://github.com/qgallouedec/panda-gym">Panda-Gym</a> as it allowed me to create a more complicated/interesting environment without much headache, was relatively easy to get running, and I figured out a way to easily rip a &ldquo;camera&rdquo; view for image output. With the timeline in mind it seemed to strike an excellent balance.</p>
+<h1 id="building-our-environments">Building our environment(s)</h1>
+<p>The <code>panda-gym</code> module was written from the start assuming you&rsquo;d want to create your own custom environment, which was useful from the get-go. For the application I decided to try something simple - a pick and place environment. To avoid having to model anything I chose the objects to be randomly generated shapes (cubes, cylinders, and and spheres), and for the placement I wanted to have a set of &ldquo;bins&rdquo; that would reward you for placing the right shape into the right place.</p>
+<p>So I went and began to construct through code my environment. A few hours later I have something resembling a pretty good setup, complete with randomized color, sized, and type of shapes to move. The &ldquo;bins&rdquo; are just transparent colored &ldquo;zones&rdquo; that detect collision with a block; when they do so, they remove the block and reward a set amount of points based on whether or not the block collided with the &ldquo;correct bin&rdquo;. I&rsquo;ll expand more on reward design later.</p>
+<p><img src="/images/ppo-pick-and-place/base_env.png" alt="Base Environment"></p>
+<p>This was easy enough that I felt inspired. I actually created a second environment - what if we were successful and could do more complicated environments? Kind of like a stretch goal for the project? (Oh what poor misguided optimism). To that end I remembered a cool <a href="https://ai.googleblog.com/2019/03/unifying-physics-and-deep-learning-with.html">Google tossing robot task</a>; why not try for that too? Thus I created a new environment with a deeply increased sense of difficulty labeled the &ldquo;tosser&rdquo; environment.</p>
+<p><img src="/images/ppo-pick-and-place/tosser_env.png" alt="Tosser Environment"></p>
+<p>I mentioned before  of the reason I chose <code>panda-gym</code> was my ability to grab the &ldquo;view&rdquo; as a sort of psuedo-camera. I created a class that would initialize both simulated robot and environment, and allow extraction of the camera view as an image array that I could feed into a network directly.</p>
+<p>After building out the environment and image output I made sure to plug into <code>panda-gym</code> and its underlying <code>pybullet</code> engine to detect certain events. If the target objects are knocked off the table and hit the floor, I want to heavily penalize the agent. If they make contact with a &ldquo;bin&rdquo;, I want to reward the agent, but more-so if it was &ldquo;correctly&rdquo; sorted. Finally, I would include a penalty for each timestep, so that the agent would be penalized/rewarded for its relative urgency to action. While I would experiment later with changing these scores (trying to use reward shaping to finagle the behavior I wanted out of it), I ultimately settled on approximately the following:</p>
+<table>
+	<thead>
+			<tr>
+					<th><em><strong>Event</strong></em></th>
+					<th><em><strong>Reward</strong></em></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><em>Timestep</em></td>
+					<td><strong>-1</strong></td>
+			</tr>
+			<tr>
+					<td><em>Object hits floor</em></td>
+					<td><strong>-10</strong></td>
+			</tr>
+			<tr>
+					<td><em>Object reaches a bin</em></td>
+					<td><strong>25</strong></td>
+			</tr>
+			<tr>
+					<td><em>Object reaches the correct bin</em></td>
+					<td><strong>100</strong></td>
+			</tr>
+	</tbody>
+</table>
+<p>I then made the environment so it could be set to spawn a set number of objects on the table (though the objects would be sized, colored, and shaped randomly). Finally I added a configurable &ldquo;blocker bar&rdquo; - a black bar that would block the bins slightly, making simply sliding the blocks into the bins a bit harder to try and encourage lifting (spoiler: this theory didn&rsquo;t work out).</p>
+<p>One more thing to note - <code>panda-gym</code> actually has two modes of control - either controlling the movement of the end-effector by directly applying a delta in the X, Y, or Z planes, and giving a torque to apply to the end effector&rsquo;s fingers. Inverse kinematics would be applied to determine what movement on the motors would be required to perform the action. Alternatively, it offered to take 8 torques as control input - a torque applied to each of its 7 joints and its fingers. This would allow for a greater range of motion, but the end-effector focused control would be simpler and likely easier to train. I created support for both, but ultimately trained just for the end-effector control.</p>
+<p>Next I had to figure out how to control the arm since there was a serious twist to my prior efforts - the arm was a continuous action space.</p>
+<h1 id="action-movies-spaces">Action <del>movies</del> spaces</h1>
+<p>An action space is the realm of possible actions that the agent can perform at a given timestep. A discrete action space, which encompasses all of the Deep Q projects I worked on in the past, has a predefined set of possible choices presented to the agent. Imagine an agent in an orthogonal maze, where you have a limited set of possible movement directions in every timestep&hellip; or a game where the agent can only generate button inputs for a joystick controller.</p>
+<p>A continuous action space is a realm of possible values that fall within a potentially infinite range. Imagine the motor torques applicable to the wheels or joints of a robot. Even if there is a limited range of torque applicable - from zero to the max torque of the motor - there are still infinite possible decimal values within the given range. Even considering that there is a minimum resolution of enactable change (ie the motor controller can really only provide differences in the range of some minimum change, like, say, ±0.1 volts) there are so many possible values in that range of outputs that its effectively infinite.</p>
+<p>So how do we approach a continuous action space? My initial hunch was maybe splitting the range of motions up into a set of possible intervals to create a pseudo-discrete action space. This fails in situations where the range of available space is variable, but the torque ranges possible on a robotic arm joint is typically constant. This quickly becomes messy though, with thousands of interval choices per motor - less than ideal. How can we maintain a continuous output?</p>
+<p>With some research, we found a few approaches. The two most common seem to fall into two camps. We could either have a network directly output values for each expected output (and scale appropriately to the range if not infinite), or create a probability distribution for each output and have the network output the parameters of the distribution. The former is more straightforward, but the latter has the benefit of built-in exploration. Deep learning frameworks have various fully differentiable distribution layers that you can feed prior layer outputs in as parameters and can easily handle backpropagation through them.</p>
+<p>Next - deciding how exactly we would train the arm.</p>
+<h1 id="learning-how-to-learn">Learning how to learn</h1>
+<p>I couldn&rsquo;t utilize what I had used earlier in my deep Q learning projects. In these projects the network I trained is solving for the Q-value function <code>Q(S,a)</code> which is the resulting expected score of the given state and the determined action. An exploitative policy of picking the highest scoring state/action combinations over time in a well trained network should lead to a successful outcome.</p>
+<p>In this approach we&rsquo;re not training the policy directly - we&rsquo;re solving for the value of a set of actions. Since we have an infinite number of actions, we&rsquo;re not able to simply calculate all possible Q-values. We&rsquo;re instead training the output policy directly, so tricks we learned before with Deep-Q learning such as experience replay or target networks are no longer applicable.</p>
+<p>So with this goal in mind, I began researching different approaches.</p>
+<p>First I looked into <a href="https://arxiv.org/abs/1509.02971">Deep Deterministic Policy Gradients (DDPG)</a> (2015) from Google Deepmind. This work utilized an actor-critic approach - the actor is our policy network controlling our agent, and the critic estimates a value function utilized to calculate the value function to determine how good an action is. The actor network utilized in the initial paper is deterministic (directly outputting the action values). In time it was clear that DDPG was subject to overestimation biases (over inflating the value of certain state-action pairs) and was highly sensitive to hyperparameter tuning, making it difficult to train and apply to real world situations.</p>
+<p>Deep Mind later came out with <a href="https://arxiv.org/abs/1802.09477v3">Twin Delayed Deep Deterministic Policy Gradients (TD3)</a> (2018) to address these issues. It introduced an additional Q-value network critic (hence &ldquo;twin&rdquo;), using the smaller of the estimated values from the networks for its Bellman error loss functions. The policy actor network is updated less often than the value function critic network (approximately 2:1 but how often is a hyperparameter). Finally TD3 adds additional noise to target actions for exploration and to reduce exploitation of biased Q-value functions. These changes substantially improved performance over DDPG.</p>
+<p>Meanwhile we also have Vanilla Policy Gradient, which is better known as REINFORCE. This was an older contribution before the deep learning/neural network revolution and is more of a generic approach with any function approximation method. Here we see the utilization of distribution functions/layers to output the policy.</p>
+<p>OpenAI improved on REINFORCE with <a href="https://arxiv.org/abs/1502.05477">Trust Region Policy Optimization</a> (2015), specifically citing robotic applications and demonstrating their algorithm on them - swimming, walking gaits - as well as some Atari games. (Note: TRPO can be used with discrete action spaces too, but we&rsquo;re not focusing on that).</p>
+<p>Not much later OpenAI released <a href="https://arxiv.org/abs/1707.06347">Proximal Policy Optimization (PPO)</a> (2017). PPO promised improved performance over TRPO while simplifying its approach. It&rsquo;s more sample efficient than TRPO, proved to be less sensitive to hyperparameter tuning, and has a feature known as a clipped objective which makes it easier to implement (tldr; eliminates the need to calcultae some extra derivatives). The clipped objective also ensures that we don&rsquo;t see large updates to the policy network at once. The result - PPO is touted as an easy to implement and more effective alternative to TRPO.</p>
+<p>So how do I choose? This took reading a number of forums, sample implementations, project blogs&hellip; anything that I could get my hands on. The rule of thumb seemed to come down to sample efficiency - how many instances of exploration in the environment does it take for the algorithm to learn complex tasks? While PPO was more sample efficient than TRPO, it still takes significant more than DDPG. Thus - if your environment is expensive to sample from (IE - you&rsquo;re using real hardware and can&rsquo;t simulate, or simulation is computationally expensive/unrealistic) use DDPG, otherwise use PPO as it&rsquo;s easier to build and more robust to hyperparameter tuning.</p>
+<p>With a deadline looming just three weeks away, it&rsquo;s hard to argue with easier.</p>
+<h1 id="why-build">Why build?</h1>
+<p>Before going further, I want to address why I would build out this trainer from scratch when there are already libraries that will handle this for you while implementing state of the art techniques (such as <a href="https://stable-baselines3.readthedocs.io/en/master/">Stable Baselines</a>).</p>
+<p>I wanted to build it from the ground up to prove that I understood each piece without a library hiding implementation details. Sure I&rsquo;m using PyTorch, but I&rsquo;ve built backpropagation from scratch and that&rsquo;s not the core focus here. Likewise I wanted to be sure that I could apply these skills to a real robotic application and can realistically and confidently say &ldquo;sure, I can build that&rdquo; at some point in the future.</p>
+<h1 id="blinding-ourselves">Blinding ourselves</h1>
+<p>I started building models that could take in one or multiple images. The idea with multiple images was less multiple camera views (something I didn&rsquo;t yet bake into the environment but was area it might become necessary), but rather to try to give the model a concept of velocity for the blocks. I built this out, but then started to review the research I found.</p>
+<p>While yes, some of the examples did use direct image input (such as the Atari games), most of the robotic environments were fed state variable input (relevant information pumped directly into the model). Those that did utilize images as direct input mentioned large distributed training, which I didn&rsquo;t really have access to <em>(we&rsquo;ll discuss that later, actually)</em>.</p>
+<p>It was clear that if I was going to pursue image input to the networks then it would take a significant amount of work and training time as well as significant compute resources. Given the tight deadline and my lone NVIDIA 3080 for training, it was clear that I was going to have to sacrifice that goal and swap over to a state variable input to simplify.</p>
+<p>I made modifications to the environment to swap the output from image to state variables. What does our new input look like?</p>
+<p><img src="/images/ppo-pick-and-place/state_variable_input.png" alt="State Variable Input"></p>
+<p>The environment would be preconfigured to have a set number of shapes (<code>N</code>) created at the start. Based on this value, the environment would have <code>N</code> sections of an 18 length vector. The first three values of the vector would be a one-hot encoded assignment of the shape type (square, cylinder, circle). The second set of three values would be the dimensions of the shape, depending on its shape type. Finally a set of 12 values representing the position, rotation, and then positional and rotational velocities of the shape were input. This information can be acquired perfectly in the simulation, and in the real world the information could be gleamed from overhead cameras tracking the objects. After each object vector, there would be a final vector representing the end effector&rsquo;s position, rotation, positional and rotational velocities, and finally the finger torque.</p>
+<p>Since I would change the number of objects throughout the project, the input size for the network would constantly change. All of the code had to be able to adapt to this variable input size throughout.</p>
+<h1 id="starting-out">Starting out</h1>
+<p>We&rsquo;re going to start looking at how I implemented code, so feel free to spy on the final results on the project&rsquo;s <a href="https://github.com/hlfshell/rbe595-rl-project">GitHub repository</a>.</p>
+<p>I immediately started to work on the model and trainer. The model was easy. First I chose PyTorch over Tensorflow - I alternate between the two constantly in my own projects as both are good to know. Professionally I&rsquo;ve only worked with Tensorflow, but I tend to lean towards PyTorch when I know I&rsquo;m going to need to have a heavily customized training loop. (I also very much appreciate the object-oriented nature that PyTorch lends itself to).</p>
+<p>I created a base class to encapsulate the agent called <code>Actor</code> and one called <code>Critic</code>. Both followed the same pattern, extending the PyTorch <code>Module</code> class and implementing instantiation, forward pass functionality, and for ease of use <code>save</code> and <code>load</code> functions.</p>
+<p>The input size of the model is determined by what our observation size is like. Here I&rsquo;m using the environment&rsquo;s observation shape, but in some instances in the repository you may notice some hard coded sections as I experimented with different approaches. Ultimately, The first layer of the net is just the size of your observation, which we discussed earlier. The output layer similarly is the expected output shape of the environment as well.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">Actor</span>(Module):
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">__init__</span>(
+</span></span><span style="display:flex;"><span>        self,
+</span></span><span style="display:flex;"><span>        env: Any,
+</span></span><span style="display:flex;"><span>    ):
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>input_size <span style="color:#f92672">=</span> env<span style="color:#f92672">.</span>observation_space[<span style="color:#e6db74">&#34;observation&#34;</span>]<span style="color:#f92672">.</span>shape[<span style="color:#ae81ff">0</span>]
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>output_size <span style="color:#f92672">=</span> env<span style="color:#f92672">.</span>action_space<span style="color:#f92672">.</span>shape[<span style="color:#ae81ff">0</span>]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        super(Actor, self)<span style="color:#f92672">.</span><span style="color:#a6e22e">__init__</span>()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>__initialize_model__()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">__initialize_model__</span>(self):
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Create our model head - input -&gt; some output layer before splitting to</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># different outputs for mu and sigma</span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>model <span style="color:#f92672">=</span> Sequential(
+</span></span><span style="display:flex;"><span>            Linear(self<span style="color:#f92672">.</span>input_size, <span style="color:#ae81ff">1024</span>),
+</span></span><span style="display:flex;"><span>            LeakyReLU(),
+</span></span><span style="display:flex;"><span>            Linear(<span style="color:#ae81ff">1024</span>, <span style="color:#ae81ff">512</span>),
+</span></span><span style="display:flex;"><span>            LeakyReLU(),
+</span></span><span style="display:flex;"><span>            Linear(<span style="color:#ae81ff">512</span>, <span style="color:#ae81ff">256</span>),
+</span></span><span style="display:flex;"><span>            LeakyReLU(),
+</span></span><span style="display:flex;"><span>            Linear(<span style="color:#ae81ff">256</span>, <span style="color:#ae81ff">128</span>),
+</span></span><span style="display:flex;"><span>            LeakyReLU(),
+</span></span><span style="display:flex;"><span>            Linear(<span style="color:#ae81ff">128</span>, <span style="color:#ae81ff">64</span>),
+</span></span><span style="display:flex;"><span>            LeakyReLU(),
+</span></span><span style="display:flex;"><span>            Linear(<span style="color:#ae81ff">64</span>, <span style="color:#ae81ff">32</span>),
+</span></span><span style="display:flex;"><span>            LeakyReLU(),
+</span></span><span style="display:flex;"><span>            Linear(<span style="color:#ae81ff">32</span>, self<span style="color:#f92672">.</span>output_size),
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>cov_var <span style="color:#f92672">=</span> torch<span style="color:#f92672">.</span>full(size<span style="color:#f92672">=</span>(self<span style="color:#f92672">.</span>output_size,), fill_value<span style="color:#f92672">=</span><span style="color:#ae81ff">0.5</span>)
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>cov_mat <span style="color:#f92672">=</span> torch<span style="color:#f92672">.</span>diag(self<span style="color:#f92672">.</span>cov_var)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">forward</span>(self, input: Union[np<span style="color:#f92672">.</span>ndarray, Tensor, List]) <span style="color:#f92672">-&gt;</span> MultivariateNormal:
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> isinstance(input, np<span style="color:#f92672">.</span>ndarray):
+</span></span><span style="display:flex;"><span>            input_tensor: Tensor <span style="color:#f92672">=</span> torch<span style="color:#f92672">.</span>from_numpy(input<span style="color:#f92672">.</span>astype(<span style="color:#e6db74">&#34;float32&#34;</span>))
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">elif</span> type(input) <span style="color:#f92672">is</span> list:
+</span></span><span style="display:flex;"><span>            input_tensor: Tensor <span style="color:#f92672">=</span> torch<span style="color:#f92672">.</span>from_numpy(np<span style="color:#f92672">.</span>array(input)<span style="color:#f92672">.</span>astype(<span style="color:#e6db74">&#34;float32&#34;</span>))
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">else</span>:
+</span></span><span style="display:flex;"><span>            input_tensor <span style="color:#f92672">=</span> input
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        output <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>model(input_tensor)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        distribution: MultivariateNormal <span style="color:#f92672">=</span> MultivariateNormal(output, self<span style="color:#f92672">.</span>cov_mat)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> distribution
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">save</span>(self, filepath: str):
+</span></span><span style="display:flex;"><span>        torch<span style="color:#f92672">.</span>save(
+</span></span><span style="display:flex;"><span>            {
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;model&#34;</span>: self<span style="color:#f92672">.</span>model<span style="color:#f92672">.</span>state_dict(),
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            filepath,
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">load</span>(self, filepath: str):
+</span></span><span style="display:flex;"><span>        data <span style="color:#f92672">=</span> torch<span style="color:#f92672">.</span>load(filepath)
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>model<span style="color:#f92672">.</span>load_state_dict(data[<span style="color:#e6db74">&#34;model&#34;</span>])
+</span></span></code></pre></div><p>The <code>MultivariateNormal</code> is a normal distribution function that outputs random outputs for multiple variables. Per the PPO paper we feed it a covariance matrix (a square matrix that describes the relationships between the variables). we set it at a diagonal of <code>0.5</code> which dictates that our output variables are uncorrelated. Sine it&rsquo;s static, we don&rsquo;t need to worry about it as it won&rsquo;t change during training.</p>
+<p>The critic model followed the same pattern, but had a different internal structure for the neural net.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>self<span style="color:#f92672">.</span>model <span style="color:#f92672">=</span> Sequential(
+</span></span><span style="display:flex;"><span>    Linear(self<span style="color:#f92672">.</span>input_size, <span style="color:#ae81ff">128</span>),
+</span></span><span style="display:flex;"><span>    LeakyReLU(),
+</span></span><span style="display:flex;"><span>    Linear(<span style="color:#ae81ff">128</span>, <span style="color:#ae81ff">64</span>),
+</span></span><span style="display:flex;"><span>    LeakyReLU(),
+</span></span><span style="display:flex;"><span>    Linear(<span style="color:#ae81ff">64</span>, <span style="color:#ae81ff">32</span>),
+</span></span><span style="display:flex;"><span>    LeakyReLU(),
+</span></span><span style="display:flex;"><span>    Linear(<span style="color:#ae81ff">32</span>, <span style="color:#ae81ff">1</span>),
+</span></span><span style="display:flex;"><span>)
+</span></span></code></pre></div><p>Note that we left the last layer of the critic unbounded, without a specified activation function, allowing us essentially a range of ±∞.</p>
+<p>All other layers we keep as ReLU layers as a safe default choice. Our neural networks thus look like:</p>
+<p><img src="/images/ppo-pick-and-place/network_architecture.png" alt="Neural Network Structure"></p>
+<h1 id="building-the-trainer">Building the trainer</h1>
+<p>Next up is building our trainer. The final version we&rsquo;ll be looking at is in <a href="https://github.com/hlfshell/rbe595-rl-project/blob/main/project/ppo/pose_trainer.py">pose_trainer.py</a>. I created a simple class to encompass the trainer to handle state management, and built in standard features - plot generation for progress, <code>save</code> and <code>load</code> functions, and a <code>print_status</code> function to output training progress from the terminal. Save functions would serialize configuration options, training state, and would in turn call <code>save</code> functions of passed models as well.</p>
+<p>Where possible, I tried to break the training process into small bite-sized chunks so it&rsquo;s easy to see what&rsquo;s expected at each stage. In too many sample implementations I found training code was one gigantic block poorly explained and tough to track, so I aimed to do it as clearly as possible. I&rsquo;m going to present overall what the trainer is doing, going into individual steps, and will finally show the finished training functions.</p>
+<h2 id="knobs-and-levers">Knobs and levers</h2>
+<p>Configuration options ranged from PPO hyperparameters to trainer-specific settings. Expected hyperparameters you&rsquo;d see in PPO implementations are:</p>
+<table>
+	<thead>
+			<tr>
+					<th><em><strong>Hyperparameter</strong></em></th>
+					<th><em><strong>Typical Values</strong></em></th>
+					<th><em><strong>What is it?</strong></em></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><em>γ</em></td>
+					<td><strong>0.95-0.99</strong></td>
+					<td>γ is commonly used in RL - it represents the discount factor weighing the importance of immediate rewards versus future rewards</td>
+			</tr>
+			<tr>
+					<td><em>ε</em></td>
+					<td><strong>0.2</strong></td>
+					<td>ε is not the same as in other RL applications; it&rsquo;s not part of an epsilon-greedy approach, but rather defines the range within which updates are clipped - more on this later</td>
+			</tr>
+			<tr>
+					<td><em>α</em></td>
+					<td><strong>0.0003</strong></td>
+					<td>Learning rate</td>
+			</tr>
+			<tr>
+					<td><em>training_cycles_per_batch</em></td>
+					<td><strong>5</strong></td>
+					<td>How many times do we train on each generated batch?</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="the-process">The process</h2>
+<p>Let&rsquo;s review the expected steps of training an agent with PPO. Until we have trained a desired number of training steps (or reached a set of desired performance):</p>
+<ol>
+<li>
+<p>Perform a <strong>rollout</strong> - basically run the current model through as many episodes as needed until we reach a desired number (our desired batch size) in timesteps. We&rsquo;ll expand on the rollout later.</p>
+</li>
+<li>
+<p>Perform a training step <code>training_cycles_per_batch</code> times. In each training step we&rsquo;ll calculate the loss and perform backpropagation.</p>
+</li>
+<li>
+<p>Save the progress if you want; we did it at a configurable interval of timesteps.</p>
+</li>
+</ol>
+<p>That&rsquo;s it! The devil is certainly in the details, but at a high level PPO can be quite simple.</p>
+<h2 id="rollout">Rollout</h2>
+<p>Let&rsquo;s dig into the <strong>rollout</strong>. During the rollout, we expect to:</p>
+<ol>
+<li>Initialize memory to hold all of our:
+<ol>
+<li><code>observations</code> - what was our state prior to taking an action?</li>
+<li><code>actions</code> - what was the action of our arm in response to that observation?</li>
+<li><code>rewards</code> - what was the reward at this step?</li>
+<li><code>log_probabilities</code> - since we&rsquo;re using probability distributions in our policy actor agent to generate our actions, we query the distribution for the log probability of the chosen action occurring. We need this for our loss function (discussed later)</li>
+</ol>
+</li>
+<li>As long as we don&rsquo;t have the desired total number of timesteps, run an entire episode - reset the environment, generate random shapes on the table, and see if our arm can collect them. Once the episode is finished (either by timeout or all shapes being removed) record each value we spoke of before and append them to our memory.</li>
+</ol>
+<p>Here&rsquo;s our rollout code where we perform each of these steps:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">rollout</span>(self) <span style="color:#f92672">-&gt;</span> EpisodeMemory:
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    rollout will perform a rollout of the environment and
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    return the memory of the episode with the current
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    actor model
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    &#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    observations: List[np<span style="color:#f92672">.</span>ndarray] <span style="color:#f92672">=</span> []
+</span></span><span style="display:flex;"><span>    log_probabilities: List[float] <span style="color:#f92672">=</span> []
+</span></span><span style="display:flex;"><span>    actions: List[float] <span style="color:#f92672">=</span> []
+</span></span><span style="display:flex;"><span>    rewards: List[float] <span style="color:#f92672">=</span> []
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">while</span> len(observations) <span style="color:#f92672">&lt;</span> self<span style="color:#f92672">.</span>timesteps_per_batch:
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>current_action <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;Rollout&#34;</span>
+</span></span><span style="display:flex;"><span>        obs, chosen_actions, log_probs, rwds <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>run_episode()
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Combine these arrays into our overall batch</span>
+</span></span><span style="display:flex;"><span>        observations <span style="color:#f92672">+=</span> obs
+</span></span><span style="display:flex;"><span>        actions <span style="color:#f92672">+=</span> chosen_actions
+</span></span><span style="display:flex;"><span>        log_probabilities <span style="color:#f92672">+=</span> log_probs
+</span></span><span style="display:flex;"><span>        rewards <span style="color:#f92672">+=</span> rwds
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Increment our count of timesteps</span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>current_timestep <span style="color:#f92672">+=</span> len(obs)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>print_status()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># We need to trim the batch memory to the batch size</span>
+</span></span><span style="display:flex;"><span>    observations <span style="color:#f92672">=</span> observations[: self<span style="color:#f92672">.</span>timesteps_per_batch]
+</span></span><span style="display:flex;"><span>    actions <span style="color:#f92672">=</span> actions[: self<span style="color:#f92672">.</span>timesteps_per_batch]
+</span></span><span style="display:flex;"><span>    log_probabilities <span style="color:#f92672">=</span> log_probabilities[: self<span style="color:#f92672">.</span>timesteps_per_batch]
+</span></span><span style="display:flex;"><span>    rewards <span style="color:#f92672">=</span> rewards[: self<span style="color:#f92672">.</span>timesteps_per_batch]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> observations, actions, log_probabilities, rewards
+</span></span></code></pre></div><p>Here we see our <code>run_episode</code> function - note that check to seel the reset return to be compatible between our environment and the pendulum environment when we were debugging:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">run_episode</span>(self) <span style="color:#f92672">-&gt;</span> EpisodeMemory:
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    run_episode runs a singular episode and returns the results
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    &#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    observation, _ <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>env<span style="color:#f92672">.</span>reset()
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> isinstance(observation, dict):
+</span></span><span style="display:flex;"><span>        observation <span style="color:#f92672">=</span> observation[<span style="color:#e6db74">&#34;observation&#34;</span>]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    timesteps <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>    observations: List[np<span style="color:#f92672">.</span>ndarray] <span style="color:#f92672">=</span> []
+</span></span><span style="display:flex;"><span>    actions: List[np<span style="color:#f92672">.</span>ndarray] <span style="color:#f92672">=</span> []
+</span></span><span style="display:flex;"><span>    log_probabilities: List[float] <span style="color:#f92672">=</span> []
+</span></span><span style="display:flex;"><span>    rewards: List[float] <span style="color:#f92672">=</span> []
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">while</span> <span style="color:#66d9ef">True</span>:
+</span></span><span style="display:flex;"><span>        timesteps <span style="color:#f92672">+=</span> <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        observations<span style="color:#f92672">.</span>append(observation)
+</span></span><span style="display:flex;"><span>        action_distribution <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>actor(observation)
+</span></span><span style="display:flex;"><span>        action <span style="color:#f92672">=</span> action_distribution<span style="color:#f92672">.</span>sample()
+</span></span><span style="display:flex;"><span>        log_probability <span style="color:#f92672">=</span> action_distribution<span style="color:#f92672">.</span>log_prob(action)<span style="color:#f92672">.</span>detach()<span style="color:#f92672">.</span>numpy()
+</span></span><span style="display:flex;"><span>        action <span style="color:#f92672">=</span> action<span style="color:#f92672">.</span>detach()<span style="color:#f92672">.</span>numpy()
+</span></span><span style="display:flex;"><span>        observation, reward, terminated, _, _ <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>env<span style="color:#f92672">.</span>step(action)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> isinstance(observation, dict):
+</span></span><span style="display:flex;"><span>            observation <span style="color:#f92672">=</span> observation[<span style="color:#e6db74">&#34;observation&#34;</span>]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        actions<span style="color:#f92672">.</span>append(action)
+</span></span><span style="display:flex;"><span>        log_probabilities<span style="color:#f92672">.</span>append(log_probability)
+</span></span><span style="display:flex;"><span>        rewards<span style="color:#f92672">.</span>append(reward)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> timesteps <span style="color:#f92672">&gt;=</span> self<span style="color:#f92672">.</span>max_timesteps_per_episode:
+</span></span><span style="display:flex;"><span>            terminated <span style="color:#f92672">=</span> <span style="color:#66d9ef">True</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> terminated:
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">break</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Calculate the discounted rewards for this episode</span>
+</span></span><span style="display:flex;"><span>    discounted_rewards: List[float] <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>calculate_discounted_rewards(rewards)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Get the terminal reward and record it for status tracking</span>
+</span></span><span style="display:flex;"><span>    self<span style="color:#f92672">.</span>total_rewards<span style="color:#f92672">.</span>append(sum(rewards))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> observations, actions, log_probabilities, discounted_rewards
+</span></span></code></pre></div><h2 id="discount-double-check">Discount double check</h2>
+<p>One thing to note - when we finish running the episodes, we calculate at the end the <em>discounted rewards</em> instead of using the raw rewards. Using our assigned γ value, we include the future reward discounted by γ for each step back. This very common move allows the agent to understand future rewards while simultaneously valuing quicker solutions over longer ones.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">calculate_discounted_rewards</span>(self, rewards: List[float]) <span style="color:#f92672">-&gt;</span> List[float]:
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    calculated_discounted_rewards will calculate the discounted rewards
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    of each timestep of an episode given its initial rewards and episode
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    length
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    &#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    discounted_rewards: List[float] <span style="color:#f92672">=</span> []
+</span></span><span style="display:flex;"><span>    discounted_reward: float <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> reward <span style="color:#f92672">in</span> reversed(rewards):
+</span></span><span style="display:flex;"><span>        discounted_reward <span style="color:#f92672">=</span> reward <span style="color:#f92672">+</span> (self<span style="color:#f92672">.</span>γ <span style="color:#f92672">*</span> discounted_reward)
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># We insert here to append to the front as we&#39;re calculating</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># backwards from the end of our episodes</span>
+</span></span><span style="display:flex;"><span>        discounted_rewards<span style="color:#f92672">.</span>insert(<span style="color:#ae81ff">0</span>, discounted_reward)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> discounted_rewards
+</span></span></code></pre></div><h2 id="step-by-step">Step by step</h2>
+<p>We have generated our batch, and want to perform a training &ldquo;step&rdquo; on it - calculate the loss and perform backpropagation on the model. First we&rsquo;ll need to calculate the <em>normalized advantage</em>. The advantage is a measure of how much better or worse a given action is at a given state compared to the average action. To find this we utilize the critic model we&rsquo;re training. We feed the critic the observations we recorded during our rollout and find out the expected advantage for each observation. We the normalize it by subtracting the mean and dividing by the deviation. You&rsquo;ll note an extra <code>1e-8</code> to the denominator to prevent any ugly divide by zero errors.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">calculate_normalized_advantage</span>(
+</span></span><span style="display:flex;"><span>    self, observations: Tensor, rewards: Tensor
+</span></span><span style="display:flex;"><span>) <span style="color:#f92672">-&gt;</span> Tensor:
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    calculate_normalized_advantage will calculate the normalized
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    advantage of a given batch of episodes
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    &#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    V <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>critic(observations)<span style="color:#f92672">.</span>detach()<span style="color:#f92672">.</span>squeeze()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Now we need to calculate our advantage and normalize it</span>
+</span></span><span style="display:flex;"><span>    advantage <span style="color:#f92672">=</span> Tensor(np<span style="color:#f92672">.</span>array(rewards, dtype<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;float32&#34;</span>)) <span style="color:#f92672">-</span> V
+</span></span><span style="display:flex;"><span>    normalized_advantage <span style="color:#f92672">=</span> (advantage <span style="color:#f92672">-</span> advantage<span style="color:#f92672">.</span>mean()) <span style="color:#f92672">/</span> (advantage<span style="color:#f92672">.</span>std() <span style="color:#f92672">+</span> <span style="color:#ae81ff">1e-8</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> normalized_advantage
+</span></span></code></pre></div><p>Once we have the normalized advantage, we need to calculate a ratio as per the PPO paper. This ratio&rsquo;s goal is to estimate how much the new policy deviates from the old policy. By checking this ratio and clipping it, we can limit the total change in our policy to prevent large swings during training. The ratio is calculated as:</p>
+<p>$$
+\frac{\pi_\theta(a_t | s_t)}{\pi_{\theta_k}(a_t | s_t)}
+$$</p>
+<p>&hellip;but we can take advantage of a trick to make it easier to compute and work with backpropagation. Specifically:</p>
+<p>$$
+\frac{a}{b} = e^{log(a) - log(b)}
+$$</p>
+<p>We then take the minimum of the ratio by our normalized advantage or value clamped by some value from our hyperparameter ε:</p>
+<p>$$
+min(
+ratio,
+clamp(
+1 - \epsilon, 1 + \epsilon,
+ratio
+)
+)
+$$</p>
+<p>&hellip;where <em>clamp</em> is a min/max function for our given ratio. So if our ε is 0.2, the change is our ratio within a range of 0.8 to 1.2. Our actor loss is the average of this clamped ratio by the normalized advantage across all experienced states by our agent.</p>
+<p>Next we calculate our critic loss - we simply using the mean squared error loss from what our discounted rewards were versus what the critic model predicted.</p>
+<p>It&rsquo;s all brought together here:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">training_step</span>(
+</span></span><span style="display:flex;"><span>    self,
+</span></span><span style="display:flex;"><span>    observations: Tensor,
+</span></span><span style="display:flex;"><span>    actions: Tensor,
+</span></span><span style="display:flex;"><span>    log_probabilities: Tensor,
+</span></span><span style="display:flex;"><span>    rewards: Tensor,
+</span></span><span style="display:flex;"><span>    normalized_advantage: Tensor,
+</span></span><span style="display:flex;"><span>) <span style="color:#f92672">-&gt;</span> Tuple[float, float]:
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    training_step will perform a single epoch of training for the
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    actor and critic model
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    Returns the loss for each model at the end of the step
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    &#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Get our output for the current actor given our log</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># probabilities</span>
+</span></span><span style="display:flex;"><span>    current_action_distributions <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>actor(observations)
+</span></span><span style="display:flex;"><span>    current_log_probabilities <span style="color:#f92672">=</span> current_action_distributions<span style="color:#f92672">.</span>log_prob(actions)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># We are calculating the ratio as defined by:</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">#</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">#   π_θ(a_t | s_t)</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">#   --------------</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">#   π_θ_k(a_t | s_t)</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">#</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># ...where our originaly utilized log probabilities</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># are π_θ_k and our current model is creating π_θ. We</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># use the log probabilities and subtract, then raise</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># e to the power of the results to simplify the math</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># for back propagation/gradient descent.</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Note that we have a log probability matrix of shape</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># (batch size, number of actions), where we&#39;re expecting</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># (batch size, 1). We sum our logs as the log(A + B) =</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># log(A) + log(B).</span>
+</span></span><span style="display:flex;"><span>    ratio <span style="color:#f92672">=</span> torch<span style="color:#f92672">.</span>exp(current_log_probabilities <span style="color:#f92672">-</span> log_probabilities)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Now we calculate the actor loss for this step</span>
+</span></span><span style="display:flex;"><span>    actor_loss <span style="color:#f92672">=</span> <span style="color:#f92672">-</span>torch<span style="color:#f92672">.</span>min(
+</span></span><span style="display:flex;"><span>        ratio <span style="color:#f92672">*</span> normalized_advantage,
+</span></span><span style="display:flex;"><span>        torch<span style="color:#f92672">.</span>clamp(ratio, <span style="color:#ae81ff">1</span> <span style="color:#f92672">-</span> self<span style="color:#f92672">.</span>ε, <span style="color:#ae81ff">1</span> <span style="color:#f92672">+</span> self<span style="color:#f92672">.</span>ε) <span style="color:#f92672">*</span> normalized_advantage,
+</span></span><span style="display:flex;"><span>    )<span style="color:#f92672">.</span>mean()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    self<span style="color:#f92672">.</span>actor_optimizer<span style="color:#f92672">.</span>zero_grad()
+</span></span><span style="display:flex;"><span>    actor_loss<span style="color:#f92672">.</span>backward()
+</span></span><span style="display:flex;"><span>    self<span style="color:#f92672">.</span>actor_optimizer<span style="color:#f92672">.</span>step()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Now we do a training step for the critic</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Calculate what the critic current evaluates our states as.</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># First we have the critic evaluate all observation states,</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># then compare it ot the collected rewards over that time.</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># We will convert our rewards into a known tensor</span>
+</span></span><span style="display:flex;"><span>    V <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>critic(observations)
+</span></span><span style="display:flex;"><span>    reward_tensor <span style="color:#f92672">=</span> Tensor(rewards)<span style="color:#f92672">.</span>unsqueeze(<span style="color:#f92672">-</span><span style="color:#ae81ff">1</span>)
+</span></span><span style="display:flex;"><span>    critic_loss <span style="color:#f92672">=</span> MSELoss()(V, reward_tensor)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    self<span style="color:#f92672">.</span>critic_optimizer<span style="color:#f92672">.</span>zero_grad()
+</span></span><span style="display:flex;"><span>    critic_loss<span style="color:#f92672">.</span>backward()
+</span></span><span style="display:flex;"><span>    self<span style="color:#f92672">.</span>critic_optimizer<span style="color:#f92672">.</span>step()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> actor_loss<span style="color:#f92672">.</span>item(), critic_loss<span style="color:#f92672">.</span>item()
+</span></span></code></pre></div><h2 id="all-together">All together&hellip;</h2>
+<p>Now that we&rsquo;ve talked about each piece, we can finally look at the total training function and understand each step it takes. Note that there is one more addition - we perform the training step multiple times per <code>self.training_cycles_per_batch</code> before running another rollout.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">train</span>(self):
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    train will train the actor and critic models with the
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    given training state
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    &#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">while</span> self<span style="color:#f92672">.</span>current_timestep <span style="color:#f92672">&lt;=</span> self<span style="color:#f92672">.</span>timesteps:
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Perform a rollout to get our next training</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># batch</span>
+</span></span><span style="display:flex;"><span>        observations, actions, log_probabilities, rewards <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>rollout()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Finally, convert these to numpy arrays and then to tensors</span>
+</span></span><span style="display:flex;"><span>        observations <span style="color:#f92672">=</span> Tensor(np<span style="color:#f92672">.</span>array(observations, dtype<span style="color:#f92672">=</span>np<span style="color:#f92672">.</span>float32))
+</span></span><span style="display:flex;"><span>        actions <span style="color:#f92672">=</span> Tensor(np<span style="color:#f92672">.</span>array(actions, dtype<span style="color:#f92672">=</span>np<span style="color:#f92672">.</span>float32))
+</span></span><span style="display:flex;"><span>        log_probabilities <span style="color:#f92672">=</span> Tensor(np<span style="color:#f92672">.</span>array(log_probabilities, dtype<span style="color:#f92672">=</span>np<span style="color:#f92672">.</span>float32))
+</span></span><span style="display:flex;"><span>        rewards <span style="color:#f92672">=</span> Tensor(np<span style="color:#f92672">.</span>array(rewards, dtype<span style="color:#f92672">=</span>np<span style="color:#f92672">.</span>float32))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Perform our training steps</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> c <span style="color:#f92672">in</span> range(self<span style="color:#f92672">.</span>training_cycles_per_batch):
+</span></span><span style="display:flex;"><span>            self<span style="color:#f92672">.</span>current_action <span style="color:#f92672">=</span> (
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;Training Cycle </span><span style="color:#e6db74">{</span>c<span style="color:#f92672">+</span><span style="color:#ae81ff">1</span><span style="color:#e6db74">}</span><span style="color:#e6db74">/</span><span style="color:#e6db74">{</span>self<span style="color:#f92672">.</span>training_cycles_per_batch<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>            )
+</span></span><span style="display:flex;"><span>            self<span style="color:#f92672">.</span>print_status()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            <span style="color:#75715e"># Calculate our losses</span>
+</span></span><span style="display:flex;"><span>            normalized_advantage <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>calculate_normalized_advantage(
+</span></span><span style="display:flex;"><span>                observations, rewards
+</span></span><span style="display:flex;"><span>            )
+</span></span><span style="display:flex;"><span>            actor_loss, critic_loss <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>training_step(
+</span></span><span style="display:flex;"><span>                observations,
+</span></span><span style="display:flex;"><span>                actions,
+</span></span><span style="display:flex;"><span>                log_probabilities,
+</span></span><span style="display:flex;"><span>                rewards,
+</span></span><span style="display:flex;"><span>                normalized_advantage,
+</span></span><span style="display:flex;"><span>            )
+</span></span><span style="display:flex;"><span>            self<span style="color:#f92672">.</span>actor_losses<span style="color:#f92672">.</span>append(actor_loss)
+</span></span><span style="display:flex;"><span>            self<span style="color:#f92672">.</span>critic_losses<span style="color:#f92672">.</span>append(critic_loss)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Every X timesteps, save our current status</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> self<span style="color:#f92672">.</span>current_timestep <span style="color:#f92672">-</span> self<span style="color:#f92672">.</span>last_save <span style="color:#f92672">&gt;=</span> self<span style="color:#f92672">.</span>save_every_x_timesteps:
+</span></span><span style="display:flex;"><span>            self<span style="color:#f92672">.</span>current_action <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;Saving&#34;</span>
+</span></span><span style="display:flex;"><span>            self<span style="color:#f92672">.</span>print_status()
+</span></span><span style="display:flex;"><span>            self<span style="color:#f92672">.</span>save(<span style="color:#e6db74">&#34;training&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    print(<span style="color:#e6db74">&#34;&#34;</span>)
+</span></span><span style="display:flex;"><span>    print(<span style="color:#e6db74">&#34;Training complete!&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Save our results</span>
+</span></span><span style="display:flex;"><span>    self<span style="color:#f92672">.</span>save(<span style="color:#e6db74">&#34;training&#34;</span>)
+</span></span></code></pre></div><h1 id="training-struggles">Training struggles</h1>
+<p>Unfortunately things were not smooth sailing at first. We started out with a busy table of 5 objects and our blocker bar enabled. We tracked in the trainer&rsquo;s state performance over time for tracking. Below is an early example of that feature. Here we have a plot of a given episode number by the rewards in that episode. Green dots represent a singular episode&rsquo;s score, and the red line represents the average score of the last 100 episodes (to smooth it out). (Later versions of this chart we added a dotted blue line representing a regression fit on the points to look at overall trends from the first episode)</p>
+<p><img src="/images/ppo-pick-and-place/early_struggles.png" alt="Early struggles"></p>
+<p>&hellip;as you can see, we had over 40k episodes with over 2 million timesteps (<em>as a side note, while we measure episodes for easier data tracking, most papers tend to discuss learning over timesteps</em>) we had no discernible learning going on. In the simulation the arm would just twitch or decide to do its best to avoid the task entirely.</p>
+<p><img src="/images/ppo-pick-and-place/not_quite.gif" alt="Arm doing who knows what"></p>
+<p>This led to a lot of miniature experiments. First we needed to confirm that our model and trainer could learn <em>anything</em>. Since we followed the gym API format set out by OpenAI, we could mostly switch our setup towards a simpler environment. We chose the <a href="https://gymnasium.farama.org/environments/classic_control/pendulum/">pendulum environment</a> from the <code>gymnasium</code> module. It&rsquo;s the simplest possible continuous action space environment, and only minor modifications to the model was needed to adapt it to the new dimensions of the input/output (beyond these layers I changed nothing else in the model).</p>
+<p><img src="/images/ppo-pick-and-place/pendulum.gif" alt="Pendulum Environment"></p>
+<p>A bit later we found that we still couldn&rsquo;t learn, implying either the model was the issue (unlikely, given we found implementations of the pendulum environment with far fewer parameters) or we had an issue in our trainer. For example, here&rsquo;s our pendulum after 2 million timesteps of training:</p>
+<p><img src="/images/ppo-pick-and-place/pendulum_broken.gif" alt="Pendulum Gone Wild"></p>
+<p>Ultimately we narrowed the issue down to the calculation of the loss function. The version I described above when discussing how it was built is actually the final version, with all fixes and adjustments included.</p>
+<p>What was wrong in the trainer? First we noticed that our observations were being paired with our states&hellip; in the wrong order. Basically an off-by-one error. We then realized within the loss, where we calculate the log probabilities incorrectly which created wildly inaccurate losses. After adjusting these (and one or two late nights) learning was finally apparent! Our agent clearly learned after around 300k timesteps, with the scenario being &ldquo;solved&rdquo; after a few million timesteps.</p>
+<p><img src="/images/ppo-pick-and-place/pendulum_working.gif" alt="Pendulum Working"></p>
+<p>When your reinforcement agent isn&rsquo;t learning - <strong>simplify</strong> and try to predict and walk-through what expected losses should be. The benefit of following the <code>gymnasium</code> API that OpenAI&rsquo;s <code>gym</code> popularized is we can always plug in these simpler environments. Similarly understanding each step of the loss process is crucial to ensure your backpropagation is going to work as you expect.</p>
+<p>Diving back into our environment, we decided to simplify a bit as well - we shrunk down to one object and turned off the block bar just to see if we could get learning in our environment.</p>
+<p><img src="/images/ppo-pick-and-place/some_learning.gif" alt="Arm showing some learning"></p>
+<p>Here we saw definitive learning (improvement of average scores) after just 20k episodes, or about 1 million episodes. Slow, but still positive improvement. One thing that immediately became obvious that even though we saw learning, we also had a <em>very</em> high variance, evidenced by the arm occasionally just refusing to do more than just twitch about and our large spread of green dots in our chart.</p>
+<p><img src="/images/ppo-pick-and-place/some_learning_plot.png" alt="Some learning plot"></p>
+<p>So how can we speed up learning? Rereading the initial <a href="https://arxiv.org/abs/1707.06347">PPO paper</a> and additional comments from various implementations we found two pieces of advice. The first was that a dense reward signal can have significant effect on learning. We were already applying rewards and penalties on most actions the arms were doing (so we didn&rsquo;t have to worry about a <em>sparse</em> reward, like only rewarding a singular point at the end of the scenario or not). The best we could do was to amplify the signal a bit by adjust the scale of those awards. Thus our new reward scheme was:</p>
+<table>
+	<thead>
+			<tr>
+					<th><em><strong>Event</strong></em></th>
+					<th><em><strong>Reward</strong></em></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><em>Timestep</em></td>
+					<td><strong>-1</strong></td>
+			</tr>
+			<tr>
+					<td><em>Object hits floor</em></td>
+					<td><strong>-50</strong></td>
+			</tr>
+			<tr>
+					<td><em>Object reaches a bin</em></td>
+					<td><strong>200</strong></td>
+			</tr>
+			<tr>
+					<td><em>Object reaches the correct bin</em></td>
+					<td><strong>500</strong></td>
+			</tr>
+	</tbody>
+</table>
+<p>This showed some improvement on initial experiments, but not as significant as the next hyperparameter we tuned - batch sizes. We had originally approached the problem at about 10k timesteps per batch. We ran a gamut of testing from 5k timesteps per batch to 200k timesteps per batch. At the smaller 5k timesteps per batch we saw flat results with no learning, even worse than our original 10k. At 50k timesteps per batch we saw a noticeable improvement in learning. At 200k timesteps we saw an even larger jump in learning progress.</p>
+<p>We utilized 200k timesteps per batch for the remainder of the project. Why not try higher? Scaling limits. I trained this project on a NVIDIA 3080 with 10 gigs of RAM and I was near maxing it - we couldn&rsquo;t do larger batch sizes with my computer. Seeing as I didn&rsquo;t want to spend a significant amount of money renting a larger machine (and as far as I could find there were no GPU clusters or services available to us WPI students). Not only that, but it took a significant amount of time to generate the necessary episodes to complete each batch (&hellip;since PPO generates a new batch on its freshly updated model) started to take too long - over ten minutes per batch.</p>
+<p>By this point we&rsquo;re down to less than a week and a half to go.</p>
+<h1 id="not-quite-distributed-training">Not quite distributed training</h1>
+<p><em>This is a brief side-experiment I did on whether or not I could quickly modify the rollout to be distributed. Feel free to skip</em></p>
+<p>What slowed us down significantly was the high cost of experimentation. Any experiment we put forward would require millions of timesteps to even begin to see significant learning, and that meant an overnight run of the simulator. The actual backpropagation of the batch sizes only took about 90 seconds, so optimizing the time to run rollout is the clear target. I wondered, with a few days to go, could I do a last minute distributed rollout feature?</p>
+<p>The general idea - try to convert my rollout functionality into a standalone server that I could host in the cloud and see if there was <em>affordable</em> computation resources I could use to get a time reduction for each batch generation.</p>
+<p>I started by throwing together a dockerfile to construct a custom docker image with Python and necessary libraries from the project. I created a little flask server that would accept a request to run a rollout complete with a copy of the model. I was under time pressure so I just quickly serialized the model to a binary payload. The docker image server would receive a call to with the model, deserialize it, load the model, and run a single episode of rollout. Once it was done it would return a large serialized binary payload of each timestep of the episode (we need all of them for backpropagation and loss calculations).</p>
+<p>I loaded up Google&rsquo;s GCP, specifically their <a href="https://cloud.google.com/run">Cloud Run</a> service, which acts as a Function as a Service (FaaS) platform. Cloud Run will take our docker image and deploy it as a server at a set endpoint and handle authentication, scaling, and routing for us. I&rsquo;ve used it before successfully in a number of applications in my own professional career. I created a deployment and tested it - and it worked on the first try!</p>
+<p>I created a temporary replacement of our rollout function that created a configurable number of workers that would call out to the Cloud Run endpoint. I had configured the endpoint to run only one API call per server and had it set to scale to the number of workers I was having the trainer use - basically 1 worker per rollout.</p>
+<p>This actually was shockingly easy. I had added timing metrics to the per-episode and per-batch rollout prior to my local version, and did the same on the new distributed rollout function. I set a dozen workers and fired off the test. The results? The rollouts were taking longer - <em>much longer</em>.</p>
+<p>The possible causes of the delay? The new network call had to send the model and receive all of the episodes results - which actually made sizable payloads - with a not insignificant transport time. Serialization of the results was likely no small addition either. And possibly most importantly the processing power of Cloud Run instances by default are much lower than the desktop I was running on. I thought of this prior but thought if I ran enough workers it wouldn&rsquo;t be an issue. Unfortunately from the time per episode I was seeing didn&rsquo;t bode well - some quick back of the napkin math showed that I would need far too many instances to get the speedup I needed, or would need to pay for much more powerful instances.</p>
+<p>&hellip;in either case the solution required a bit too much money I was willing to budget this project, especially since it wasn&rsquo;t clear that the larger rollouts I wanted to do would actually reduce variance. With only 2 days to go by this point, I decided to be happy with what I had.</p>
+<h1 id="results">Results</h1>
+<p>After three intense weeks of building, testing, debugging, and training, we had some okay results. We still had high variance in our trained models - occasionally the model routinely glitches and just refuses to work - but other times it quickly and efficiently slides the blocks to the appropriate bin. Here&rsquo;s an example of the one object spawned at a time with our blocker bar enabled:</p>
+<p><img src="/images/ppo-pick-and-place/1_with_blocker.gif" alt="1 object at a time"></p>
+<p>We can see a trend a performance trend upwards demonstrating learning despite the variance. It took almost 500k episodes, approximately 20 million timesteps.</p>
+<p><img src="/images/ppo-pick-and-place/1_with_blocker_plot.png" alt="1 object at a time plot"></p>
+<p>Another example we trained up used 2 objects and removed the blocker bar. You see in this example occasionally the arm freaks out, but can generally get 1 or 2 shapes quickly.</p>
+<p><img src="/images/ppo-pick-and-place/2_objects_no_blocker.gif" alt="2 objects at a time"></p>
+<p>&hellip;though this was a shorter training session, just ~175k episodes for only about 35 million timesteps.</p>
+<p><img src="/images/ppo-pick-and-place/2_objects_no_blocker_plot.png" alt="2 objects at a time plot"></p>
+<p>Acceptable and a great proof of understanding, even if it doesn&rsquo;t perform quite how I envisioned.</p>
+<h1 id="lessons-learned">Lessons learned</h1>
+<p>No project is complete without some reflection. What are the key points to remember when working with PPO? What would I do differently in future projects?</p>
+<ol>
+<li>
+<p>It takes <em>millions</em> of timesteps of training to just see learning begin; be ready for a long haul</p>
+</li>
+<li>
+<p>Dense reward signal is crucial for complicated tasks - Utilize reward shaping as best as you can for the  you want.</p>
+</li>
+<li>
+<p>Batch size matters a <em>lot</em> - you should be looking at the many 10k&rsquo;s of timesteps per batch if not 100k&rsquo;s of timesteps</p>
+</li>
+<li>
+<p>Build for distributed rollout from the beginning. Expect anything but toy examples to require hours of compute across multiple machines. Syncing models and getting observations back is costly over network, so spend time figuring out how to efficiently transport them.</p>
+</li>
+</ol>
+<h1 id="next-steps">Next Steps</h1>
+<p>I&rsquo;d be lying if I said that I truly thought I was done with the original goal of this project - I still want to experiment with applying reinforcement learning to robotic applications. Despite the questionable performance attained in its final form, I think I might revisit the project some day and apply lessons learned. So what&rsquo;s the next steps for if I do?</p>
+<p>I probably will try to adapt the <a href="https://stable-baselines3.readthedocs.io/en/master/">Stable Baseline</a> PPO trainer to see if it experiences such high variance. If not, then I&rsquo;ll have to dig through the different approaches in the trainers to try and determine what key differences are causing it.</p>
+<p>Similarly a rebuilt trainer from scratch with a distributed trainer planned from the start would be interesting - can I get my batch size to millions of steps in this manner?</p>
+<p>Finally, I&rsquo;d modify the environments to have more direct reward shaping - specifically to reward holding/lifting the objects with the fingers to get more pick and place style movements.</p>
+</section>
+  <footer class="mt-12"><a href="/posts/">← All posts</a></footer>
+</article>
+
+  </main>
+
+  <footer class="opaco mx-auto flex h-[5rem] max-w-3xl items-center px-8 text-[0.9em] opacity-60">
+  <div class="mr-auto">
+    &copy; 2026
+    <a class="link" href="https://www.hlfshell.ai/">Keith Chester</a>
+  </div>
+</footer>
+  
+<div id="dark-mode-toggle-container" class="dark-mode-toggle-desktop">
+  <button
+    id="dark-mode-toggle-btn"
+    aria-label="Toggle dark mode"
+    class="dark-mode-btn"
+  >
+    <svg id="dark-mode-icon-sun" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+    <svg id="dark-mode-icon-moon" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+  </button>
+</div>
+
+
+<button
+  id="dark-mode-toggle-btn-mobile"
+  aria-label="Toggle dark mode"
+  class="dark-mode-btn-mobile"
+  style="display: none;"
+>
+  <svg id="dark-mode-icon-sun-mobile" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="5"></circle>
+    <line x1="12" y1="1" x2="12" y2="3"></line>
+    <line x1="12" y1="21" x2="12" y2="23"></line>
+    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+    <line x1="1" y1="12" x2="3" y2="12"></line>
+    <line x1="21" y1="12" x2="23" y2="12"></line>
+    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+  </svg>
+  <svg id="dark-mode-icon-moon-mobile" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+  </svg>
+</button>
+
+<script src="/dark-mode.min.b568a66b0d7c0efda3c292bc00af70bad247e2bb74ed44de8738b70e2fd14e98.js"></script>
+
+  <script>
+    function updateSelectedImage(src, thumbnail) {
+        const gallery = thumbnail.closest('.post');
+        const selectedImage = gallery.querySelector('.selected-image');
+        if (!selectedImage) return;
+        selectedImage.src = src;
+
+        
+        const thumbnails = gallery.querySelectorAll('.thumbnail-image');
+        thumbnails.forEach(img => img.classList.remove('selected-thumbnail'));
+
+        
+        thumbnail.classList.add('selected-thumbnail');
+    }
+
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.post').forEach(gallery => {
+            const firstThumbnail = gallery.querySelector('.thumbnail-image');
+            if (firstThumbnail) updateSelectedImage(firstThumbnail.src, firstThumbnail);
+        });
+    });
+</script>
+
+</body>
+
+</html>
