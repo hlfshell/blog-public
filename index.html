@@ -28,8 +28,7 @@
 
 
 
-
-<html class="not-ready text-base" style="--bg: "
+<html class="not-ready text-base"
   lang="en-US">
 <head>
   <meta charset="utf-8" />
@@ -51,7 +50,7 @@
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Outfit:wght@600&display=swap" rel="stylesheet">
 
   
   
@@ -65,13 +64,15 @@
   
 
   
+  <script>try { const saved = localStorage.getItem('darkMode') ?? localStorage.getItem('dark'); document.documentElement.classList.toggle('dark', saved === null ? matchMedia('(prefers-color-scheme: dark)').matches : saved === 'true'); } catch {}</script>
   
   
   
   
   
   
-  <link rel="preload stylesheet" as="style" href="https://www.hlfshell.ai/main.min.49015fcd024b0c5ec1aaa8a12d109cd8687a4d0c8c16e1005838383fadb28608.css" />
+  
+  <link rel="preload stylesheet" as="style" href="/main.min.0c068809badda286c3307a7ddb538c4ac9a8eb30037462986f3bc2ed5e474d97.css" />
 
   
 
@@ -79,14 +80,14 @@
   
   
   
-  <link rel="preload" as="image" href="https://www.hlfshell.ai/images/avatar.png" />
+  <link rel="preload" as="image" href="/images/avatar.png" />
   
   
 
   
-  <link rel="preload" as="image" href="https://www.hlfshell.ai/github.svg" />
+  <link rel="preload" as="image" href="/github.svg" />
   
-  <link rel="preload" as="image" href="https://www.hlfshell.ai/rss.svg" />
+  <link rel="preload" as="image" href="/rss.svg" />
   
   
 
@@ -117,8 +118,8 @@
   
 
   
-  <link rel="icon" href="https://www.hlfshell.ai/favicon.ico" />
-  <link rel="apple-touch-icon" href="https://www.hlfshell.ai/apple-touch-icon.png" />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
   
   <meta name="generator" content="Hugo 0.166.0">
@@ -128,7 +129,7 @@
   <link
     rel="alternate"
     type="application/rss&#43;xml"
-    href="https://www.hlfshell.ai/index.xml"
+    href="/index.xml"
     title="hlfshell"
   />
   
@@ -163,80 +164,33 @@
 
 
 <body class="text-black duration-200 ease-out dark:text-white">
-  <header class="mx-auto flex h-[5rem] max-w-5xl px-8 lg:justify-center">
-    <div class="relative z-50 mr-auto flex items-center">
-        <a class="-translate-x-[1px] -translate-y-[1px] text-2xl font-semibold" href="https://www.hlfshell.ai/">
-      <div class="text-center font-medium flex items-center justify-center" style="gap: 1.2rem;">
-                hlfshell
-        <img src="/images/avatar.png" alt="Keith Chester" class="rounded-full" style="display: inline; width:30px">
-            </div>
-        </a>
-    </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="site-brand" href="/" aria-label="hlfshell home"><img src="/images/avatar.png" width="28" height="28" alt="Keith Chester"><span><span class="path-prefix">~/</span>hlfshell</span></a>
+  <nav class="desktop-navigation" aria-label="Main navigation">
+    <a href="/posts/">Posts</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/talks/">Talks</a>
+  </nav>
+  <div class="header-actions"><button class="command-open" type="button" aria-label="Open command line" aria-haspopup="dialog" title="Command line (Ctrl+P)">~/</button>
+    <button class="btn-menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation"><span></span></button>
+  </div>
+  <div class="nav-wrapper" id="site-navigation" inert>
+    <div id="nav-bg"><div id="nav-links"><nav aria-label="More navigation">
+      <a href="/posts/">Posts</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/talks/">Talks</a><a href="/tags/">Keywords</a>
+    </nav></div>
+    <nav class="social-navigation" aria-label="Social links">
+            <a href="mailto:keith@hlfshell.ai">Email</a><a href="https://discord.com/users/164461831182614528">Discord</a>
+      
+      <a href="https://github.com/hlfshell" rel="me">github</a>
+      
+      <a href="/index.xml" rel="alternate">rss</a>
+      
 
-    <button class="btn-menu relative z-50 -mr-8 flex h-[5rem] w-[5rem] shrink-0 cursor-pointer flex-col items-center justify-center gap-2.5 lg:hidden"
-        type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation"></button>
-
-    
-    <script>
-        
-        const htmlClass = document.documentElement.classList;
-        setTimeout(() => {
-            htmlClass.remove('not-ready');
-        }, 10);
-
-        
-        const btnMenu = document.querySelector('.btn-menu');
-        btnMenu.addEventListener('click', () => {
-            btnMenu.setAttribute('aria-expanded', htmlClass.toggle('open'));
-        });
-    </script>
-
-    <div id="site-navigation"
-        class="nav-wrapper fixed inset-x-0 top-full z-40 flex h-full select-none flex-col justify-center pb-16 duration-200 dark:bg-black lg:static lg:h-auto lg:flex-row lg:!bg-transparent lg:pb-0 lg:transition-none">
-        <div id="nav-bg" class="container mx-auto px-4">
-            <div id="nav-links" class="flex flex-col lg:flex-row justify-center items-center w-full">
-                <nav class="lg:flex lg:flex-row lg:items-center lg:space-x-6 w-full justify-center"
-                    style="padding-right: 15px;">
-                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal" href="/posts/">Posts</a>
-                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal" href="/articles/">Articles</a>
-                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal"
-                        href="/projects">Projects</a>
-                    <a class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal"
-                        href="/talks">Talks</a>
-                </nav>
-            </div>
-
-            
-            <nav class="mt-12 flex justify-center space-x-10 lg:mt-0 lg:items-center lg:space-x-6">
-                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
-                    style="--url: url(/email.png)" href="mailto:keith@hlfshell.ai" aria-label="Email">
-                </a>
-                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
-                    style="--url: url(/discord.png)" href="https://discord.com/users/164461831182614528" aria-label="Discord">
-                </a>
-                
-                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
-                    style="--url: url(/github.svg)"
-                    href="https://github.com/hlfshell"
-                    target="_blank" rel="me">
-                    github
-                </a>
-                
-                <a class="h-8 w-8 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
-                    style="--url: url(/rss.svg)"
-                    href="https://www.hlfshell.ai/index.xml"
-                    target="_blank" rel="alternate">
-                    rss
-                </a>
-                
-            </nav>
-            
-        </div>
-    </div>
+    </nav></div>
+  </div>
 </header>
 
 
-  <main
+  <main id="main"
     class="site-main prose prose-neutral relative mx-auto min-h-[calc(100%-10rem)] max-w-3xl px-8 pb-24 pt-16 dark:prose-invert">
     
 
@@ -256,44 +210,51 @@
   
   
   
-    
+    <section class="profile-intro not-prose" aria-label="About Keith">
+  <div class="profile-heading">
+    <img class="profile-avatar" src="/images/avatar.png" alt="Keith Chester" width="80" height="80">
+    <div><p class="terminal-command"><span>$</span> whoami</p>
+      <h1 class="terminal-title"><span class="title-accessible">Maker. Roboticist. Person.</span><span class="title-display" aria-hidden="true"><span data-typewriter>Maker. Roboticist. <span class="title-ending">Person.<span class="terminal-cursor"></span></span></span></span></h1>
 
-
-<div id="tagline" class="font-bold">
-  Maker.
-  Roboticist.
-  Person.
-</div>
-<div class="profile-intro flex flex-col items-center">
-  
-  <img class="profile-avatar aspect-square rounded-full"
-    src="https://www.hlfshell.ai/images/avatar.png" alt="Keith Chester" />
-  <div class="profile-notes not-prose">
-    <a href="https://hiredcoach.ai" target="_blank" rel="noopener" class="profile-startup">
-      <img src="/images/hiredcoach-logo.png" alt="HiredCoach" width="352" class="profile-startup-logo">
-      <span class="profile-startup-caption text-gray-600 dark:text-gray-400">
-        My current startup
-      </span>
-    </a>
-    <p class="profile-human-note">written by a human for other humans</p>
+    </div>
   </div>
+  <p class="profile-human-note">written by a <strong>human</strong> for other <strong>humans</strong></p>
+  <div class="profile-projects">
+  <a href="https://hiredcoach.ai" class="profile-startup" target="_blank" rel="noopener">
+    <span class="building-dot" aria-hidden="true">●</span><span class="profile-startup-caption">my current startup</span>
+    <span class="startup-brand"><img src="/images/phosphor-hiredcoach.svg" alt="" width="24" height="28"><span><span class="startup-hired">Hired</span><span class="startup-coach">Coach</span></span></span>
+    <span class="startup-tagline"><span>Job hunting <strong class="tagline-emphasis">f@#&amp;ing</strong> sucks</span><span><strong class="hiredcoach-wordmark"><span class="startup-hired">Hired</span><span class="startup-coach">Coach</span></strong> has your back</span></span>
+  </a>
   
+<div class="interwebs-preview">
+  <div class="interwebs-caption">currently building <span>· coming soon</span></div>
+  <div class="interwebs-brand"><span class="interwebs-logo"><svg role="img" aria-label="interwebs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 307.1 64" width="1229" height="256"><g transform="translate(0 2)"><svg width="60" height="60" viewBox="0 0 100 100" fill="none"><rect x="8" y="8" width="26" height="26" rx="6" fill="#2643E9" stroke="#17171C" stroke-width="4.5"></rect><rect x="37" y="8" width="26" height="26" rx="6" fill="#FFD447" stroke="#17171C" stroke-width="4.5"></rect><rect x="66" y="8" width="26" height="26" rx="6" fill="#F7C6B4" stroke="#17171C" stroke-width="4.5"></rect><rect x="8" y="37" width="26" height="26" rx="6" fill="#BFE8D0" stroke="#17171C" stroke-width="4.5"></rect><rect x="37" y="37" width="26" height="26" rx="6" fill="#FFFFFF" stroke="#17171C" stroke-width="4.5"></rect><rect x="66" y="37" width="26" height="26" rx="6" fill="#2643E9" stroke="#17171C" stroke-width="4.5"></rect><rect x="8" y="66" width="26" height="26" rx="6" fill="#FFD447" stroke="#17171C" stroke-width="4.5"></rect><rect x="37" y="66" width="26" height="26" rx="6" fill="#E3D5FF" stroke="#17171C" stroke-width="4.5"></rect><rect x="68" y="68" width="22" height="22" rx="5" fill="none" stroke="#17171C" stroke-width="4" stroke-dasharray="5 4"></rect></svg></g><path transform="translate(74 47) scale(0.05)" d="M51 0V-528H213V0ZM132 -587Q86 -587 61.5 -606.5Q37 -626 37 -663Q37 -701 61.5 -720.5Q86 -740 132 -740Q179 -740 203.5 -720.0Q228 -700 228 -663Q228 -627 203.5 -607.0Q179 -587 132 -587Z M290.0 0V-310V-528H423.0L424.0 -348H439.0Q449.0 -413 471.5 -456.0Q494.0 -499 531.0 -520.5Q568.0 -542 621.0 -542Q711.0 -542 757.5 -480.5Q804.0 -419 804.0 -289V0H642.0V-269Q642.0 -340 621.5 -373.0Q601.0 -406 559.0 -406Q524.0 -406 500.5 -384.0Q477.0 -362 464.5 -320.0Q452.0 -278 452.0 -218V0Z M1082.0 13Q988.0 13 943.5 -36.0Q899.0 -85 899.0 -190V-402H831.0L833.0 -518H865.0Q910.0 -521 930.5 -540.5Q951.0 -560 956.0 -602L964.0 -647H1056.0V-528H1181.0V-397H1056.0V-200Q1056.0 -165 1073.5 -149.0Q1091.0 -133 1122.0 -133Q1139.0 -133 1155.0 -137.0Q1171.0 -141 1183.0 -148V-2Q1152.0 8 1126.5 10.5Q1101.0 13 1082.0 13Z M1481.0 14Q1412.0 14 1360.5 -5.0Q1309.0 -24 1275.0 -59.5Q1241.0 -95 1224.0 -144.5Q1207.0 -194 1207.0 -254Q1207.0 -314 1223.5 -366.5Q1240.0 -419 1273.0 -458.5Q1306.0 -498 1356.0 -520.0Q1406.0 -542 1471.0 -542Q1536.0 -542 1584.5 -520.0Q1633.0 -498 1663.5 -457.5Q1694.0 -417 1706.5 -360.5Q1719.0 -304 1711.0 -234L1311.0 -230V-316L1606.0 -319L1564.0 -275Q1571.0 -324 1560.0 -355.5Q1549.0 -387 1526.5 -402.0Q1504.0 -417 1472.0 -417Q1436.0 -417 1411.0 -398.0Q1386.0 -379 1374.0 -344.0Q1362.0 -309 1362.0 -259Q1362.0 -177 1394.0 -140.0Q1426.0 -103 1481.0 -103Q1507.0 -103 1524.0 -110.0Q1541.0 -117 1552.0 -128.5Q1563.0 -140 1568.5 -155.0Q1574.0 -170 1576.0 -186L1719.0 -165Q1716.0 -130 1701.5 -98.0Q1687.0 -66 1659.0 -40.5Q1631.0 -15 1587.5 -0.5Q1544.0 14 1481.0 14Z M1772.0 0V-262V-528H1907.0L1909.0 -336H1924.0Q1931.0 -412 1949.5 -456.5Q1968.0 -501 2000.5 -520.5Q2033.0 -540 2078.0 -540Q2091.0 -540 2104.5 -537.5Q2118.0 -535 2134.0 -529L2127.0 -354Q2108.0 -364 2088.5 -368.0Q2069.0 -372 2053.0 -372Q2017.0 -372 1991.5 -356.0Q1966.0 -340 1951.5 -307.5Q1937.0 -275 1934.0 -227V0Z M2274.0 0 2147.0 -528H2317.0L2380.0 -130H2394.0L2470.0 -528H2656.0L2733.0 -130H2747.0L2810.0 -528H2974.0L2848.0 0H2631.0L2565.0 -381H2552.0L2489.0 0Z M3249.0 14Q3180.0 14 3128.5 -5.0Q3077.0 -24 3043.0 -59.5Q3009.0 -95 2992.0 -144.5Q2975.0 -194 2975.0 -254Q2975.0 -314 2991.5 -366.5Q3008.0 -419 3041.0 -458.5Q3074.0 -498 3124.0 -520.0Q3174.0 -542 3239.0 -542Q3304.0 -542 3352.5 -520.0Q3401.0 -498 3431.5 -457.5Q3462.0 -417 3474.5 -360.5Q3487.0 -304 3479.0 -234L3079.0 -230V-316L3374.0 -319L3332.0 -275Q3339.0 -324 3328.0 -355.5Q3317.0 -387 3294.5 -402.0Q3272.0 -417 3240.0 -417Q3204.0 -417 3179.0 -398.0Q3154.0 -379 3142.0 -344.0Q3130.0 -309 3130.0 -259Q3130.0 -177 3162.0 -140.0Q3194.0 -103 3249.0 -103Q3275.0 -103 3292.0 -110.0Q3309.0 -117 3320.0 -128.5Q3331.0 -140 3336.5 -155.0Q3342.0 -170 3344.0 -186L3487.0 -165Q3484.0 -130 3469.5 -98.0Q3455.0 -66 3427.0 -40.5Q3399.0 -15 3355.5 -0.5Q3312.0 14 3249.0 14Z M3867.0 14Q3819.0 14 3783.0 -5.5Q3747.0 -25 3724.0 -63.5Q3701.0 -102 3692.0 -159H3677.0L3676.0 0H3540.0V-229V-711H3702.0V-545Q3702.0 -520 3699.0 -491.5Q3696.0 -463 3691.0 -432.0Q3686.0 -401 3679.0 -369H3697.0Q3708.0 -427 3731.0 -465.0Q3754.0 -503 3789.5 -522.0Q3825.0 -541 3871.0 -541Q3934.0 -541 3980.5 -508.5Q4027.0 -476 4052.5 -414.5Q4078.0 -353 4078.0 -265Q4078.0 -175 4051.5 -113.0Q4025.0 -51 3977.5 -18.5Q3930.0 14 3867.0 14ZM3808.0 -116Q3840.0 -116 3863.5 -134.5Q3887.0 -153 3899.5 -186.5Q3912.0 -220 3912.0 -262Q3912.0 -305 3900.0 -338.0Q3888.0 -371 3865.5 -390.5Q3843.0 -410 3811.0 -410Q3792.0 -410 3775.5 -403.0Q3759.0 -396 3745.5 -383.5Q3732.0 -371 3722.0 -354.0Q3712.0 -337 3706.5 -316.0Q3701.0 -295 3701.0 -271V-256Q3701.0 -228 3708.0 -203.0Q3715.0 -178 3729.0 -158.0Q3743.0 -138 3763.0 -127.0Q3783.0 -116 3808.0 -116Z M4360.0 14Q4307.0 14 4263.0 4.0Q4219.0 -6 4186.5 -26.0Q4154.0 -46 4134.5 -77.0Q4115.0 -108 4112.0 -149L4241.0 -185Q4246.0 -161 4261.5 -142.0Q4277.0 -123 4304.0 -112.5Q4331.0 -102 4369.0 -102Q4405.0 -102 4427.5 -113.0Q4450.0 -124 4450.0 -147Q4450.0 -162 4439.5 -171.0Q4429.0 -180 4405.5 -187.5Q4382.0 -195 4343.0 -203Q4300.0 -213 4260.0 -224.5Q4220.0 -236 4188.5 -254.5Q4157.0 -273 4138.5 -302.0Q4120.0 -331 4120.0 -374Q4120.0 -426 4147.5 -463.0Q4175.0 -500 4226.5 -521.0Q4278.0 -542 4350.0 -542Q4413.0 -542 4464.5 -524.0Q4516.0 -506 4548.0 -470.0Q4580.0 -434 4585.0 -378L4452.0 -347Q4451.0 -371 4437.0 -389.0Q4423.0 -407 4400.5 -416.5Q4378.0 -426 4347.0 -426Q4310.0 -426 4290.0 -413.5Q4270.0 -401 4270.0 -382Q4270.0 -366 4283.0 -355.5Q4296.0 -345 4322.0 -338.0Q4348.0 -331 4386.0 -322Q4423.0 -315 4461.0 -304.0Q4499.0 -293 4530.5 -275.0Q4562.0 -257 4581.5 -228.0Q4601.0 -199 4601.0 -154Q4601.0 -102 4573.0 -64.5Q4545.0 -27 4491.5 -6.5Q4438.0 14 4360.0 14Z" fill="currentColor"/></svg></span><span class="interwebs-heart" aria-hidden="true"><svg style="overflow: visible; color:#17171C" class="piece-heart" viewBox="0 0 100 100" fill="none" aria-hidden="true"><g class="beat"><rect class="hp hp01" x="22.25" y="6.75" width="16" height="16" rx="4" style="--piece-color:#F9CFDE" fill="#F9CFDE" stroke="#17171C" stroke-width="5"></rect><rect class="slot" x="62.75" y="8.25" width="13" height="13" rx="3.5" stroke="#17171C" stroke-width="4.25" stroke-dasharray="3.5 2.6"></rect><rect class="drop" x="61.25" y="6.75" width="16" height="16" rx="4" fill="#C2255C" stroke="#17171C" stroke-width="5"></rect><rect class="hp hp10" x="2.75" y="26.25" width="16" height="16" rx="4" style="--piece-color:#FFD447" fill="#FFD447" stroke="#17171C" stroke-width="5"></rect><rect class="hp hp11" x="22.25" y="26.25" width="16" height="16" rx="4" style="--piece-color:#2643E9" fill="#2643E9" stroke="#17171C" stroke-width="5"></rect><rect class="hp hp12" x="41.75" y="26.25" width="16" height="16" rx="4" style="--piece-color:#BFE8D0" fill="#BFE8D0" stroke="#17171C" stroke-width="5"></rect><rect class="hp hp13" x="61.25" y="26.25" width="16" height="16" rx="4" style="--piece-color:#F7C6B4" fill="#F7C6B4" stroke="#17171C" stroke-width="5"></rect><rect class="hp hp14" x="80.75" y="26.25" width="16" height="16" rx="4" style="--piece-color:#FFFFFF" fill="#FFFFFF" stroke="#17171C" stroke-width="5"></rect><rect class="hp hp20" x="2.75" y="45.75" width="16" height="16" rx="4" style="--piece-color:#E3D5FF" fill="#E3D5FF" stroke="#17171C" stroke-width="5"></rect><rect class="hp hp21" x="22.25" y="45.75" width="16" height="16" rx="4" style="--piece-color:#F9CFDE" fill="#F9CFDE" stroke="#17171C" stroke-width="5"></rect><rect class="hp hp22" x="41.75" y="45.75" width="16" height="16" rx="4" style="--piece-color:#FFD447" fill="#FFD447" stroke="#17171C" stroke-width="5"></rect><rect class="hp hp23" x="61.25" y="45.75" width="16" height="16" rx="4" style="--piece-color:#2643E9" fill="#2643E9" stroke="#17171C" stroke-width="5"></rect><rect class="hp hp24" x="80.75" y="45.75" width="16" height="16" rx="4" style="--piece-color:#BFE8D0" fill="#BFE8D0" stroke="#17171C" stroke-width="5"></rect><rect class="hp hp31" x="22.25" y="65.25" width="16" height="16" rx="4" style="--piece-color:#F7C6B4" fill="#F7C6B4" stroke="#17171C" stroke-width="5"></rect><rect class="hp hp32" x="41.75" y="65.25" width="16" height="16" rx="4" style="--piece-color:#FFFFFF" fill="#FFFFFF" stroke="#17171C" stroke-width="5"></rect><rect class="hp hp33" x="61.25" y="65.25" width="16" height="16" rx="4" style="--piece-color:#E3D5FF" fill="#E3D5FF" stroke="#17171C" stroke-width="5"></rect><rect class="hp hp42" x="41.75" y="84.75" width="16" height="16" rx="4" style="--piece-color:#F9CFDE" fill="#F9CFDE" stroke="#17171C" stroke-width="5"></rect></g></svg></span></div>
 </div>
 
+  </div>
+</section>
 
+    <div class="feed-navigation not-prose">
+  <p class="terminal-command"><span>$</span> <span id="feed-command">tail -f .</span></p>
+  <nav class="feed-filters" aria-label="Feed navigation"><a href="/" data-feed="all" aria-current="page">--all</a><a href="/posts/" data-feed="posts">--posts</a><a href="/articles/" data-feed="articles">--articles</a><a href="/talks/" data-feed="talks">--talks</a><a href="/projects/" data-feed="projects">--projects</a></nav>
+</div>
+
+    <p class="feed-status" role="status" hidden></p>
+    <div id="feed-results">
     
     <section class="highlighted-post" aria-label="Highlighted post">
       
 <article class="post post-card article-card" data-post-url="/posts/ai-and-my-projects/" data-article="true" data-date="2026-10-03T09:00:00-07:00">
   <header>
+    <div class="post-meta"><time datetime="2026-10-03">[2026-10-03]</time> <span class="post-kind">article</span> · pinned</div>
     <a class="article-label" href="/articles/">Article</a>
     <span class="featured-label">Featured</span>
     <h2 class="my-0! leading-tight"><a class="post-title" href="/posts/ai-and-my-projects/">On AI Usage and Work Attribution</a></h2>
-    <time class="text-sm opacity-60" datetime="2026-10-03T09:00:00-07:00">Oct 3, 2026</time>
+
   </header>
   
     <p class="post-excerpt">I&rsquo;ve been making things for a long time. While the destination was always fantastic - little is as catharic as making something truly novel exist - the journey is oft as important. My skills and experience that have powered my career …</p>
-    <a href="/posts/ai-and-my-projects/" aria-label="Read On AI Usage and Work Attribution">Read article →</a>
+    <a href="/posts/ai-and-my-projects/" aria-label="Read On AI Usage and Work Attribution">Read article</a>
   
   
 <nav class="post-keywords not-prose" aria-label="Post keywords">
@@ -305,456 +266,16 @@
 
     </section>
     
-    <hr/>
-    
-
-
-  
-    
-      
-      
-    
-  
-    
-      
-      
-    
-  
-    
-      
-      
-    
-  
-
-  
-    
-      
-      
-    
-  
-    
-      
-      
-    
-  
-
-  
-    
-  
-    
-  
-    
-  
-
-  
-    
-  
-    
-  
-
-  
-    
-  
-    
-  
-
-  
-    
-  
-    
-  
-    
-  
-
-  
-    
-  
-    
-  
-
-  
-    
-  
-    
-  
-    
-  
-
-  
-    
-  
-    
-  
-
-  
-    
-  
-
-  
-    
-  
-
-  
-    
-  
-    
-  
-
-  
-    
-  
-    
-  
-    
-  
-    
-  
-    
-  
-
-  
-    
-  
-    
-  
-
-  
-    
-  
-    
-  
-
-  
-    
-  
-    
-  
-    
-  
-    
-  
-
-  
-    
-  
-    
-  
-    
-  
-
-  
-    
-  
-    
-  
-    
-  
-
-  
-    
-  
-    
-  
-
-  
-    
-  
-    
-  
-
-  
-    
-  
-    
-  
-    
-  
-
-  
-    
-  
-    
-  
-
-  
-    
-  
-    
-  
-    
-  
-
-  
-    
-  
-    
-  
-
-  
-    
-  
-    
-  
-    
-  
-
-  
-    
-  
-    
-  
-    
-  
-
-  
-    
-  
-    
-  
-    
-  
-    
-  
-
-  
-    
-  
-    
-  
-    
-  
-
-  
-    
-  
-    
-  
-    
-  
-
-  
-    
-  
-
-  
-    
-  
-    
-  
-
-  
-    
-  
-    
-  
-
-  
-    
-  
-    
-  
-
-  
-    
-  
-    
-  
-
-  
-    
-  
-    
-  
-
-  
-    
-  
-    
-  
-
-  
-    
-  
-    
-  
-
-  
-    
-  
-
-  
-    
-  
-    
-  
-
-  
-    
-  
-    
-  
-    
-  
-
-  
-    
-  
-    
-  
-
-  
-    
-  
-
-  
-    
-  
-    
-  
-    
-  
-
-  
-    
-  
-    
-  
-    
-  
-
-  
-    
-  
-
-  
-    
-  
-    
-  
-
-  
-    
-  
-
-  
-    
-  
-
-  
-    
-  
-    
-  
-    
-  
-
-  
-    
-  
-    
-  
-
-  
-    
-  
-    
-  
-    
-  
-
-  
-    
-  
-    
-  
-
-  
-    
-  
-    
-  
-    
-  
-
-  
-    
-  
-    
-  
-
-  
-    
-  
-    
-  
-    
-  
-
-  
-    
-  
-    
-  
-    
-  
-
-  
-    
-  
-    
-  
-
-  
-    
-  
-    
-  
-
-  
-    
-  
-    
-  
-
-  
-    
-  
-    
-  
-    
-  
-
-  
-    
-  
-    
-  
-
-<nav class="recent-keywords not-prose" aria-label="Recent keywords">
-  <a href="/tags/">keywords</a><span aria-hidden="true">:</span>
-  
-    <a href="/tags/robotics/">robotics <span class="keyword-count">(8)</span></a>
-  
-    <a href="/tags/engineering/">engineering <span class="keyword-count">(1)</span></a>
-  
-    <a href="/tags/drones/">drones <span class="keyword-count">(1)</span></a>
-  
-    <a href="/tags/golang/">golang <span class="keyword-count">(7)</span></a>
-  
-    <a href="/tags/docker/">docker <span class="keyword-count">(4)</span></a>
-  
-</nav>
-
-    <hr/>
   
   <div class="post-list">
     
 <article class="post post-card" data-post-url="/posts/one-motor-drone/" data-article="false" data-date="2026-10-18T21:03:17-07:00">
   <header>
+    <div class="post-meta"><time datetime="2026-10-18">[2026-10-18]</time> <span class="post-kind">post</span></div>
     
     
     <h2 class="my-0! leading-tight"><a class="post-title" href="/posts/one-motor-drone/">Awesome engineering - a one motor drone</a></h2>
-    <time class="text-sm opacity-60" datetime="2026-10-18T21:03:17-07:00">Oct 18, 2026</time>
+
   </header>
   
     
@@ -791,10 +312,11 @@
 
 <article class="post post-card" data-post-url="/posts/scaffold-and-toolbox/" data-article="false" data-date="2026-10-10T09:37:14-07:00">
   <header>
+    <div class="post-meta"><time datetime="2026-10-10">[2026-10-10]</time> <span class="post-kind">post</span></div>
     
     
     <h2 class="my-0! leading-tight"><a class="post-title" href="/posts/scaffold-and-toolbox/">scaffold &#43; toolbox: local environments as Go services</a></h2>
-    <time class="text-sm opacity-60" datetime="2026-10-10T09:37:14-07:00">Oct 10, 2026</time>
+
   </header>
   
     
@@ -829,10 +351,11 @@
 
 <article class="post post-card" data-post-url="/posts/sandboxed-encrypted-filesystem/" data-article="false" data-date="2026-10-03T16:02:00-07:00">
   <header>
+    <div class="post-meta"><time datetime="2026-10-03">[2026-10-03]</time> <span class="post-kind">post</span></div>
     
     
     <h2 class="my-0! leading-tight"><a class="post-title" href="/posts/sandboxed-encrypted-filesystem/">sandboxed</a></h2>
-    <time class="text-sm opacity-60" datetime="2026-10-03T16:02:00-07:00">Oct 3, 2026</time>
+
   </header>
   
     
@@ -876,10 +399,11 @@
 
 <article class="post post-card" data-post-url="/posts/taalas-model-specific-ai-chips/" data-article="false" data-date="2026-04-07T09:32:18Z">
   <header>
+    <div class="post-meta"><time datetime="2026-04-07">[2026-04-07]</time> <span class="post-kind">post</span></div>
     
     
     <h2 class="my-0! leading-tight"><a class="post-title" href="/posts/taalas-model-specific-ai-chips/">I am unreasonably excited about Taalas</a></h2>
-    <time class="text-sm opacity-60" datetime="2026-04-07T09:32:18Z">Apr 7, 2026</time>
+
   </header>
   
     
@@ -922,10 +446,11 @@
 
 <article class="post post-card" data-post-url="/posts/firecracker-poprocks-devx-talk/" data-article="false" data-date="2026-03-24T11:40:13-07:00">
   <header>
+    <div class="post-meta"><time datetime="2026-03-24">[2026-03-24]</time> <span class="post-kind">post</span></div>
     
     
     <h2 class="my-0! leading-tight"><a class="post-title" href="/posts/firecracker-poprocks-devx-talk/">Firecracker &#43; poprocks (DEVx)</a></h2>
-    <time class="text-sm opacity-60" datetime="2026-03-24T11:40:13-07:00">Mar 24, 2026</time>
+
   </header>
   
     
@@ -970,10 +495,11 @@
 
 <article class="post post-card" data-post-url="/posts/coding-agent-token-discounts/" data-article="false" data-date="2026-03-17T12:14:27-08:00">
   <header>
+    <div class="post-meta"><time datetime="2026-03-17">[2026-03-17]</time> <span class="post-kind">post</span></div>
     
     
     <h2 class="my-0! leading-tight"><a class="post-title" href="/posts/coding-agent-token-discounts/">What comes after the token discount bubble pops?</a></h2>
-    <time class="text-sm opacity-60" datetime="2026-03-17T12:14:27-08:00">Mar 17, 2026</time>
+
   </header>
   
     
@@ -1006,10 +532,11 @@
 
 <article class="post post-card" data-post-url="/posts/arc-agi-3-beta/" data-article="false" data-date="2026-01-29T10:00:00-08:00">
   <header>
+    <div class="post-meta"><time datetime="2026-01-29">[2026-01-29]</time> <span class="post-kind">post</span></div>
     
     
     <h2 class="my-0! leading-tight"><a class="post-title" href="/posts/arc-agi-3-beta/">ARC-AGI-3 beta is live!</a></h2>
-    <time class="text-sm opacity-60" datetime="2026-01-29T10:00:00-08:00">Jan 29, 2026</time>
+
   </header>
   
     
@@ -1072,10 +599,11 @@
 
 <article class="post post-card" data-post-url="/posts/threadsafe-datastore/" data-article="false" data-date="2026-01-06T16:45:00-08:00">
   <header>
+    <div class="post-meta"><time datetime="2026-01-06">[2026-01-06]</time> <span class="post-kind">post</span></div>
     
     
     <h2 class="my-0! leading-tight"><a class="post-title" href="/posts/threadsafe-datastore/">threadsafe_datastore</a></h2>
-    <time class="text-sm opacity-60" datetime="2026-01-06T16:45:00-08:00">Jan 6, 2026</time>
+
   </header>
   
     
@@ -1133,10 +661,11 @@
 
 <article class="post post-card" data-post-url="/posts/hiredcoach-salary-negotiation/" data-article="false" data-date="2025-12-03T21:30:00-08:00">
   <header>
+    <div class="post-meta"><time datetime="2025-12-03">[2025-12-03]</time> <span class="post-kind">post</span></div>
     
     
     <h2 class="my-0! leading-tight"><a class="post-title" href="/posts/hiredcoach-salary-negotiation/">Salary Negotiation Live on HiredCoach</a></h2>
-    <time class="text-sm opacity-60" datetime="2025-12-03T21:30:00-08:00">Dec 3, 2025</time>
+
   </header>
   
     
@@ -1185,10 +714,11 @@
 
 <article class="post post-card" data-post-url="/posts/safestop-update/" data-article="false" data-date="2025-12-03T21:27:51-08:00">
   <header>
+    <div class="post-meta"><time datetime="2025-12-03">[2025-12-03]</time> <span class="post-kind">post</span></div>
     
     
     <h2 class="my-0! leading-tight"><a class="post-title" href="/posts/safestop-update/">Updated SafeStop</a></h2>
-    <time class="text-sm opacity-60" datetime="2025-12-03T21:27:51-08:00">Dec 3, 2025</time>
+
   </header>
   
     
@@ -1226,14 +756,15 @@
 
 <article class="post post-card article-card" data-post-url="/posts/justfiles/" data-article="true" data-date="2025-11-18T10:09:31-07:00">
   <header>
+    <div class="post-meta"><time datetime="2025-11-18">[2025-11-18]</time> <span class="post-kind">article</span></div>
     <a class="article-label" href="/articles/">Article</a>
     
     <h2 class="my-0! leading-tight"><a class="post-title" href="/posts/justfiles/">justfiles can feel magical</a></h2>
-    <time class="text-sm opacity-60" datetime="2025-11-18T10:09:31-07:00">Nov 18, 2025</time>
+
   </header>
   
     <p class="post-excerpt">I&rsquo;ve long been a fan of task runners within projects - I find they&rsquo;re practically required once you have a project or group operating beyond a certain level of complexity. There are just too many one liner terminal commands to …</p>
-    <a href="/posts/justfiles/" aria-label="Read justfiles can feel magical">Read article →</a>
+    <a href="/posts/justfiles/" aria-label="Read justfiles can feel magical">Read article</a>
   
   
 <nav class="post-keywords not-prose" aria-label="Post keywords">
@@ -1245,10 +776,11 @@
 
 <article class="post post-card" data-post-url="/posts/structured-parse-release/" data-article="false" data-date="2025-11-18T09:15:00-07:00">
   <header>
+    <div class="post-meta"><time datetime="2025-11-18">[2025-11-18]</time> <span class="post-kind">post</span></div>
     
     
     <h2 class="my-0! leading-tight"><a class="post-title" href="/posts/structured-parse-release/">structured-parse release</a></h2>
-    <time class="text-sm opacity-60" datetime="2025-11-18T09:15:00-07:00">Nov 18, 2025</time>
+
   </header>
   
     
@@ -1281,10 +813,11 @@ Action Input: {&#34;query&#34;: &#34;robots and why they&#39;re so cool&#34;, &#
 
 <article class="post post-card" data-post-url="/posts/docker-harness-modular-databases/" data-article="false" data-date="2025-11-12T09:15:00-07:00">
   <header>
+    <div class="post-meta"><time datetime="2025-11-12">[2025-11-12]</time> <span class="post-kind">post</span></div>
     
     
     <h2 class="my-0! leading-tight"><a class="post-title" href="/posts/docker-harness-modular-databases/">docker-harness got a mini-makeover</a></h2>
-    <time class="text-sm opacity-60" datetime="2025-11-12T09:15:00-07:00">Nov 12, 2025</time>
+
   </header>
   
     
@@ -1312,10 +845,11 @@ Action Input: {&#34;query&#34;: &#34;robots and why they&#39;re so cool&#34;, &#
 
 <article class="post post-card" data-post-url="/posts/missing-arkaine/" data-article="false" data-date="2025-10-18T23:44:09-07:00">
   <header>
+    <div class="post-meta"><time datetime="2025-10-18">[2025-10-18]</time> <span class="post-kind">post</span></div>
     
     
     <h2 class="my-0! leading-tight"><a class="post-title" href="/posts/missing-arkaine/">Missing arkaine already</a></h2>
-    <time class="text-sm opacity-60" datetime="2025-10-18T23:44:09-07:00">Oct 18, 2025</time>
+
   </header>
   
     
@@ -1345,15 +879,16 @@ Action Input: {&#34;query&#34;: &#34;robots and why they&#39;re so cool&#34;, &#
 
 <article class="post post-card article-card" data-post-url="/posts/arkaine/" data-article="true" data-date="2025-09-19T12:10:23-07:00">
   <header>
+    <div class="post-meta"><time datetime="2025-09-19">[2025-09-19]</time> <span class="post-kind">article</span></div>
     <a class="article-label" href="/articles/">Article</a>
     
     <h2 class="my-0! leading-tight"><a class="post-title" href="/posts/arkaine/">arkaine - an experiment in AI tooling</a></h2>
-    <time class="text-sm opacity-60" datetime="2025-09-19T12:10:23-07:00">Sep 19, 2025</time>
+
   </header>
   
     <p class="post-excerpt">tl;dr I talk about the ideas behind and efforts expended to build my AI framework, arkaine. What worked? What didn&rsquo;t? Does it have a future?
 arkaine, briefly I decided a few months ago to create an AI framework for making agents. I …</p>
-    <a href="/posts/arkaine/" aria-label="Read arkaine - an experiment in AI tooling">Read article →</a>
+    <a href="/posts/arkaine/" aria-label="Read arkaine - an experiment in AI tooling">Read article</a>
   
   
 <nav class="post-keywords not-prose" aria-label="Post keywords">
@@ -1372,6 +907,7 @@ arkaine, briefly I decided a few months ago to create an AI framework for making
 </nav>
 
 
+  </div>
 
 
   </main>
@@ -1379,9 +915,17 @@ arkaine, briefly I decided a few months ago to create an AI framework for making
   <footer class="opaco mx-auto flex h-[5rem] max-w-3xl items-center px-8 text-[0.9em] opacity-60">
   <div class="mr-auto">
     &copy; 2026
-    <a class="link" href="https://www.hlfshell.ai/">Keith Chester</a>
+    <a class="link" href="/">Keith Chester</a>
   </div>
+  <nav class="footer-social" aria-label="Contact and subscriptions">      <a href="mailto:keith@hlfshell.ai">Email</a><a href="https://discord.com/users/164461831182614528">Discord</a>
+      
+      <a href="https://github.com/hlfshell" rel="me">github</a>
+      
+      <a href="/index.xml" rel="alternate">rss</a>
+      
+</nav>
 </footer>
+
   
 <div id="dark-mode-toggle-container" class="dark-mode-toggle-desktop">
   <button
@@ -1429,7 +973,7 @@ arkaine, briefly I decided a few months ago to create an AI framework for making
   </svg>
 </button>
 
-<script src="/dark-mode.min.b568a66b0d7c0efda3c292bc00af70bad247e2bb74ed44de8738b70e2fd14e98.js"></script>
+<script src="/dark-mode.min.7e0ac0b2df02316e337f58c9f4a9ed7fd2d6ce08d5d6a9f5834ef60590b8450a.js"></script>
 
   <script>
     function updateSelectedImage(src, thumbnail) {
@@ -1454,6 +998,339 @@ arkaine, briefly I decided a few months ago to create an AI framework for making
         });
     });
 </script>
+
+  
+
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+<script type="application/json" id="terminal-files">{"articles":[{"date":"2026-10-03","mode":"-rw-r--r--","name":"On AI Usage and Work Attribution","url":"/posts/ai-and-my-projects/"},{"date":"2025-11-18","mode":"-rw-r--r--","name":"justfiles can feel magical","url":"/posts/justfiles/"},{"date":"2025-09-19","mode":"-rw-r--r--","name":"arkaine - an experiment in AI tooling","url":"/posts/arkaine/"},{"date":"2025-07-13","mode":"-rw-r--r--","name":"A Proposal for Research","url":"/posts/proposal-robotic-complex-task-rl-training/"},{"date":"2025-07-10","mode":"-rw-r--r--","name":"Multi-Turn Credit Assignment with LLM Agents","url":"/posts/multi-turn-credit-assignment/"},{"date":"2025-05-03","mode":"-rw-r--r--","name":"DeepSeek GRM and SPCT - Complex Domain Rewards","url":"/posts/deepseek-grm-spct/"},{"date":"2025-03-14","mode":"-rw-r--r--","name":"GRPO in DeepSeek-R1","url":"/posts/grpo/"},{"date":"2024-09-17","mode":"-rw-r--r--","name":"Diffusion Models Are Real-Time Game Engines","url":"/posts/gamengen/"},{"date":"2024-08-12","mode":"-rw-r--r--","name":"Google DeepMind's Grandmaster-Level Chess Without Search","url":"/posts/deepmind-grandmaster-chess-without-search/"},{"date":"2024-03-21","mode":"-rw-r--r--","name":"Representation Engineering and Control Vectors - Neuroscience for LLMs","url":"/posts/representation-engineering/"},{"date":"2024-02-15","mode":"-rw-r--r--","name":"Nerd Sniped - Solving for Jumbles and Letter Boxed","url":"/posts/letter-puzzles/"},{"date":"2024-01-08","mode":"-rw-r--r--","name":"Utilizing LLMs as a Task Planning Agent for Robotics","url":"/posts/llm-task-planner/"},{"date":"2024-01-07","mode":"-rw-r--r--","name":"A Corollary to Conway's Law - Build for The Team You Have","url":"/posts/conways-corollary/"},{"date":"2023-10-14","mode":"-rw-r--r--","name":"Repeatable Dev Environments for ROS2","url":"/posts/repeatable-ros-environments/"},{"date":"2023-10-05","mode":"-rw-r--r--","name":"State of the art in LLMs + Robotics - 2023","url":"/posts/llms-and-robotics-papers-2023/"},{"date":"2023-08-02","mode":"-rw-r--r--","name":"Reinforcement Learning with a Pick and Place Robotic Arm","url":"/posts/ppo-pick-and-place/"},{"date":"2023-06-21","mode":"-rw-r--r--","name":"Ultralearning","url":"/posts/ultralearning/"},{"date":"2023-06-16","mode":"-rw-r--r--","name":"Evolving a Neural Network Traffic Controller","url":"/posts/evolving-traffic-control/"},{"date":"2023-06-13","mode":"-rw-r--r--","name":"Golang Docker Harness","url":"/posts/golang-quick-test-containers/"},{"date":"2023-06-11","mode":"-rw-r--r--","name":"Evolutionary Neural Networks","url":"/posts/evolutionary-cars/"}],"posts":[{"date":"2026-10-18","mode":"-rw-r--r--","name":"Awesome engineering - a one motor drone","url":"/posts/one-motor-drone/"},{"date":"2026-10-10","mode":"-rw-r--r--","name":"scaffold + toolbox: local environments as Go services","url":"/posts/scaffold-and-toolbox/"},{"date":"2026-10-03","mode":"-rw-r--r--","name":"sandboxed","url":"/posts/sandboxed-encrypted-filesystem/"},{"date":"2026-10-03","mode":"-rw-r--r--","name":"On AI Usage and Work Attribution","url":"/posts/ai-and-my-projects/"},{"date":"2026-04-07","mode":"-rw-r--r--","name":"I am unreasonably excited about Taalas","url":"/posts/taalas-model-specific-ai-chips/"},{"date":"2026-03-24","mode":"-rw-r--r--","name":"Firecracker + poprocks (DEVx)","url":"/posts/firecracker-poprocks-devx-talk/"},{"date":"2026-03-17","mode":"-rw-r--r--","name":"What comes after the token discount bubble pops?","url":"/posts/coding-agent-token-discounts/"},{"date":"2026-01-29","mode":"-rw-r--r--","name":"ARC-AGI-3 beta is live!","url":"/posts/arc-agi-3-beta/"},{"date":"2026-01-06","mode":"-rw-r--r--","name":"threadsafe_datastore","url":"/posts/threadsafe-datastore/"},{"date":"2025-12-03","mode":"-rw-r--r--","name":"Salary Negotiation Live on HiredCoach","url":"/posts/hiredcoach-salary-negotiation/"},{"date":"2025-12-03","mode":"-rw-r--r--","name":"Updated SafeStop","url":"/posts/safestop-update/"},{"date":"2025-11-18","mode":"-rw-r--r--","name":"justfiles can feel magical","url":"/posts/justfiles/"},{"date":"2025-11-18","mode":"-rw-r--r--","name":"structured-parse release","url":"/posts/structured-parse-release/"},{"date":"2025-11-12","mode":"-rw-r--r--","name":"docker-harness got a mini-makeover","url":"/posts/docker-harness-modular-databases/"},{"date":"2025-10-18","mode":"-rw-r--r--","name":"Missing arkaine already","url":"/posts/missing-arkaine/"},{"date":"2025-09-19","mode":"-rw-r--r--","name":"arkaine - an experiment in AI tooling","url":"/posts/arkaine/"},{"date":"2025-07-13","mode":"-rw-r--r--","name":"A Proposal for Research","url":"/posts/proposal-robotic-complex-task-rl-training/"},{"date":"2025-07-10","mode":"-rw-r--r--","name":"Multi-Turn Credit Assignment with LLM Agents","url":"/posts/multi-turn-credit-assignment/"},{"date":"2025-05-16","mode":"-rw-r--r--","name":"DeepSeek V3 + GRM SPCT: Self-Improving AI Reward Models","url":"/posts/deepseek-v3-grm-spct-talk/"},{"date":"2025-05-10","mode":"-rw-r--r--","name":"The Physical Turing Test: Nvidia's Vision for Embodied AI","url":"/posts/nvidia-physical-turing-test/"},{"date":"2025-05-09","mode":"-rw-r--r--","name":"Clever tooling for a 3d printed arm","url":"/posts/3d-printed-robot-arm-tooling/"},{"date":"2025-05-08","mode":"-rw-r--r--","name":"Mechanical Movement References","url":"/posts/mechanical-movement-references/"},{"date":"2025-05-03","mode":"-rw-r--r--","name":"DeepSeek GRM and SPCT - Complex Domain Rewards","url":"/posts/deepseek-grm-spct/"},{"date":"2025-05-03","mode":"-rw-r--r--","name":"Moldable Design","url":"/posts/clay-references-for-cad-design/"},{"date":"2025-04-27","mode":"-rw-r--r--","name":"go-arkaine-parser","url":"/posts/go-arkaine-parser/"},{"date":"2025-04-26","mode":"-rw-r--r--","name":"eli5-equations","url":"/posts/eli5-equations-launch/"},{"date":"2025-04-25","mode":"-rw-r--r--","name":"hiredcoach","url":"/posts/launching-hiredcoach/"},{"date":"2025-04-22","mode":"-rw-r--r--","name":"reflecta","url":"/posts/reflecta-journal-prompts/"},{"date":"2025-04-21","mode":"-rw-r--r--","name":"SDx Replit Hackathon","url":"/posts/sdx-replit-hackathon/"},{"date":"2025-04-18","mode":"-rw-r--r--","name":"Resistance with Data Preservation","url":"/posts/sciop-data-preservation/"},{"date":"2025-04-07","mode":"-rw-r--r--","name":"Cursor + Other AI Tools","url":"/posts/cursor-and-ai-development-tools/"},{"date":"2025-04-05","mode":"-rw-r--r--","name":"DeepSeek + Inference-Time Scaling and Generalist Reward Modeling","url":"/posts/deepseek-generalist-reward-modeling/"},{"date":"2025-03-26","mode":"-rw-r--r--","name":"Interview Practice App","url":"/posts/interview-practice-app/"},{"date":"2025-03-23","mode":"-rw-r--r--","name":"arkaine 0.0.21; next steps","url":"/posts/arkaine-speech-tools-and-next-steps/"},{"date":"2025-03-22","mode":"-rw-r--r--","name":"Just give me a second to think...","url":"/posts/think-tool-for-agents/"},{"date":"2025-03-20","mode":"-rw-r--r--","name":"arkaine 0.0.20 - TTS","url":"/posts/arkaine-text-to-speech/"},{"date":"2025-03-18","mode":"-rw-r--r--","name":"arkaine docs","url":"/posts/arkaine-documentation/"},{"date":"2025-03-17","mode":"-rw-r--r--","name":"BitNet b1.58 Reloaded","url":"/posts/bitnet-b158-paper-club/"},{"date":"2025-03-16","mode":"-rw-r--r--","name":"Mathematica","url":"/posts/mathematica-intuition-and-imagination/"},{"date":"2025-03-14","mode":"-rw-r--r--","name":"GRPO in DeepSeek-R1","url":"/posts/grpo/"},{"date":"2025-03-14","mode":"-rw-r--r--","name":"Liquid Time Constant Neural Networks","url":"/posts/liquid-time-constant-neural-networks/"},{"date":"2025-03-11","mode":"-rw-r--r--","name":"DeepSeek R1","url":"/posts/deepseek-r1-talk/"},{"date":"2025-03-09","mode":"-rw-r--r--","name":"eli5-equations","url":"/posts/eli5-equations-prototype/"},{"date":"2025-02-08","mode":"-rw-r--r--","name":"Mini hack-a-thon","url":"/posts/sdx-o3-mini-hackathon/"},{"date":"2025-02-05","mode":"-rw-r--r--","name":"Increased creativity by thinking longer","url":"/posts/s1-test-time-scaling/"},{"date":"2025-02-04","mode":"-rw-r--r--","name":"DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning","url":"/posts/deepseek-r1-paper-club/"},{"date":"2025-02-04","mode":"-rw-r--r--","name":"I'm afraid I can't do that, Dave...","url":"/posts/removing-llm-refusals/"},{"date":"2025-02-03","mode":"-rw-r--r--","name":"(Rapidly) introducing arkaine","url":"/posts/introducing-arkaine/"},{"date":"2024-09-17","mode":"-rw-r--r--","name":"Diffusion Models Are Real-Time Game Engines","url":"/posts/gamengen/"},{"date":"2024-08-12","mode":"-rw-r--r--","name":"Google DeepMind's Grandmaster-Level Chess Without Search","url":"/posts/deepmind-grandmaster-chess-without-search/"},{"date":"2024-03-21","mode":"-rw-r--r--","name":"Representation Engineering and Control Vectors - Neuroscience for LLMs","url":"/posts/representation-engineering/"},{"date":"2024-02-15","mode":"-rw-r--r--","name":"Nerd Sniped - Solving for Jumbles and Letter Boxed","url":"/posts/letter-puzzles/"},{"date":"2024-01-08","mode":"-rw-r--r--","name":"Utilizing LLMs as a Task Planning Agent for Robotics","url":"/posts/llm-task-planner/"},{"date":"2024-01-07","mode":"-rw-r--r--","name":"A Corollary to Conway's Law - Build for The Team You Have","url":"/posts/conways-corollary/"},{"date":"2023-10-14","mode":"-rw-r--r--","name":"Repeatable Dev Environments for ROS2","url":"/posts/repeatable-ros-environments/"},{"date":"2023-10-05","mode":"-rw-r--r--","name":"State of the art in LLMs + Robotics - 2023","url":"/posts/llms-and-robotics-papers-2023/"},{"date":"2023-08-02","mode":"-rw-r--r--","name":"Reinforcement Learning with a Pick and Place Robotic Arm","url":"/posts/ppo-pick-and-place/"},{"date":"2023-06-21","mode":"-rw-r--r--","name":"Ultralearning","url":"/posts/ultralearning/"},{"date":"2023-06-16","mode":"-rw-r--r--","name":"Evolving a Neural Network Traffic Controller","url":"/posts/evolving-traffic-control/"},{"date":"2023-06-13","mode":"-rw-r--r--","name":"Golang Docker Harness","url":"/posts/golang-quick-test-containers/"},{"date":"2023-06-11","mode":"-rw-r--r--","name":"Evolutionary Neural Networks","url":"/posts/evolutionary-cars/"}],"projects":[{"date":"2025-10-01","mode":"drwxr-xr-x","name":"HiredCoach","url":"/projects/#project-hiredcoach"},{"date":"2026-08-23","mode":"drwxr-xr-x","name":"eli5-equations","url":"/projects/#project-eli5-equations"},{"date":"2023-08-29","mode":"drwxr-xr-x","name":"LLM Powered Contextually Aware Task Planning","url":"/projects/#project-llm-powered-contextually-aware-task-planning"},{"date":"2026-09-15","mode":"drwxr-xr-x","name":"distributed_lock","url":"/projects/#project-distributed-lock"},{"date":"2026-09-14","mode":"drwxr-xr-x","name":"sandboxed","url":"/projects/#project-sandboxed"},{"date":"2026-07-15","mode":"drwxr-xr-x","name":"scaffold + toolbox","url":"/projects/#project-scaffold"},{"date":"2026-06-28","mode":"drwxr-xr-x","name":"docker-harness","url":"/projects/#project-docker-harness"},{"date":"2026-01-06","mode":"drwxr-xr-x","name":"structured-parse","url":"/projects/#project-structured-parse"},{"date":"2026-01-06","mode":"drwxr-xr-x","name":"threadsafe_datastore","url":"/projects/#project-threadsafe-datastore"},{"date":"2025-04-27","mode":"drwxr-xr-x","name":"go-arkaine-parser","url":"/projects/#project-go-arkaine-parser"},{"date":"2025-04-25","mode":"drwxr-xr-x","name":"arkaine","url":"/projects/#project-arkaine"},{"date":"2025-04-22","mode":"drwxr-xr-x","name":"reflecta","url":"/projects/#project-reflecta"},{"date":"2023-03-04","mode":"drwxr-xr-x","name":"PPO Reinforcement Learning Controlling a Robotic Arm","url":"/projects/#project-ppo-reinforcement-learning-controlling-a-robotic-arm"},{"date":"2022-10-03","mode":"drwxr-xr-x","name":"Semantic Segmentation for Self Driving Cars","url":"/projects/#project-semantic-segmentation-for-self-driving-cars"},{"date":"2022-06-29","mode":"drwxr-xr-x","name":"Evolutionary Algorithms to Solve Chicago Traffic","url":"/projects/#project-evolutionary-algorithms-to-solve-chicago-traffic"},{"date":"2022-04-25","mode":"drwxr-xr-x","name":"RRT Path Search for Object Manipulation","url":"/projects/#project-rrt-path-search-for-object-manipulation"},{"date":"2022-02-23","mode":"drwxr-xr-x","name":"Motion Planning with Kinematic Constraints","url":"/projects/#project-motion-planning-with-kinematic-constraints"},{"date":"2022-01-30","mode":"drwxr-xr-x","name":"Urban Delivery Robot w/ Local + Global Planner","url":"/projects/#project-urban-delivery-robot-w-local-global-planner"},{"date":"2021-09-23","mode":"drwxr-xr-x","name":"LQR Control of an Intercept and Return Drone Airspace Protection System","url":"/projects/#project-lqr-control-of-an-intercept-and-return-drone-airspace-protection-system"},{"date":"2021-01-12","mode":"drwxr-xr-x","name":"Deep Q Networks","url":"/projects/#project-deep-q-networks"},{"date":"2020-11-22","mode":"drwxr-xr-x","name":"Evolving Cars","url":"/projects/#project-evolving-cars"},{"date":"2020-11-08","mode":"drwxr-xr-x","name":"SafeStop","url":"/projects/#project-safestop"},{"date":"2018-01-22","mode":"drwxr-xr-x","name":"Vehicle Detection","url":"/projects/#project-vehicle-detection"},{"date":"2018-01-10","mode":"drwxr-xr-x","name":"Lane Detection","url":"/projects/#project-lane-detection"},{"date":"2017-12-22","mode":"drwxr-xr-x","name":"Behavioral Cloning","url":"/projects/#project-behavioral-cloning"},{"date":"2017-04-21","mode":"drwxr-xr-x","name":"mlx90621-electron","url":"/projects/#project-mlx90621-electron"},{"date":"2017-02-13","mode":"drwxr-xr-x","name":"garden-relay","url":"/projects/#project-garden-relay"},{"date":"2017-02-07","mode":"drwxr-xr-x","name":"mqtt-scheduler","url":"/projects/#project-mqtt-scheduler"},{"date":"2017-01-11","mode":"drwxr-xr-x","name":"needle-swap","url":"/projects/#project-needle-swap"},{"date":"2016-09-08","mode":"drwxr-xr-x","name":"desk-bling","url":"/projects/#project-desk-bling"},{"date":"2016-08-17","mode":"drwxr-xr-x","name":"pokemon-tracker","url":"/projects/#project-pokemon-tracker"},{"date":"2016-07-28","mode":"drwxr-xr-x","name":"lifx-mqtt","url":"/projects/#project-lifx-mqtt"},{"date":"2016-06-19","mode":"drwxr-xr-x","name":"Serial Synapse","url":"/projects/#project-serial-synapse"},{"date":"2016-06-19","mode":"drwxr-xr-x","name":"Serial Synapse Socket","url":"/projects/#project-serial-synapse-socket"},{"date":"2016-06-05","mode":"drwxr-xr-x","name":"doorbell","url":"/projects/#project-doorbell"},{"date":"2015-07-10","mode":"drwxr-xr-x","name":"controlled-merge","url":"/projects/#project-controlled-merge"},{"date":"2015-06-10","mode":"drwxr-xr-x","name":"CanThey","url":"/projects/#project-canthey"},{"date":"2015-06-03","mode":"drwxr-xr-x","name":"express-walker","url":"/projects/#project-express-walker"},{"date":"2014-10-19","mode":"drwxr-xr-x","name":"node-packer","url":"/projects/#project-node-packer"},{"date":"2014-01-01","mode":"drwxr-xr-x","name":"Wondervent","url":"/projects/#project-wondervent"},{"date":"2012-01-01","mode":"drwxr-xr-x","name":"DateSonic","url":"/projects/#project-datesonic"},{"date":"2009-01-01","mode":"drwxr-xr-x","name":"LFG","url":"/projects/#project-lfg"}],"root":[{"date":"2026-10-18","mode":"drwxr-xr-x","name":"posts/","url":"/posts/"},{"date":"2026-10-03","mode":"drwxr-xr-x","name":"articles/","url":"/articles/"},{"date":"2026-03-24","mode":"drwxr-xr-x","name":"talks/","url":"/talks/"},{"date":"2026-09-15","mode":"drwxr-xr-x","name":"projects/","url":"/projects/"}],"talks":[{"date":"2026-03-24","mode":"-rw-r--r--","name":"Firecracker + poprocks (DEVx)","url":"/posts/firecracker-poprocks-devx-talk/"}]}</script>
+<dialog class="command-dialog" aria-label="Command line">
+  <div class="command-sheet">
+    <header><span>hlfshell — tty1</span><button type="button" class="command-close">esc</button></header>
+    <div class="command-log" role="log" aria-live="polite"><p>Type help to see available commands.</p></div>
+    <form class="command-form"><label for="terminal-input">~$</label><span class="command-entry"><input id="terminal-input" name="command" autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="Command"><span class="command-caret-measure" aria-hidden="true"></span><span class="command-caret terminal-cursor" aria-hidden="true"></span></span></form>
+    <div class="command-suggestions"><button type="button" data-command="help">help</button><button type="button" data-command="ls projects">ls projects</button><button type="button" data-command="tail --talks">tail --talks</button><button type="button" data-command="theme light">theme light</button><button type="button" data-command="theme dark">theme dark</button><button type="button" data-command="crt on">crt on</button><button type="button" data-command="crt off">crt off</button></div>
+  </div>
+</dialog>
+<script src="/terminal.min.93b5e14c32017c5980d23cbc033e83b91ecc42b7f36f4d66d289b405eea95fe0.js" defer></script>
 
 </body>
 
