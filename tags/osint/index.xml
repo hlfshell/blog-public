@@ -9,7 +9,7 @@
     <managingEditor>keith@hlfshell.ai (Keith Chester)</managingEditor>
     
     <lastBuildDate>Sat, 21 Nov 2026 23:12:32 -0800</lastBuildDate>
-    <atom:link href="https://www.hlfshell.ai/tags/technology/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://www.hlfshell.ai/tags/osint/index.xml" rel="self" type="application/rss+xml" />
     
     <item>
       <title>OSInt is fascinating</title>
@@ -20,7 +20,7 @@
       <description>&amp;lt;p&amp;gt;&amp;lt;code&amp;gt;OSInt&amp;lt;/code&amp;gt; is one of those niches that I wish either had the time (or, honestly, intellgience) to follow more closely. As it stands I&amp;amp;rsquo;m an armchair aficionado that appreciates the cleverness of others.&amp;lt;/p&amp;gt;
 &amp;lt;p&amp;gt;At least when it&amp;amp;rsquo;s not paired with the anxiety of the dystopia we&amp;amp;rsquo;ve built for ourselves, but let&amp;amp;rsquo;s suppress that notion for now. Surely that is a healthy approach.&amp;lt;/p&amp;gt;
 &amp;lt;p&amp;gt;Anyway, this video we see someone demonstrate how some clever analysis of audio &#43; data analysis of publicly available flight data can be used to identify a location with absurd precision.&amp;lt;/p&amp;gt;</description>
-      <category>technology</category>
+      <category>osint</category>
       <content:encoded><![CDATA[<p><code>OSInt</code> is one of those niches that I wish either had the time (or, honestly, intellgience) to follow more closely. As it stands I&rsquo;m an armchair aficionado that appreciates the cleverness of others.</p>
 <p>At least when it&rsquo;s not paired with the anxiety of the dystopia we&rsquo;ve built for ourselves, but let&rsquo;s suppress that notion for now. Surely that is a healthy approach.</p>
 <p>Anyway, this video we see someone demonstrate how some clever analysis of audio + data analysis of publicly available flight data can be used to identify a location with absurd precision.</p>
