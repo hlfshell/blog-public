@@ -8,8 +8,26 @@
     <language>en-US</language>
     <managingEditor>keith@hlfshell.ai (Keith Chester)</managingEditor>
     
-    <lastBuildDate>Sun, 18 Oct 2026 21:03:17 -0700</lastBuildDate>
+    <lastBuildDate>Sat, 21 Nov 2026 23:12:32 -0800</lastBuildDate>
     <atom:link href="https://www.hlfshell.ai/tags/learning/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>OSInt is fascinating</title>
+      <link>https://www.hlfshell.ai/posts/background-sound-geolocation/</link>
+      <pubDate>Sat, 21 Nov 2026 23:12:32 -0800</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/posts/background-sound-geolocation/</guid>
+      <description>&amp;lt;p&amp;gt;&amp;lt;code&amp;gt;OSInt&amp;lt;/code&amp;gt; is one of those niches that I wish either had the time (or, honestly, intellgience) to follow more closely. As it stands I&amp;amp;rsquo;m an armchair aficionado that appreciates the cleverness of others.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;At least when it&amp;amp;rsquo;s not paired with the anxiety of the dystopia we&amp;amp;rsquo;ve built for ourselves, but let&amp;amp;rsquo;s suppress that notion for now. Surely that is a healthy approach.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;Anyway, this video we see someone demonstrate how some clever analysis of audio &#43; data analysis of publicly available flight data can be used to identify a location with absurd precision.&amp;lt;/p&amp;gt;</description>
+      <category>technology</category>
+      <content:encoded><![CDATA[<p><code>OSInt</code> is one of those niches that I wish either had the time (or, honestly, intellgience) to follow more closely. As it stands I&rsquo;m an armchair aficionado that appreciates the cleverness of others.</p>
+<p>At least when it&rsquo;s not paired with the anxiety of the dystopia we&rsquo;ve built for ourselves, but let&rsquo;s suppress that notion for now. Surely that is a healthy approach.</p>
+<p>Anyway, this video we see someone demonstrate how some clever analysis of audio + data analysis of publicly available flight data can be used to identify a location with absurd precision.</p>
+<p>A cynic would say &ldquo;well isn&rsquo;t this a contrived scenario?&rdquo;. Well, yeah. But the point is to demonstrate that one <em>could</em> while providing a journey of clever data analysis as a treat.</p>
+]]></content:encoded>
+      
+    </item>
     
     <item>
       <title>Awesome engineering - a one motor drone</title>
@@ -874,22 +892,6 @@ Action Input: {&#34;query&#34;: &#34;robots and why they&#39;re so cool&#34;, &#
 
 &amp;lt;p&amp;gt;Google Deepmind recently released &amp;lt;em&amp;gt;&amp;lt;strong&amp;gt;Diffusion Models Are Real-Time Game Engines&amp;lt;/strong&amp;gt;&amp;lt;/em&amp;gt; [&amp;lt;a href=&amp;#34;https://gamengen.github.io/&amp;#34;&amp;gt;Site&amp;lt;/a&amp;gt;] | [&amp;lt;a href=&amp;#34;https://arxiv.org/pdf/2408.14837&amp;#34;&amp;gt;Paper&amp;lt;/a&amp;gt;], a fascinating paper wherein a modified &amp;lt;a href=&amp;#34;https://arxiv.org/pdf/2112.10752&amp;#34;&amp;gt;Stable Diffusion model&amp;lt;/a&amp;gt; acts as the game engine for the classic game of &amp;lt;em&amp;gt;DOOM&amp;lt;/em&amp;gt;. Player actions are fed directly into the model (which they called &amp;lt;code&amp;gt;GameNGen&amp;lt;/code&amp;gt;), which outputs a generated image of the next frame 20 times a second. The game state and display is entirely handled by the model itself.&amp;lt;/p&amp;gt;</description>
       <category>ai</category><category>diffusion</category><category>world models</category>
-      
-    </item>
-    
-    <item>
-      <title>Google DeepMind&#39;s Grandmaster-Level Chess Without Search</title>
-      <link>https://www.hlfshell.ai/posts/deepmind-grandmaster-chess-without-search/</link>
-      <pubDate>Mon, 12 Aug 2024 09:30:00 -0700</pubDate>
-      <author>keith@hlfshell.ai (Keith Chester)</author>
-      <guid isPermaLink="true">https://www.hlfshell.ai/posts/deepmind-grandmaster-chess-without-search/</guid>
-      <description>&amp;lt;h1 id=&amp;#34;tldr&amp;#34;&amp;gt;&amp;lt;em&amp;gt;tl;dr&amp;lt;/em&amp;gt;&amp;lt;/h1&amp;gt;
-&amp;lt;p&amp;gt;&amp;lt;em&amp;gt;Google DeepMind released a paper claiming that, without search, a transformer architecture can be utilized to achieve grandmaster level play in chess. But what does that mean? I&amp;amp;rsquo;m giving a &amp;lt;a href=&amp;#34;https://lu.ma/1ionnmtn&amp;#34;&amp;gt;paper club&amp;lt;/a&amp;gt; talk on the subject, so I decided to write up my own analysis of the paper.&amp;lt;/em&amp;gt;&amp;lt;/p&amp;gt;
-&amp;lt;p&amp;gt;[&amp;lt;a href=&amp;#34;https://arxiv.org/abs/2402.04494&amp;#34;&amp;gt;Paper&amp;lt;/a&amp;gt;] | [&amp;lt;a href=&amp;#34;https://github.com/google-DeepMind/searchless_chess&amp;#34;&amp;gt;Code&amp;lt;/a&amp;gt;] | [&amp;lt;a href=&amp;#34;https://docs.google.com/presentation/d/1gvmQo0pCujpqhTabphbI_a3-qk8o7xKXvQMUUovw6Ks/edit?usp=sharing&amp;#34;&amp;gt;My Slides&amp;lt;/a&amp;gt;]&amp;lt;/p&amp;gt;
-&amp;lt;hr&amp;gt;
-&amp;lt;h1 id=&amp;#34;chess-without-search&amp;#34;&amp;gt;Chess Without* Search&amp;lt;/h1&amp;gt;
-&amp;lt;p&amp;gt;This paper got a fair amount of press, but it seems that much of the discussion surrounding it is confused. This is partially due to the title of the paper, and partially due to the hype cycle press that surround AI research. It isn&amp;amp;rsquo;t a groundbreaking &amp;lt;em&amp;gt;chess&amp;lt;/em&amp;gt; paper; but it &amp;lt;em&amp;gt;is&amp;lt;/em&amp;gt; an interesting paper demonstrating capabilities of self-attention architectures and their ability to grasp complex domains.&amp;lt;/p&amp;gt;</description>
-      <category>ai</category><category>chess</category>
       
     </item>
     
