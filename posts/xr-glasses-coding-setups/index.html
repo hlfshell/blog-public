@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<html class="not-ready text-base"
+  lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, shrink-to-fit=no"
+  />
+
+  
+  <title>XR Glasses - Coding setups are about to get really weird - hlfshell</title>
+
+  <link rel="canonical" href="https://www.hlfshell.ai/posts/xr-glasses-coding-setups/" />
+  <meta name="keywords" content="technology, hardware, xr" />
+
+  
+  <meta name="theme-color" />
+
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Outfit:wght@600&display=swap" rel="stylesheet">
+
+  
+  
+  
+  <meta name="description" content="I spend way too much time talking about coding on phones and video glasses while taking a trip down memory lane" />
+  <meta name="author" content="Keith Chester" />
+  
+
+  
+  <script>try { const saved = localStorage.getItem('darkMode') ?? localStorage.getItem('dark'); document.documentElement.classList.toggle('dark', saved === null ? matchMedia('(prefers-color-scheme: dark)').matches : saved === 'true'); } catch {}</script>
+  
+  
+  
+  
+  
+  
+  
+  <link rel="preload stylesheet" as="style" href="/main.min.f6bced09c6f793d916174fa3ae2a5a0759df849cfdcec4c483a2ad9e4ef3415a.css" />
+
+  
+  <script
+    defer
+    src="/highlight.min.js"
+    onload="document.querySelectorAll('pre code:not([data-lang])').forEach((block) => hljs.highlightElement(block));"
+  ></script>
+  
+
+  
+  
+  
+  
+  <link rel="preload" as="image" href="/images/avatar.png" />
+  
+  
+
+  
+  <link rel="preload" as="image" href="/github.svg" />
+  
+  <link rel="preload" as="image" href="/rss.svg" />
+  
+  
+
+  
+  
+  <link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/katex.min.css"
+  integrity="sha384-lPx0C4zIUZLpveABMwOFcFeGZwsvKBJfhJ85FN1PYOV7xApBcFMhcAEMVKF8loOI"
+  crossorigin="anonymous"
+/>
+<script
+  defer
+  src="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/katex.min.js"
+  integrity="sha384-19KE2cFb3U+RUWmyhBz7aLOGDG8WrRC6hE3oY/HTZZlAAVWYTdmvLC//+TIV3zUx"
+  crossorigin="anonymous"
+></script>
+<script
+  defer
+  src="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/contrib/auto-render.min.js"
+  integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz"
+  crossorigin="anonymous"
+  onload="renderMathInElement(document.body);"
+></script>
+
+  
+  
+  
+
+  
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+  
+  <meta name="generator" content="Hugo 0.166.0">
+
+  
+  
+
+  
+  
+  
+  
+  
+  <meta property="og:url" content="https://www.hlfshell.ai/posts/xr-glasses-coding-setups/">
+	<meta property="og:site_name" content="hlfshell">
+	<meta property="og:title" content="XR Glasses - Coding setups are about to get really weird">
+	<meta property="og:description" content="I spend way too much time talking about coding on phones and video glasses while taking a trip down memory lane">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2026-11-27T20:23:14-08:00">
+		<meta property="article:modified_time" content="2026-11-27T20:23:14-08:00">
+		<meta property="article:tag" content="Technology">
+		<meta property="article:tag" content="Hardware">
+		<meta property="article:tag" content="Xr">
+
+  
+  
+	<meta itemprop="name" content="XR Glasses - Coding setups are about to get really weird">
+	<meta itemprop="description" content="I spend way too much time talking about coding on phones and video glasses while taking a trip down memory lane">
+	<meta itemprop="datePublished" content="2026-11-27T20:23:14-08:00">
+	<meta itemprop="dateModified" content="2026-11-27T20:23:14-08:00">
+	<meta itemprop="wordCount" content="1383">
+	<meta itemprop="keywords" content="Technology,Hardware,Xr">
+  
+  
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="XR Glasses - Coding setups are about to get really weird">
+	<meta name="twitter:description" content="I spend way too much time talking about coding on phones and video glasses while taking a trip down memory lane">
+
+  
+  
+</head>
+
+
+<body class="text-black duration-200 ease-out dark:text-white">
+  <a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="site-brand" href="/" aria-label="hlfshell home"><img src="/images/avatar.png" width="28" height="28" alt="Keith Chester"><span><span class="path-prefix">~/</span>hlfshell</span></a>
+  <nav class="desktop-navigation" aria-label="Main navigation">
+    <a href="/posts/">Posts</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/talks/">Talks</a>
+  </nav>
+  <div class="header-actions">
+    <button class="btn-menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation"><span aria-hidden="true">~/</span></button>
+  </div>
+  <div class="nav-wrapper" id="site-navigation" inert>
+    <div id="nav-bg"><div id="nav-links"><nav aria-label="More navigation">
+      <a href="/posts/">Posts</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/talks/">Talks</a><a href="/tags/">Keywords</a>
+    </nav></div>
+    <nav class="social-navigation" aria-label="Social links">
+            <a href="mailto:keith@hlfshell.ai">Email</a><a href="https://discord.com/users/164461831182614528">Discord</a>
+      
+      <a href="https://github.com/hlfshell" rel="me">github</a>
+      
+      <a href="/index.xml" rel="alternate">rss</a>
+      
+
+    </nav></div>
+  </div>
+</header>
+
+
+  <main id="main"
+    class="site-main prose prose-neutral relative mx-auto min-h-[calc(100%-10rem)] max-w-3xl px-8 pb-24 pt-16 dark:prose-invert">
+    
+<article class="post post-detail" data-post-url="/posts/xr-glasses-coding-setups/" data-article="false">
+  <a class="back-link" href="/">cd ..</a>
+  <header class="mb-10">
+    
+    
+    <h1 class="terminal-title"><span class="title-accessible">XR Glasses - Coding setups are about to get really weird</span><span class="title-display" aria-hidden="true"><span data-typewriter>XR Glasses - Coding setups are about to get really <span class="title-ending">weird<span class="terminal-cursor"></span></span></span></span></h1>
+
+    <p class="text-sm opacity-60"><time datetime="2026-11-27T20:23:14-08:00">Nov 27, 2026</time> · Keith Chester</p>
+    
+<nav class="post-keywords not-prose" aria-label="Post keywords">
+  <a href="/tags/technology/" rel="tag">technology</a><a href="/tags/hardware/" rel="tag">hardware</a><a href="/tags/xr/" rel="tag">xr</a>
+</nav>
+
+
+  </header>
+  
+
+
+
+
+
+
+
+
+
+  <section class="post-content"><h1 id="tldr">tldr;</h1>
+<p><em>I spend <strong>way</strong> too much time talking about coding on phones and video glasses.</em></p>
+<h1 id="first-i-reminisce">First, I reminisce</h1>
+<p>A long long time ago - 2007, before the first of many once-in-a-lifetime economic meltdowns I&rsquo;ve gotten to enjoy - I was blown away at a $300 price tag on a laptop that promised to be able to fit into your pocket. At least if you were a&hellip; shall we say larger gentleman. The <a href="https://en.wikipedia.org/wiki/Asus_Eee_PC#Eee_900_series"><code>eee PC 900</code></a> from Asus is what kicked off the netbook - an initial surge of cheap portable compute that can be blamed for a <em>lot</em> of directions taken in modern tech, even nearly 20 years later. The initial netbook push resulted in a cascade of poor quality laptops causing Microsoft to so badly lose on perceptions of quality against Apple. Microsoft would have still screwed it up without this - trust me - but this era did <em>not</em> help.</p>
+<p>But that <a href="https://en.wikipedia.org/wiki/Asus_Eee_PC"><code>eee PC</code></a>&hellip; it was a piece of tech that came with me <em>everywhere</em>. Class, long nights in the lab trying to figure out why my robotics course work refused to work, the library while I coded out some homework&hellip; it was a life changing joy to use as a college student.</p>
+<p style="text-align: center;">
+  <a href="https://xkcd.com/413/">
+    <img src="/images/xr-glasses-coding-setups/xkcd-new-pet.png" alt="xkcd 413, New Pet, shows an Eee PC turned into a robotic pet inside a hamster ball" width="320" style="display: block; width: 320px; max-width: 100%; height: auto; margin: 0 auto;">
+  </a>
+</p>
+
+<p>If this makes little sense to you, I should also mention - the iPhone was originally released that year, and the first Android phone, the <a href="https://en.wikipedia.org/wiki/HTC_Dream">T-Mobile G1</a>, a year later. College students had cheap Nokia or Eriksson phones. <a href="https://en.wikipedia.org/wiki/Motorola_RAZR_V3">Motorola Razrs</a> were the pricy super-cool ones. No one had &ldquo;smart&rdquo; phones as we consider them today.</p>
+<p>What I loved about it was the very concept of being able to code or work on tech <em>anywhere</em>. It seemed to be a leap towards a cyberpunk technofueled existence that I so wrongly hoped for and unfortunately received. We didn&rsquo;t yet see what the mobile phone would become.</p>
+<p>As tempting as nostalgia can be, I know better than to try and acquire one again. Don&rsquo;t get me wrong - I&rsquo;ve looked on <a href="https://www.ebay.com/shop/asus-eee-pc?_nkw=asus+eee+pc">eBay</a>, for instance, on more than one occasion for it or other portable laptops of old (the <a href="https://en.wikipedia.org/wiki/Psion_Series_5">Psion 5</a>). There&rsquo;s no shot that I&rsquo;d last more than mere minutes before throwing my hands up in disgust. Not that I&rsquo;ve debated converting their shells into modern laptops&hellip;</p>
+<p>That initial transition from a big bulky laptop to something truly pocketable&hellip; that was magic.</p>
+<h1 id="are-xr-glasses-the-next-form-factor">Are XR glasses the next form factor?</h1>
+<p>There&rsquo;s plenty of companies willing to sell you on the idea of a new platform. They&rsquo;re all hungry to invent <em>something</em> that will cause a rush of consumer purchasing frenzy a-la the smart phone gold rush of the 2010s. So far we&rsquo;ve had voice controlled <a href="https://www.nytimes.com/2024/06/06/technology/humane-ai-pin.html">AI pins</a> <a href="https://www.youtube.com/watch?v=TitZV6k8zfA">that barely worked</a>, AI camera-equipped glasses that <a href="https://www.bbc.co.uk/news/articles/cx23ke7rm7go">are rightfully being labeled creepy</a>, <a href="https://www.youtube.com/watch?v=O_Q1hoEhfk4">AI necklaces that provide concerning parasocial relationships</a>&hellip; They&rsquo;re all terrible. Well, mostly.</p>
+<p>XR glasses though&hellip; that has some potential.</p>
+<p>Unfortunately the term is highly overloaded. When I say &ldquo;XR glasses&rdquo; I&rsquo;m specifically talking about spatially aware glasses/goggles with a first class form of pass through. For clarification:</p>
+<ul>
+<li><code>Voice interface</code> - AI glasses with no display, camera or no.
+<ul>
+<li>Agents <em>can</em> be great with a voice interface, but are too costly to make the general use case for these products; the agents these are paired with kind of suck as a result. The result is a toy demo that isn&rsquo;t great beyond &ldquo;tell me what I&rsquo;m looking at&rdquo; or &ldquo;summarize my notifications&rdquo; which is no better than just having visible notifications.</li>
+</ul>
+</li>
+<li><code>Video glasses</code> - Stuff like the <a href="https://www.xreal.com/us/xbxa01">XReal xbx a01</a>. No interaction, just a new kind of compact portable screen. Far too many of these try to market themselves as AR/XR devices. More on these later.</li>
+<li><code>VR</code> - virtual reality headsets without first class pass through. If you&rsquo;ve used pass through on older VR headsets or the Meta Quests you know it&rsquo;s just not usable long term, either through poor quality, monocular / no-depth-perception, or lack of FOV.</li>
+<li><code>XR goggles</code> - your <a href="https://www.apple.com/apple-vision-pro/">Apple Vision Pro</a> or your <a href="https://www.samsung.com/us/xr/galaxy-xr/galaxy-xr/">Samsung Galaxy XR</a>.</li>
+<li><code>XR glasses</code> - natural pass through/ not a screen with display overlay
+<ul>
+<li>Unfortunately there&rsquo;s even further division by capability. 3 DoF vs full 6DoF, spatial and hand tracking, eye tracking - all of which will dramatically change what&rsquo;s possible and how the experience plays out.</li>
+</ul>
+</li>
+</ul>
+<p>The reason for the confusion is two fold. Marketing, because marketing is an awful profession ran by awful people, and that we just haven&rsquo;t narrowed down the product yet. Think back to the days of crazy cell phones.</p>
+<p style="text-align: center;">
+  <a href="https://en.wikipedia.org/wiki/LG_Wing">
+    <img src="/images/xr-glasses-coding-setups/lg-wing-swivel.jpg" alt="Two LG Wing phones with their main screens rotated to reveal the smaller displays" title="LG Wing launch photo by LG Electronics (cropped) · https://www.flickr.com/photos/lge/50420113766 · CC BY 2.0 https://creativecommons.org/licenses/by/2.0/" width="280" style="display: block; width: 280px; max-width: 100%; height: auto; margin: 0 auto;">
+  </a>
+</p>
+
+<p style="text-align: center;">
+  <a href="https://en.wikipedia.org/wiki/N-Gage_%28device%29">
+    <img src="/images/xr-glasses-coding-setups/nokia-n-gage.jpg" alt="Original Nokia N-Gage with a directional pad and number keys flanking the screen" width="300" style="display: block; width: 300px; max-width: 100%; height: auto; margin: 0 auto;">
+  </a>
+</p>
+
+<p style="text-align: center;">
+  <a href="https://en.wikipedia.org/wiki/Siemens_Mobile#Classifications">
+    <img src="/images/xr-glasses-coding-setups/siemens-sk65.jpg" alt="Siemens SK65 with its keyboard swiveled open into a cross shape" title="Siemens AG press photo" width="220" style="display: block; width: 220px; max-width: 100%; height: auto; margin: 0 auto;">
+  </a>
+</p>
+
+<p>We zeroed in on the most efficient and desirable form factor for the majority of people. The difference between phones are largely specs, which most people don&rsquo;t understand. XR glasses are nowhere near an established design, beyond the initial form factor given glasses are an established design.</p>
+<h2 id="oops-i-love-them">Oops, I love them</h2>
+<p>I picked up a pair of <a href="https://www.xreal.com/us/xbxa01">XReal xbx a01</a>&rsquo;s - at the time XReal&rsquo;s cheapest glasses. It provides no spatial tracking beyond some form of an IMU &ldquo;delayed floating&rdquo; to prevent motion sickness; something about the projected screen not moving like an object causes our inner ears to go crazy.</p>
+<p>My intention was to purchase it, test-run it during an upcoming business trip overseas (a 14 hour flight and far too much time waiting in airports), and return it when it invariably disappoints. I ended up loving the damned thing. The pitched private &ldquo;100 inch screen&rdquo; isn&rsquo;t quite right, but it&rsquo;s not too far off. Working on the laptop on the plane - and later a robotics lab workbench - meant I never had issue with screen size. Text was surprisingly clear (though it required the <a href="https://us.shop.xreal.com/products/xreal-xbx-a01-prescription-lenses">$50 tax of their prescription lenses</a>) and I didn&rsquo;t really experience any headaches from it.</p>
+<h2 id="coding-on-a-phone">Coding on a phone</h2>
+<p>Where it got interesting was <a href="https://www.samsung.com/us/apps/dex/">Samsung DeX</a>[<a href="https://en.wikipedia.org/wiki/Samsung_DeX">1</a>], even with my older phone (an S21 in &lsquo;26, since there&rsquo;s just no need to update and the nearly $2k price tags don&rsquo;t make me want to move on to another phone). The problem with dex before was that having access to a monitor and keyboard/mouse meant I almost certainly had access to a laptop/computer, which is a far superior setup. The glasses unlocked a light weight &ldquo;anywhere&rdquo; monitor (if you are willing to dedicate a jacket pocket to its case).</p>
+<p>I immediately experimented with wireless pocket keyboards. Every single one was terrible. I landed on the &ldquo;least terrible&rdquo; which also provided a touchpad - though the phone can double as a touchpad when DeX is active. I landed on <a href="https://www.amazon.com/dp/B0GS1GDZK4">this one</a>, which is clearly white labeled and exists under 30 brand names with too many or too few vowels that won&rsquo;t exist in three months. It is tolerable. Mostly.</p>
+<p><em>(A tangent amongst a post of tangents: When XR glasses take off we will finally enter an era where a <em>good</em> folding keyboard will be made). For the love of soothing thomps will someone please develop mechanical key folding keyboard.</em></p>
+<p>To get coding to work, I tried a few options - <a href="https://play.google.com/store/apps/details?id=io.breadstick&amp;hl=en_US&amp;pli=1">Breadstick Linux</a> for Debian apps could get VS Code running (which is also a great DeX alternative for non Samsung Android phones); same for <a href="https://github.com/termux/termux-x11">Termux:X11</a> which runs its own <code>X</code> server. In the end I found it most useful to use <a href="https://tailscale.com/">Tailscale</a> to dial back to my home network and use a <a href="https://github.com/coder/code-server">VS code-server</a>. That paired with some Codex instances, and some additional NAS volume syncing led to a workable solution.</p>
+<p>I wouldn&rsquo;t <em>quite</em> agree that we are yet able to use a phone as a full laptop.  Even if the applications were more reliable, the pain of remote dev tools and file access solved, and someone sells a decent folding keyboard, there is no avoiding the pain in the ass of too many wires, awkward setup time, awkward get-up-and-go time, and of course, looking like a fucking dork.</p>
+<p>To those that would say that since we&rsquo;re all agentic coding anyway, we don&rsquo;t really need keyboards anymore. I&rsquo;m still a stickler for keyboards for quickly conveying what I want clearly. Though if you want to see a cool implementation of this with amore casual &ldquo;AI glasses&rdquo;, check <a href="https://www.youtube.com/watch?v=xm2s7J4u5b4">this dev&rsquo;s approach</a>.</p>
+<p>So we&rsquo;re not there yet. I&rsquo;m developing some custom tools for my newly acquired <a href="https://www.xreal.com/us/aura">XReal Aura</a> glasses that might push us a little closer to the dream.</p>
+<p style="text-align: center;">
+  <a href="https://en.wikipedia.org/wiki/Neuromancer">
+    <img src="/images/xr-glasses-coding-setups/neuromancer-goggles.jpg" alt="" width="320" style="display: block; width: 320px; max-width: 100%; height: auto; margin: 0 auto;">
+  </a>
+</p>
+
+</section>
+  <footer class="mt-12"><a href="/posts/">← All posts</a></footer>
+</article>
+
+  </main>
+
+  <footer class="opaco mx-auto flex h-[5rem] max-w-3xl items-center px-8 text-[0.9em] opacity-60">
+  <div class="mr-auto">
+    &copy; 2026
+    <a class="link" href="/">Keith Chester</a>
+  </div>
+  <nav class="footer-social" aria-label="Contact and subscriptions">      <a href="mailto:keith@hlfshell.ai">Email</a><a href="https://discord.com/users/164461831182614528">Discord</a>
+      
+      <a href="https://github.com/hlfshell" rel="me">github</a>
+      
+      <a href="/index.xml" rel="alternate">rss</a>
+      
+</nav>
+</footer>
+
+  
+<div id="dark-mode-toggle-container" class="dark-mode-toggle-desktop">
+  <button
+    id="dark-mode-toggle-btn"
+    aria-label="Toggle dark mode"
+    class="dark-mode-btn"
+  >
+    <svg id="dark-mode-icon-sun" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+    <svg id="dark-mode-icon-moon" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+  </button>
+</div>
+
+
+<button
+  id="dark-mode-toggle-btn-mobile"
+  aria-label="Toggle dark mode"
+  class="dark-mode-btn-mobile"
+  style="display: none;"
+>
+  <svg id="dark-mode-icon-sun-mobile" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="5"></circle>
+    <line x1="12" y1="1" x2="12" y2="3"></line>
+    <line x1="12" y1="21" x2="12" y2="23"></line>
+    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+    <line x1="1" y1="12" x2="3" y2="12"></line>
+    <line x1="21" y1="12" x2="23" y2="12"></line>
+    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+  </svg>
+  <svg id="dark-mode-icon-moon-mobile" class="dark-mode-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+  </svg>
+</button>
+
+<script src="/dark-mode.min.7e0ac0b2df02316e337f58c9f4a9ed7fd2d6ce08d5d6a9f5834ef60590b8450a.js"></script>
+
+  <script>
+    function updateSelectedImage(src, thumbnail) {
+        const gallery = thumbnail.closest('.post');
+        const selectedImage = gallery.querySelector('.selected-image');
+        if (!selectedImage) return;
+        selectedImage.src = src;
+
+        
+        const thumbnails = gallery.querySelectorAll('.thumbnail-image');
+        thumbnails.forEach(img => img.classList.remove('selected-thumbnail'));
+
+        
+        thumbnail.classList.add('selected-thumbnail');
+    }
+
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.post').forEach(gallery => {
+            const firstThumbnail = gallery.querySelector('.thumbnail-image');
+            if (firstThumbnail) updateSelectedImage(firstThumbnail.src, firstThumbnail);
+        });
+    });
+</script>
+
+  
+  <script src="/site.min.5c8f1e871bc6153bccd86986502a44c04407c0e3ef5edbfdda071c6d8270df43.js" defer></script>
+</body>
+
+</html>

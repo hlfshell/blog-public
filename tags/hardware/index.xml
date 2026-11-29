@@ -8,8 +8,91 @@
     <language>en-US</language>
     <managingEditor>keith@hlfshell.ai (Keith Chester)</managingEditor>
     
-    <lastBuildDate>Sat, 21 Nov 2026 23:12:32 -0800</lastBuildDate>
+    <lastBuildDate>Fri, 27 Nov 2026 20:23:14 -0800</lastBuildDate>
     <atom:link href="https://www.hlfshell.ai/tags/hardware/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>XR Glasses - Coding setups are about to get really weird</title>
+      <link>https://www.hlfshell.ai/posts/xr-glasses-coding-setups/</link>
+      <pubDate>Fri, 27 Nov 2026 20:23:14 -0800</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/posts/xr-glasses-coding-setups/</guid>
+      <description>I spend &amp;lt;em&amp;gt;way&amp;lt;/em&amp;gt; too much time talking about coding on phones and video glasses while taking a trip down memory lane</description>
+      <category>technology</category><category>hardware</category><category>xr</category>
+      <content:encoded><![CDATA[<h1 id="tldr">tldr;</h1>
+<p><em>I spend <strong>way</strong> too much time talking about coding on phones and video glasses.</em></p>
+<h1 id="first-i-reminisce">First, I reminisce</h1>
+<p>A long long time ago - 2007, before the first of many once-in-a-lifetime economic meltdowns I&rsquo;ve gotten to enjoy - I was blown away at a $300 price tag on a laptop that promised to be able to fit into your pocket. At least if you were a&hellip; shall we say larger gentleman. The <a href="https://en.wikipedia.org/wiki/Asus_Eee_PC#Eee_900_series"><code>eee PC 900</code></a> from Asus is what kicked off the netbook - an initial surge of cheap portable compute that can be blamed for a <em>lot</em> of directions taken in modern tech, even nearly 20 years later. The initial netbook push resulted in a cascade of poor quality laptops causing Microsoft to so badly lose on perceptions of quality against Apple. Microsoft would have still screwed it up without this - trust me - but this era did <em>not</em> help.</p>
+<p>But that <a href="https://en.wikipedia.org/wiki/Asus_Eee_PC"><code>eee PC</code></a>&hellip; it was a piece of tech that came with me <em>everywhere</em>. Class, long nights in the lab trying to figure out why my robotics course work refused to work, the library while I coded out some homework&hellip; it was a life changing joy to use as a college student.</p>
+<p>
+  <a href="https://xkcd.com/413/">
+    <img src="https://www.hlfshell.ai/images/xr-glasses-coding-setups/xkcd-new-pet.png" alt="xkcd 413, New Pet, shows an Eee PC turned into a robotic pet inside a hamster ball" width="320">
+  </a>
+</p>
+
+<p>If this makes little sense to you, I should also mention - the iPhone was originally released that year, and the first Android phone, the <a href="https://en.wikipedia.org/wiki/HTC_Dream">T-Mobile G1</a>, a year later. College students had cheap Nokia or Eriksson phones. <a href="https://en.wikipedia.org/wiki/Motorola_RAZR_V3">Motorola Razrs</a> were the pricy super-cool ones. No one had &ldquo;smart&rdquo; phones as we consider them today.</p>
+<p>What I loved about it was the very concept of being able to code or work on tech <em>anywhere</em>. It seemed to be a leap towards a cyberpunk technofueled existence that I so wrongly hoped for and unfortunately received. We didn&rsquo;t yet see what the mobile phone would become.</p>
+<p>As tempting as nostalgia can be, I know better than to try and acquire one again. Don&rsquo;t get me wrong - I&rsquo;ve looked on <a href="https://www.ebay.com/shop/asus-eee-pc?_nkw=asus+eee+pc">eBay</a>, for instance, on more than one occasion for it or other portable laptops of old (the <a href="https://en.wikipedia.org/wiki/Psion_Series_5">Psion 5</a>). There&rsquo;s no shot that I&rsquo;d last more than mere minutes before throwing my hands up in disgust. Not that I&rsquo;ve debated converting their shells into modern laptops&hellip;</p>
+<p>That initial transition from a big bulky laptop to something truly pocketable&hellip; that was magic.</p>
+<h1 id="are-xr-glasses-the-next-form-factor">Are XR glasses the next form factor?</h1>
+<p>There&rsquo;s plenty of companies willing to sell you on the idea of a new platform. They&rsquo;re all hungry to invent <em>something</em> that will cause a rush of consumer purchasing frenzy a-la the smart phone gold rush of the 2010s. So far we&rsquo;ve had voice controlled <a href="https://www.nytimes.com/2024/06/06/technology/humane-ai-pin.html">AI pins</a> <a href="https://www.youtube.com/watch?v=TitZV6k8zfA">that barely worked</a>, AI camera-equipped glasses that <a href="https://www.bbc.co.uk/news/articles/cx23ke7rm7go">are rightfully being labeled creepy</a>, <a href="https://www.youtube.com/watch?v=O_Q1hoEhfk4">AI necklaces that provide concerning parasocial relationships</a>&hellip; They&rsquo;re all terrible. Well, mostly.</p>
+<p>XR glasses though&hellip; that has some potential.</p>
+<p>Unfortunately the term is highly overloaded. When I say &ldquo;XR glasses&rdquo; I&rsquo;m specifically talking about spatially aware glasses/goggles with a first class form of pass through. For clarification:</p>
+<ul>
+<li><code>Voice interface</code> - AI glasses with no display, camera or no.
+<ul>
+<li>Agents <em>can</em> be great with a voice interface, but are too costly to make the general use case for these products; the agents these are paired with kind of suck as a result. The result is a toy demo that isn&rsquo;t great beyond &ldquo;tell me what I&rsquo;m looking at&rdquo; or &ldquo;summarize my notifications&rdquo; which is no better than just having visible notifications.</li>
+</ul>
+</li>
+<li><code>Video glasses</code> - Stuff like the <a href="https://www.xreal.com/us/xbxa01">XReal xbx a01</a>. No interaction, just a new kind of compact portable screen. Far too many of these try to market themselves as AR/XR devices. More on these later.</li>
+<li><code>VR</code> - virtual reality headsets without first class pass through. If you&rsquo;ve used pass through on older VR headsets or the Meta Quests you know it&rsquo;s just not usable long term, either through poor quality, monocular / no-depth-perception, or lack of FOV.</li>
+<li><code>XR goggles</code> - your <a href="https://www.apple.com/apple-vision-pro/">Apple Vision Pro</a> or your <a href="https://www.samsung.com/us/xr/galaxy-xr/galaxy-xr/">Samsung Galaxy XR</a>.</li>
+<li><code>XR glasses</code> - natural pass through/ not a screen with display overlay
+<ul>
+<li>Unfortunately there&rsquo;s even further division by capability. 3 DoF vs full 6DoF, spatial and hand tracking, eye tracking - all of which will dramatically change what&rsquo;s possible and how the experience plays out.</li>
+</ul>
+</li>
+</ul>
+<p>The reason for the confusion is two fold. Marketing, because marketing is an awful profession ran by awful people, and that we just haven&rsquo;t narrowed down the product yet. Think back to the days of crazy cell phones.</p>
+<p>
+  <a href="https://en.wikipedia.org/wiki/LG_Wing">
+    <img src="https://www.hlfshell.ai/images/xr-glasses-coding-setups/lg-wing-swivel.jpg" alt="Two LG Wing phones with their main screens rotated to reveal the smaller displays" title="LG Wing launch photo by LG Electronics (cropped) · https://www.flickr.com/photos/lge/50420113766 · CC BY 2.0 https://creativecommons.org/licenses/by/2.0/" width="280">
+  </a>
+</p>
+
+<p>
+  <a href="https://en.wikipedia.org/wiki/N-Gage_%28device%29">
+    <img src="https://www.hlfshell.ai/images/xr-glasses-coding-setups/nokia-n-gage.jpg" alt="Original Nokia N-Gage with a directional pad and number keys flanking the screen" width="300">
+  </a>
+</p>
+
+<p>
+  <a href="https://en.wikipedia.org/wiki/Siemens_Mobile#Classifications">
+    <img src="https://www.hlfshell.ai/images/xr-glasses-coding-setups/siemens-sk65.jpg" alt="Siemens SK65 with its keyboard swiveled open into a cross shape" title="Siemens AG press photo" width="220">
+  </a>
+</p>
+
+<p>We zeroed in on the most efficient and desirable form factor for the majority of people. The difference between phones are largely specs, which most people don&rsquo;t understand. XR glasses are nowhere near an established design, beyond the initial form factor given glasses are an established design.</p>
+<h2 id="oops-i-love-them">Oops, I love them</h2>
+<p>I picked up a pair of <a href="https://www.xreal.com/us/xbxa01">XReal xbx a01</a>&rsquo;s - at the time XReal&rsquo;s cheapest glasses. It provides no spatial tracking beyond some form of an IMU &ldquo;delayed floating&rdquo; to prevent motion sickness; something about the projected screen not moving like an object causes our inner ears to go crazy.</p>
+<p>My intention was to purchase it, test-run it during an upcoming business trip overseas (a 14 hour flight and far too much time waiting in airports), and return it when it invariably disappoints. I ended up loving the damned thing. The pitched private &ldquo;100 inch screen&rdquo; isn&rsquo;t quite right, but it&rsquo;s not too far off. Working on the laptop on the plane - and later a robotics lab workbench - meant I never had issue with screen size. Text was surprisingly clear (though it required the <a href="https://us.shop.xreal.com/products/xreal-xbx-a01-prescription-lenses">$50 tax of their prescription lenses</a>) and I didn&rsquo;t really experience any headaches from it.</p>
+<h2 id="coding-on-a-phone">Coding on a phone</h2>
+<p>Where it got interesting was <a href="https://www.samsung.com/us/apps/dex/">Samsung DeX</a>[<a href="https://en.wikipedia.org/wiki/Samsung_DeX">1</a>], even with my older phone (an S21 in &lsquo;26, since there&rsquo;s just no need to update and the nearly $2k price tags don&rsquo;t make me want to move on to another phone). The problem with dex before was that having access to a monitor and keyboard/mouse meant I almost certainly had access to a laptop/computer, which is a far superior setup. The glasses unlocked a light weight &ldquo;anywhere&rdquo; monitor (if you are willing to dedicate a jacket pocket to its case).</p>
+<p>I immediately experimented with wireless pocket keyboards. Every single one was terrible. I landed on the &ldquo;least terrible&rdquo; which also provided a touchpad - though the phone can double as a touchpad when DeX is active. I landed on <a href="https://www.amazon.com/dp/B0GS1GDZK4">this one</a>, which is clearly white labeled and exists under 30 brand names with too many or too few vowels that won&rsquo;t exist in three months. It is tolerable. Mostly.</p>
+<p><em>(A tangent amongst a post of tangents: When XR glasses take off we will finally enter an era where a <em>good</em> folding keyboard will be made). For the love of soothing thomps will someone please develop mechanical key folding keyboard.</em></p>
+<p>To get coding to work, I tried a few options - <a href="https://play.google.com/store/apps/details?id=io.breadstick&amp;hl=en_US&amp;pli=1">Breadstick Linux</a> for Debian apps could get VS Code running (which is also a great DeX alternative for non Samsung Android phones); same for <a href="https://github.com/termux/termux-x11">Termux:X11</a> which runs its own <code>X</code> server. In the end I found it most useful to use <a href="https://tailscale.com/">Tailscale</a> to dial back to my home network and use a <a href="https://github.com/coder/code-server">VS code-server</a>. That paired with some Codex instances, and some additional NAS volume syncing led to a workable solution.</p>
+<p>I wouldn&rsquo;t <em>quite</em> agree that we are yet able to use a phone as a full laptop.  Even if the applications were more reliable, the pain of remote dev tools and file access solved, and someone sells a decent folding keyboard, there is no avoiding the pain in the ass of too many wires, awkward setup time, awkward get-up-and-go time, and of course, looking like a fucking dork.</p>
+<p>To those that would say that since we&rsquo;re all agentic coding anyway, we don&rsquo;t really need keyboards anymore. I&rsquo;m still a stickler for keyboards for quickly conveying what I want clearly. Though if you want to see a cool implementation of this with amore casual &ldquo;AI glasses&rdquo;, check <a href="https://www.youtube.com/watch?v=xm2s7J4u5b4">this dev&rsquo;s approach</a>.</p>
+<p>So we&rsquo;re not there yet. I&rsquo;m developing some custom tools for my newly acquired <a href="https://www.xreal.com/us/aura">XReal Aura</a> glasses that might push us a little closer to the dream.</p>
+<p>
+  <a href="https://en.wikipedia.org/wiki/Neuromancer">
+    <img src="https://www.hlfshell.ai/images/xr-glasses-coding-setups/neuromancer-goggles.jpg" alt="" width="320">
+  </a>
+</p>
+
+]]></content:encoded>
+      
+    </item>
     
     <item>
       <title>OSInt is fascinating</title>
@@ -875,23 +958,6 @@ Action Input: {&#34;query&#34;: &#34;robots and why they&#39;re so cool&#34;, &#
       <category>ai</category>
       <content:encoded><![CDATA[<p>I recently gave (an unfortunately rushed) talk about <a href="https://github.com/hlfshell/arkaine">arkaine</a> - a maker-focused agentic AI framework I&rsquo;ve been spending most of my time building. Slides for the talk are <a href="https://docs.google.com/presentation/d/1-l4JspCHKlRoPWaXjftrOfuP3bsAID3Bje_xHzQG_kI/edit?usp=sharing">here</a></p>
 ]]></content:encoded>
-      
-    </item>
-    
-    <item>
-      <title>Diffusion Models Are Real-Time Game Engines</title>
-      <link>https://www.hlfshell.ai/posts/gamengen/</link>
-      <pubDate>Tue, 17 Sep 2024 14:25:00 -0700</pubDate>
-      <author>keith@hlfshell.ai (Keith Chester)</author>
-      <guid isPermaLink="true">https://www.hlfshell.ai/posts/gamengen/</guid>
-      <description>&amp;lt;video width=100% controls&amp;gt;
-    &amp;lt;source src=&amp;#34;/videos/gamengen/DOOM.mp4&amp;#34; type=&amp;#34;video/mp4&amp;#34;&amp;gt;
-    Your browser does not support the video tag.
-&amp;lt;/video&amp;gt;
-    
-
-&amp;lt;p&amp;gt;Google Deepmind recently released &amp;lt;em&amp;gt;&amp;lt;strong&amp;gt;Diffusion Models Are Real-Time Game Engines&amp;lt;/strong&amp;gt;&amp;lt;/em&amp;gt; [&amp;lt;a href=&amp;#34;https://gamengen.github.io/&amp;#34;&amp;gt;Site&amp;lt;/a&amp;gt;] | [&amp;lt;a href=&amp;#34;https://arxiv.org/pdf/2408.14837&amp;#34;&amp;gt;Paper&amp;lt;/a&amp;gt;], a fascinating paper wherein a modified &amp;lt;a href=&amp;#34;https://arxiv.org/pdf/2112.10752&amp;#34;&amp;gt;Stable Diffusion model&amp;lt;/a&amp;gt; acts as the game engine for the classic game of &amp;lt;em&amp;gt;DOOM&amp;lt;/em&amp;gt;. Player actions are fed directly into the model (which they called &amp;lt;code&amp;gt;GameNGen&amp;lt;/code&amp;gt;), which outputs a generated image of the next frame 20 times a second. The game state and display is entirely handled by the model itself.&amp;lt;/p&amp;gt;</description>
-      <category>ai</category><category>diffusion</category><category>world models</category>
       
     </item>
     
