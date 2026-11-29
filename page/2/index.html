@@ -72,7 +72,7 @@
   
   
   
-  <link rel="preload stylesheet" as="style" href="/main.min.f6bced09c6f793d916174fa3ae2a5a0759df849cfdcec4c483a2ad9e4ef3415a.css" />
+  <link rel="preload stylesheet" as="style" href="/main.min.37858097ca5c2d641dbeb249d634ad3e242cdc44890807f40ac5454085bfeb00.css" />
 
   
 
@@ -150,8 +150,8 @@
   
 	<meta itemprop="name" content="hlfshell">
 	<meta itemprop="description" content="Posts from Keith Chester on AI, robotics, and software development">
-	<meta itemprop="datePublished" content="2026-11-27T20:23:14-08:00">
-	<meta itemprop="dateModified" content="2026-11-27T20:23:14-08:00">
+	<meta itemprop="datePublished" content="2026-11-29T11:20:54-08:00">
+	<meta itemprop="dateModified" content="2026-11-29T11:20:54-08:00">
   
   
 	<meta name="twitter:card" content="summary">
@@ -200,6 +200,8 @@
   
     
       
+        
+      
     
   
   
@@ -221,6 +223,75 @@
   
   <div class="post-list">
     
+<article class="post post-card" data-post-url="/posts/structured-parse-release/" data-article="false" data-date="2025-11-18T09:15:00-07:00">
+  <header>
+    <div class="post-meta"><time datetime="2025-11-18">[2025-11-18]</time> <span class="post-kind">post</span></div>
+    
+    
+    <h2 class="my-0! leading-tight"><a class="post-title" href="/posts/structured-parse-release/">structured-parse release</a></h2>
+
+  </header>
+  
+    
+
+
+
+
+
+
+
+
+
+    <div class="post-content"><p>Just released <a href="https://github.com/hlfshell/structured-parse">structured-parse</a>, a multi-language parser for block labeled LLM output. It&rsquo;s based on the parser I had built for <a href="https://arkaine.dev">arkaine</a>.</p>
+<p>Here&rsquo;s what I mean by &ldquo;block labeleled&rdquo; output:</p>
+<pre tabindex="0"><code>Thought: I need to search for information about robots
+Action: search
+Action Input: {&#34;query&#34;: &#34;robots and why they&#39;re so cool&#34;, &#34;max_results&#34;: 5}
+</code></pre><p>This output is not only more human readable, but also easier for LLMs to produce. But there&rsquo;s a catch - LLMs tend to still introduce nondeterministic volatility towards these outputs; humans are just good about reading through that. <code>structured-parse</code> is a robust parser that can deal with this, allowing LLMs to reliably follow instructions and allowing your code to parse it into clean, typed data structures.</p>
+<p><code>structured-parse</code> is written in Go with exports to TypeScript/JavaScript and Python via WebAssembly; so it&rsquo;s all golang at its core.</p>
+<p>Give it a try!</p>
+</div>
+  
+  
+<nav class="post-keywords not-prose" aria-label="Post keywords">
+  <a href="/tags/golang/" rel="tag">golang</a><a href="/tags/llm/" rel="tag">llm</a><a href="/tags/python/" rel="tag">python</a><a href="/tags/typescript/" rel="tag">typescript</a><a href="/tags/ai/" rel="tag">ai</a>
+</nav>
+
+
+</article>
+
+<article class="post post-card" data-post-url="/posts/docker-harness-modular-databases/" data-article="false" data-date="2025-11-12T09:15:00-07:00">
+  <header>
+    <div class="post-meta"><time datetime="2025-11-12">[2025-11-12]</time> <span class="post-kind">post</span></div>
+    
+    
+    <h2 class="my-0! leading-tight"><a class="post-title" href="/posts/docker-harness-modular-databases/">docker-harness got a mini-makeover</a></h2>
+
+  </header>
+  
+    
+
+
+
+
+
+
+
+
+
+    <div class="post-content"><p>Just pushed a pretty significant update to <a href="https://github.com/hlfshell/docker-harness">docker-harness</a>. It was a tool I created originally to power some of my <a href="/posts/golang-quick-test-containers/">Docker containerized database tests</a>.</p>
+<p>I pulled out the dependencies for each database to modularize it a bit. Each database module (MySQL, PostgreSQL, Redis, Memcached) now has its own <code>go.mod</code> and <code>go.sum</code>, which means you only pull in the dependencies for the databases you actually need.</p>
+<p>Also added some dependency updates, taking out old dependencies that weren&rsquo;t needed anymore, while also ensuring that anything that has been deprecated or abandoned wasn&rsquo;t being used.</p>
+</div>
+  
+  
+<nav class="post-keywords not-prose" aria-label="Post keywords">
+  <a href="/tags/golang/" rel="tag">golang</a><a href="/tags/docker/" rel="tag">docker</a>
+</nav>
+
+
+</article>
+
 <article class="post post-card" data-post-url="/posts/missing-arkaine/" data-article="false" data-date="2025-10-18T23:44:09-07:00">
   <header>
     <div class="post-meta"><time datetime="2025-10-18">[2025-10-18]</time> <span class="post-kind">post</span></div>
@@ -710,87 +781,6 @@ Most AI models — …</p>
   
 <nav class="post-keywords not-prose" aria-label="Post keywords">
   <a href="/tags/hiredcoach/" rel="tag">hiredcoach</a><a href="/tags/startup/" rel="tag">startup</a><a href="/tags/ai/" rel="tag">ai</a><a href="/tags/arkaine/" rel="tag">arkaine</a>
-</nav>
-
-
-</article>
-
-<article class="post post-card" data-post-url="/posts/reflecta-journal-prompts/" data-article="false" data-date="2025-04-22T21:14:54-05:00">
-  <header>
-    <div class="post-meta"><time datetime="2025-04-22">[2025-04-22]</time> <span class="post-kind">post</span></div>
-    
-    
-    <h2 class="my-0! leading-tight"><a class="post-title" href="/posts/reflecta-journal-prompts/">reflecta</a></h2>
-
-  </header>
-  
-    
-
-
-
-
-
-
-<div class="text-center">
-    <a href="https://reflecta.hlfshell.ai" target="_blank" rel="noopener" class="link-box">
-  <span class="link-title">https://reflecta.hlfshell.ai</span>
-  <svg class="link-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M14 3h7v7M21 3 10 14M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/>
-  </svg>
-</a>
-
-</div>
-
-
-
-
-    <div class="post-content"><p>Given my <a href="/feed/000019/">recent weekend foray</a> into <a href="https://replit.com">Replit</a>, I wanted to try a simple solo project to &ldquo;kick the wheels&rdquo; and test drive Replit a bit more.</p>
-<p>It took about 2 hours from idea conception to deployed product with integrated <a href="https://deepseek.com/">DeepSeek AI</a> - not too bad!</p>
-<p><a href="https://reflecta.hlfshell.ai">reflecta</a> is a simple journal prompting app (trying to avoid overly cheesey prompts at that) that allows you to specify categories to focus on, and provides the prompt. The UI is designed to be as simple and calming as possible. As an added feature, there&rsquo;s an integrated chat feature with <a href="/posts/grpo/">DeepSeek&rsquo;s R1</a> to reword, retheme, or discuss the prompt.</p>
-<p>It&rsquo;s always refreshing to quickly pump out small projects like this. Hopefully some people find it helpful!</p>
-<p>I&rsquo;ll be playing with <a href="https://replit.com">Replit</a> on a few other &ldquo;mini-app&rdquo; ideas to see if any of them get into a releaseable state.</p>
-</div>
-  
-  
-<nav class="post-keywords not-prose" aria-label="Post keywords">
-  <a href="/tags/reflecta/" rel="tag">reflecta</a><a href="/tags/ai/" rel="tag">ai</a><a href="/tags/replit/" rel="tag">replit</a>
-</nav>
-
-
-</article>
-
-<article class="post post-card" data-post-url="/posts/sdx-replit-hackathon/" data-article="false" data-date="2025-04-21T21:14:54-05:00">
-  <header>
-    <div class="post-meta"><time datetime="2025-04-21">[2025-04-21]</time> <span class="post-kind">post</span></div>
-    
-    
-    <h2 class="my-0! leading-tight"><a class="post-title" href="/posts/sdx-replit-hackathon/">SDx Replit Hackathon</a></h2>
-
-  </header>
-  
-    
-
-
-
-
-
-
-
-
-
-    <div class="post-content"><p>This past weekend I participated in the <a href="https://lu.ma/vibecodeday?tk=xYLQOI">Replit Hackathon</a> held by <a href="https://sdx.community">SDx</a>. It was a fun event.</p>
-<p>It may seem odd trying my hand at vibe coding, given its weird hype and counter culture built around it, and the fact that I am a skilled and experienced developer. I wanted to explore it, see what the tools and workflow was like, learn what is possible without my traditional approach to problems.</p>
-<p>To that end my three person team worked on a fascinating concept. We called it adict - demonstrating that naming still remains one of the hardest aspects of some projects - an app that used profiles of simulacrums of people with varying backgrounds - gender, age, beliefs, region, job, income, education level, etc - and tasked AI with determinnig the mental and emotional response of that individual to a given ad. Yes, there&rsquo;s lots of room for error there, but it&rsquo;s a 4 hour hackathon, so bare with me there.</p>
-<p>I used <a href="https://arkaine.dev">arkaine</a> to build out the agent that would consume the ad, a profile, and then utilized <a href="https://blog.google/technology/google-deepmind/gemini-model-thinking-updates-march-2025/">Gemini 2.5 Pro</a> to develop the response. It worked pretty well!</p>
-<p>We did, however, have significant issue tying the backend to the frontend through Replit. A constant cycle of frontend errors that ultimately should have been dealt with manually ate too much of our time and resulted in a poor final product. But that&rsquo;s ok - we learned a lot!</p>
-<p><a href="https://replit.com">Replit</a> seems to be awesome at getting a quick outline and mock up done, but then struggles with the more complex tasks. I&rsquo;ve experimented with different workflows for it, but it does seem often circuitious to get certain bugs fixed. My own intuition on where the tool would struggle - edge cases that were not predictable or common for the unique piece of software you&rsquo;re making - proved accurate.</p>
-<p>That being said, I <em>do</em> like Replit. If, for nothing else, then quick prototypes and mockups. I think people underestimate how powerful that can be. Hell I think most people underestimate how <em>simple</em> most software solutions can (and should) be. Bespoke custom software isn&rsquo;t a bad thing. It&rsquo;s where everything we use now grew from. Maybe we&rsquo;ll see a resurgence of in house tech solutions without the expensive overhead and billion subscriptions SaaS has devolved into.</p>
-<p>I expect a fair amount of growth from Replit&rsquo;s tools and I&rsquo;m excited to keep an eye on it. I&rsquo;m not as bullish as the hype cycle hucksters are, but I do think it&rsquo;s a promising tool.</p>
-</div>
-  
-  
-<nav class="post-keywords not-prose" aria-label="Post keywords">
-  <a href="/tags/vibe-coding/" rel="tag">vibe coding</a><a href="/tags/sdx/" rel="tag">sdx</a><a href="/tags/replit/" rel="tag">replit</a>
 </nav>
 
 

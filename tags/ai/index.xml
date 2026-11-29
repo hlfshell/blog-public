@@ -8,8 +8,49 @@
     <language>en-US</language>
     <managingEditor>keith@hlfshell.ai (Keith Chester)</managingEditor>
     
-    <lastBuildDate>Fri, 27 Nov 2026 20:23:14 -0800</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 11:20:54 -0800</lastBuildDate>
     <atom:link href="https://www.hlfshell.ai/tags/ai/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>XR Has Finally Landed — A Brief Note of My Excitement about the XREAL Aura</title>
+      <link>https://www.hlfshell.ai/posts/xr-has-finally-landed/</link>
+      <pubDate>Sun, 29 Nov 2026 11:20:54 -0800</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/posts/xr-has-finally-landed/</guid>
+      <description>&amp;lt;p&amp;gt;My &amp;lt;a href=&amp;#34;/posts/xr-glasses-coding-setups/&amp;#34;&amp;gt;recent disjointed thoughts on XR glasses&amp;lt;/a&amp;gt; essentially said that video glasses are cool and that, while I like them, they&amp;amp;rsquo;re not quite there yet for portable coding. Useful as an extra monitor, but not workflow- or life-changing.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;The &amp;lt;a href=&amp;#34;https://www.xreal.com/us/aura&amp;#34;&amp;gt;XREAL Aura&amp;lt;/a&amp;gt; glasses are a bit different. I had a hands-on experience with one of the earlier prototypes (the hand tracking, spatial positioning, and processing were developed by my current employer, just a few floors below me). I was impressed with the tracking and visuals, at least as far as I could tell without prescription lenses.&amp;lt;/p&amp;gt;</description>
+      <category>hardware</category><category>xr</category>
+      <content:encoded><![CDATA[<p>My <a href="https://www.hlfshell.ai/posts/xr-glasses-coding-setups/">recent disjointed thoughts on XR glasses</a> essentially said that video glasses are cool and that, while I like them, they&rsquo;re not quite there yet for portable coding. Useful as an extra monitor, but not workflow- or life-changing.</p>
+<p>The <a href="https://www.xreal.com/us/aura">XREAL Aura</a> glasses are a bit different. I had a hands-on experience with one of the earlier prototypes (the hand tracking, spatial positioning, and processing were developed by my current employer, just a few floors below me). I was impressed with the tracking and visuals, at least as far as I could tell without prescription lenses.</p>
+<p>For my birthday, I treated myself to a risky pre-order of the device, plus prescription lenses. In that time, they lowered the price by $200 to be more competitive with the cheaper Meta hardware and even refunded me the difference prior to shipping.</p>
+<p>I received it two days before Thanksgiving, just in time for a long weekend to play with and explore my new toy. I approached it with some trepidation. An expensive device ($1,200 for the upgraded version I was using) might not be worthwhile. Should I return it? Is there a chance of this thing being useful? Can I justify it?</p>
+<p>I learned five things in very short order.</p>
+<ol>
+<li>This is <em><strong>very much</strong></em> a <strong>first-generation device</strong>. The average user is not going to find much use for this. If you are not a technophile power user, this device is going to disappoint you relative to its cost. If you are psyched for XR and are used to first-gen devices, then it&rsquo;s worth the risk.</li>
+<li><a href="https://www.android.com/xr/">Android XR</a> has some real potential, but it has some issues, not least a handful of missing features I would have built in natively. Those gaps will guide some of my initial development work on the device.</li>
+<li>This thing has a serious heating problem. Or, at least, it&rsquo;s conservative enough in its throttling and warnings that it makes users <em>think</em> it has a serious heating problem. If the puck is in your pocket at all, you&rsquo;ll get thermal warnings with barely anything running. Spatial View — an awesome feature that turns any content into 3D — gets silently disabled by thermal throttling all the time. The device still works well when hot, so the throttling doesn&rsquo;t hamper my use, but the puck <em>certainly</em> feels hot. I can understand a user being very concerned about this.</li>
+<li>The puck solution is a clear stopgap to keep the glasses light while maintaining the necessary compute power. Either we will sufficiently shrink the battery and compute tech (less likely in the short term), or phone makers will add XR-capable compute as the next &ldquo;feature&rdquo; to differentiate their devices. I see this as a real possibility.</li>
+<li>I fucking <strong>love</strong> this thing.</li>
+</ol>
+<p>Expect a lot more on XR in the near future. I&rsquo;m already two apps deep into likely must-haves for my intended workflow with this device.</p>
+]]></content:encoded>
+      
+    </item>
+    
+    <item>
+      <title>Compression Is Intelligence</title>
+      <link>https://www.hlfshell.ai/posts/compression-is-intelligence/</link>
+      <pubDate>Sat, 28 Nov 2026 22:14:37 -0800</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/posts/compression-is-intelligence/</guid>
+      <description>&amp;lt;p&amp;gt;&amp;lt;a href=&amp;#34;https://www.youtube.com/@3blue1brown&amp;#34;&amp;gt;3Blue1Brown&amp;lt;/a&amp;gt; has long been a darling of YouTube, producing some of the best mathematical explainers I&amp;amp;rsquo;ve ever encountered. I wish I had this when I was a burgeoning student; the day we can generate explanations of this quality on demand will be the dawn of a new wave of math expertise.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;The idea that probabilistic compression can lead to something similar to intelligence makes sense; think of how Bayesian heuristics are encoded in &amp;amp;ldquo;classical&amp;amp;rdquo; (non-connectionist) AI. And yes, it&amp;amp;rsquo;s possible that the &amp;amp;ldquo;intelligence&amp;amp;rdquo; we ascribe to modern AI models is just a facade, it is still a useful one.&amp;lt;/p&amp;gt;</description>
+      <category>ai</category><category>math</category>
+      <content:encoded><![CDATA[<p><a href="https://www.youtube.com/@3blue1brown">3Blue1Brown</a> has long been a darling of YouTube, producing some of the best mathematical explainers I&rsquo;ve ever encountered. I wish I had this when I was a burgeoning student; the day we can generate explanations of this quality on demand will be the dawn of a new wave of math expertise.</p>
+<p>The idea that probabilistic compression can lead to something similar to intelligence makes sense; think of how Bayesian heuristics are encoded in &ldquo;classical&rdquo; (non-connectionist) AI. And yes, it&rsquo;s possible that the &ldquo;intelligence&rdquo; we ascribe to modern AI models is just a facade, it is still a useful one.</p>
+]]></content:encoded>
+      
+    </item>
     
     <item>
       <title>XR Glasses - Coding setups are about to get really weird</title>
@@ -931,32 +972,6 @@ Action Input: {&#34;query&#34;: &#34;robots and why they&#39;re so cool&#34;, &#
       <description>&amp;lt;p&amp;gt;We&amp;amp;rsquo;re kicking off 2025&amp;amp;rsquo;s paper club series via &amp;lt;a href=&amp;#34;https://sdx.community&amp;#34;&amp;gt;SDx&amp;lt;/a&amp;gt; again on February 18th @ 6:30 pm. I&amp;amp;rsquo;ll be presenting &amp;lt;strong&amp;gt;DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning&amp;lt;/strong&amp;gt;. Join in if you&amp;amp;rsquo;re in the area and want to deep dive some of the recent cutting edge discoveries.&amp;lt;/p&amp;gt;</description>
       <category>ai</category><category>meetup</category>
       <content:encoded><![CDATA[<p>We&rsquo;re kicking off 2025&rsquo;s paper club series via <a href="https://sdx.community">SDx</a> again on February 18th @ 6:30 pm. I&rsquo;ll be presenting <strong>DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning</strong>. Join in if you&rsquo;re in the area and want to deep dive some of the recent cutting edge discoveries.</p>
-]]></content:encoded>
-      
-    </item>
-    
-    <item>
-      <title>I&#39;m afraid I can&#39;t do that, Dave...</title>
-      <link>https://www.hlfshell.ai/posts/removing-llm-refusals/</link>
-      <pubDate>Tue, 04 Feb 2025 15:13:21 -0500</pubDate>
-      <author>keith@hlfshell.ai (Keith Chester)</author>
-      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000002/</guid>
-      <description>&amp;lt;p&amp;gt;I found myself looking into the effects of censorship removal from LLMs - particularly the recent popular kid on the block Deepseek R-1. It seems that the model becomes uncooperative against certain topics that don&amp;amp;rsquo;t align with party doctrine. I came a cross a generic refusals removal repository linked here which made me chuckle - it&amp;amp;rsquo;s just control vectors fine tuned into the model, which I discussed &amp;lt;a href=&amp;#34;/posts/representation-engineering&amp;#34;&amp;gt;here&amp;lt;/a&amp;gt;.&amp;lt;/p&amp;gt;</description>
-      <category>ai</category>
-      <content:encoded><![CDATA[<p>I found myself looking into the effects of censorship removal from LLMs - particularly the recent popular kid on the block Deepseek R-1. It seems that the model becomes uncooperative against certain topics that don&rsquo;t align with party doctrine. I came a cross a generic refusals removal repository linked here which made me chuckle - it&rsquo;s just control vectors fine tuned into the model, which I discussed <a href="https://www.hlfshell.ai/posts/representation-engineering">here</a>.</p>
-]]></content:encoded>
-      
-    </item>
-    
-    <item>
-      <title>(Rapidly) introducing arkaine</title>
-      <link>https://www.hlfshell.ai/posts/introducing-arkaine/</link>
-      <pubDate>Mon, 03 Feb 2025 11:35:18 -0500</pubDate>
-      <author>keith@hlfshell.ai (Keith Chester)</author>
-      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000001/</guid>
-      <description>&amp;lt;p&amp;gt;I recently gave (an unfortunately rushed) talk about &amp;lt;a href=&amp;#34;https://github.com/hlfshell/arkaine&amp;#34;&amp;gt;arkaine&amp;lt;/a&amp;gt; - a maker-focused agentic AI framework I&amp;amp;rsquo;ve been spending most of my time building. Slides for the talk are &amp;lt;a href=&amp;#34;https://docs.google.com/presentation/d/1-l4JspCHKlRoPWaXjftrOfuP3bsAID3Bje_xHzQG_kI/edit?usp=sharing&amp;#34;&amp;gt;here&amp;lt;/a&amp;gt;&amp;lt;/p&amp;gt;</description>
-      <category>ai</category>
-      <content:encoded><![CDATA[<p>I recently gave (an unfortunately rushed) talk about <a href="https://github.com/hlfshell/arkaine">arkaine</a> - a maker-focused agentic AI framework I&rsquo;ve been spending most of my time building. Slides for the talk are <a href="https://docs.google.com/presentation/d/1-l4JspCHKlRoPWaXjftrOfuP3bsAID3Bje_xHzQG_kI/edit?usp=sharing">here</a></p>
 ]]></content:encoded>
       
     </item>

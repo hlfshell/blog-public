@@ -72,7 +72,7 @@
   
   
   
-  <link rel="preload stylesheet" as="style" href="/main.min.f6bced09c6f793d916174fa3ae2a5a0759df849cfdcec4c483a2ad9e4ef3415a.css" />
+  <link rel="preload stylesheet" as="style" href="/main.min.37858097ca5c2d641dbeb249d634ad3e242cdc44890807f40ac5454085bfeb00.css" />
 
   
 
@@ -150,8 +150,8 @@
   
 	<meta itemprop="name" content="hlfshell">
 	<meta itemprop="description" content="Posts from Keith Chester on AI, robotics, and software development">
-	<meta itemprop="datePublished" content="2026-11-27T20:23:14-08:00">
-	<meta itemprop="dateModified" content="2026-11-27T20:23:14-08:00">
+	<meta itemprop="datePublished" content="2026-11-29T11:20:54-08:00">
+	<meta itemprop="dateModified" content="2026-11-29T11:20:54-08:00">
   
   
 	<meta name="twitter:card" content="summary">
@@ -200,6 +200,8 @@
   
     
       
+        
+      
     
   
   
@@ -221,6 +223,87 @@
   
   <div class="post-list">
     
+<article class="post post-card" data-post-url="/posts/reflecta-journal-prompts/" data-article="false" data-date="2025-04-22T21:14:54-05:00">
+  <header>
+    <div class="post-meta"><time datetime="2025-04-22">[2025-04-22]</time> <span class="post-kind">post</span></div>
+    
+    
+    <h2 class="my-0! leading-tight"><a class="post-title" href="/posts/reflecta-journal-prompts/">reflecta</a></h2>
+
+  </header>
+  
+    
+
+
+
+
+
+
+<div class="text-center">
+    <a href="https://reflecta.hlfshell.ai" target="_blank" rel="noopener" class="link-box">
+  <span class="link-title">https://reflecta.hlfshell.ai</span>
+  <svg class="link-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 3h7v7M21 3 10 14M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/>
+  </svg>
+</a>
+
+</div>
+
+
+
+
+    <div class="post-content"><p>Given my <a href="/feed/000019/">recent weekend foray</a> into <a href="https://replit.com">Replit</a>, I wanted to try a simple solo project to &ldquo;kick the wheels&rdquo; and test drive Replit a bit more.</p>
+<p>It took about 2 hours from idea conception to deployed product with integrated <a href="https://deepseek.com/">DeepSeek AI</a> - not too bad!</p>
+<p><a href="https://reflecta.hlfshell.ai">reflecta</a> is a simple journal prompting app (trying to avoid overly cheesey prompts at that) that allows you to specify categories to focus on, and provides the prompt. The UI is designed to be as simple and calming as possible. As an added feature, there&rsquo;s an integrated chat feature with <a href="/posts/grpo/">DeepSeek&rsquo;s R1</a> to reword, retheme, or discuss the prompt.</p>
+<p>It&rsquo;s always refreshing to quickly pump out small projects like this. Hopefully some people find it helpful!</p>
+<p>I&rsquo;ll be playing with <a href="https://replit.com">Replit</a> on a few other &ldquo;mini-app&rdquo; ideas to see if any of them get into a releaseable state.</p>
+</div>
+  
+  
+<nav class="post-keywords not-prose" aria-label="Post keywords">
+  <a href="/tags/reflecta/" rel="tag">reflecta</a><a href="/tags/ai/" rel="tag">ai</a><a href="/tags/replit/" rel="tag">replit</a>
+</nav>
+
+
+</article>
+
+<article class="post post-card" data-post-url="/posts/sdx-replit-hackathon/" data-article="false" data-date="2025-04-21T21:14:54-05:00">
+  <header>
+    <div class="post-meta"><time datetime="2025-04-21">[2025-04-21]</time> <span class="post-kind">post</span></div>
+    
+    
+    <h2 class="my-0! leading-tight"><a class="post-title" href="/posts/sdx-replit-hackathon/">SDx Replit Hackathon</a></h2>
+
+  </header>
+  
+    
+
+
+
+
+
+
+
+
+
+    <div class="post-content"><p>This past weekend I participated in the <a href="https://lu.ma/vibecodeday?tk=xYLQOI">Replit Hackathon</a> held by <a href="https://sdx.community">SDx</a>. It was a fun event.</p>
+<p>It may seem odd trying my hand at vibe coding, given its weird hype and counter culture built around it, and the fact that I am a skilled and experienced developer. I wanted to explore it, see what the tools and workflow was like, learn what is possible without my traditional approach to problems.</p>
+<p>To that end my three person team worked on a fascinating concept. We called it adict - demonstrating that naming still remains one of the hardest aspects of some projects - an app that used profiles of simulacrums of people with varying backgrounds - gender, age, beliefs, region, job, income, education level, etc - and tasked AI with determinnig the mental and emotional response of that individual to a given ad. Yes, there&rsquo;s lots of room for error there, but it&rsquo;s a 4 hour hackathon, so bare with me there.</p>
+<p>I used <a href="https://arkaine.dev">arkaine</a> to build out the agent that would consume the ad, a profile, and then utilized <a href="https://blog.google/technology/google-deepmind/gemini-model-thinking-updates-march-2025/">Gemini 2.5 Pro</a> to develop the response. It worked pretty well!</p>
+<p>We did, however, have significant issue tying the backend to the frontend through Replit. A constant cycle of frontend errors that ultimately should have been dealt with manually ate too much of our time and resulted in a poor final product. But that&rsquo;s ok - we learned a lot!</p>
+<p><a href="https://replit.com">Replit</a> seems to be awesome at getting a quick outline and mock up done, but then struggles with the more complex tasks. I&rsquo;ve experimented with different workflows for it, but it does seem often circuitious to get certain bugs fixed. My own intuition on where the tool would struggle - edge cases that were not predictable or common for the unique piece of software you&rsquo;re making - proved accurate.</p>
+<p>That being said, I <em>do</em> like Replit. If, for nothing else, then quick prototypes and mockups. I think people underestimate how powerful that can be. Hell I think most people underestimate how <em>simple</em> most software solutions can (and should) be. Bespoke custom software isn&rsquo;t a bad thing. It&rsquo;s where everything we use now grew from. Maybe we&rsquo;ll see a resurgence of in house tech solutions without the expensive overhead and billion subscriptions SaaS has devolved into.</p>
+<p>I expect a fair amount of growth from Replit&rsquo;s tools and I&rsquo;m excited to keep an eye on it. I&rsquo;m not as bullish as the hype cycle hucksters are, but I do think it&rsquo;s a promising tool.</p>
+</div>
+  
+  
+<nav class="post-keywords not-prose" aria-label="Post keywords">
+  <a href="/tags/vibe-coding/" rel="tag">vibe coding</a><a href="/tags/sdx/" rel="tag">sdx</a><a href="/tags/replit/" rel="tag">replit</a>
+</nav>
+
+
+</article>
+
 <article class="post post-card" data-post-url="/posts/sciop-data-preservation/" data-article="false" data-date="2025-04-18T22:17:39-05:00">
   <header>
     <div class="post-meta"><time datetime="2025-04-18">[2025-04-18]</time> <span class="post-kind">post</span></div>
@@ -736,87 +819,6 @@
   
 <nav class="post-keywords not-prose" aria-label="Post keywords">
   <a href="/tags/ai/" rel="tag">ai</a>
-</nav>
-
-
-</article>
-
-<article class="post post-card" data-post-url="/posts/eli5-equations-prototype/" data-article="false" data-date="2025-03-09T22:05:43-05:00">
-  <header>
-    <div class="post-meta"><time datetime="2025-03-09">[2025-03-09]</time> <span class="post-kind">post</span></div>
-    
-    
-    <h2 class="my-0! leading-tight"><a class="post-title" href="/posts/eli5-equations-prototype/">eli5-equations</a></h2>
-
-  </header>
-  
-    
-<div class="post-gallery mt-3">
-    
-    
-    <div>
-        <img src="/images/feed/eli5-equations.png" class="rounded-xl w-full h-64 object-cover" alt="eli5-equations">
-    </div>
-    
-</div>
-
-
-
-
-
-
-
-<div class="text-center">
-    <a href="https://github.com/hlfshell/eli5-equations" target="_blank" rel="noopener" class="link-box">
-  <span class="link-title">https://github.com/hlfshell/eli5-equations</span>
-  <svg class="link-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M14 3h7v7M21 3 10 14M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/>
-  </svg>
-</a>
-
-</div>
-
-
-
-
-    <div class="post-content"><p>I&rsquo;ve been working on <a href="https://github.com/hlfshell/arkainae">arkaine</a>&rsquo;s OCr service all weekend, and need a break. I&rsquo;ve been toying with the idea of an equation explainer that copies the style I present complicated math in my paper club presentations. I&rsquo;ve decided to step away from arkaine and try using it a bit in a prototype. Hence: <a href="https://github.com/hlfshell/eli5-equations">eli5-equations</a>.</p>
-<p>Want to get a walk through of a complicated equation? Pass it in with some context and see if your evening is a bit enlightened. I&rsquo;ll do a further write up on this later probably.</p>
-</div>
-  
-  
-<nav class="post-keywords not-prose" aria-label="Post keywords">
-  <a href="/tags/arkaine/" rel="tag">arkaine</a><a href="/tags/ai/" rel="tag">ai</a><a href="/tags/math/" rel="tag">math</a>
-</nav>
-
-
-</article>
-
-<article class="post post-card" data-post-url="/posts/sdx-o3-mini-hackathon/" data-article="false" data-date="2025-02-08T20:01:19-05:00">
-  <header>
-    <div class="post-meta"><time datetime="2025-02-08">[2025-02-08]</time> <span class="post-kind">post</span></div>
-    
-    
-    <h2 class="my-0! leading-tight"><a class="post-title" href="/posts/sdx-o3-mini-hackathon/">Mini hack-a-thon</a></h2>
-
-  </header>
-  
-    
-
-
-
-
-
-
-
-
-
-    <div class="post-content"><p>Today I attended a <a href="https://lu.ma/o3mini">mini-hackathon</a> via <a href="https://www.sdx.community/">SDx</a>. I attended to solo work on some <a href="https://github.com/hlfshell/arkaine">arkaine</a> agents and to be present as a mentor/advisory role for other attendees. It was a short 6 hour affair, mainly focused on playing with the new OpenAI <a href="https://openai.com/index/openai-o3-mini/">o3-mini</a>. It also helps to be inspired by seeing other people creatively applying AI to a quick weekend project.</p>
-<p>I ended up building a great prototype of a research agent - the original goal of arkaine for myself. It needs some work - I definitely ran into rate limiting issues and need to get the agent to better understand report generation at the end. Expect this to get added in to arkaine soon. Pushing myself to finish the project in the time allotted was also a great exercise in rapid prototyping. As for the other projects - there were quite a few that wowed me. I&rsquo;m certainly looking forward to the next time I can dive in and code surrounded by other makers.</p>
-</div>
-  
-  
-<nav class="post-keywords not-prose" aria-label="Post keywords">
-  <a href="/tags/arkaine/" rel="tag">arkaine</a><a href="/tags/ai/" rel="tag">ai</a><a href="/tags/sdx/" rel="tag">sdx</a>
 </nav>
 
 
