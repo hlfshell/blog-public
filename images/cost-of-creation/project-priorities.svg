@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" width="360" height="240" role="img" aria-labelledby="title">
+  <title id="title">Project priorities, from base to tip: Utility, Value, Joy</title>
+  <path d="M180 6 L235 80 H125 Z" fill="#a9d9ca"/>
+  <path d="M122 84 H238 L290 154 H70 Z" fill="#45847c"/>
+  <path d="M67 158 H293 L348 232 H12 Z" fill="#214e50"/>
+  <g font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">
+    <text x="180" y="66" fill="#173a39" font-size="21">Joy</text>
+    <text x="180" y="128" fill="white" font-size="24">Value</text>
+    <text x="180" y="205" fill="white" font-size="26">Utility</text>
+  </g>
+</svg>

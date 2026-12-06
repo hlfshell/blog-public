@@ -8,8 +8,60 @@
     <language>en-US</language>
     <managingEditor>keith@hlfshell.ai (Keith Chester)</managingEditor>
     
-    <lastBuildDate>Fri, 04 Dec 2026 23:42:26 -1100</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 14:31:13 -0800</lastBuildDate>
     <atom:link href="https://www.hlfshell.ai/tags/puzzles/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>The cost of creation is zero yet it&#39;s never been so high</title>
+      <link>https://www.hlfshell.ai/posts/cost-of-creation/</link>
+      <pubDate>Sun, 06 Dec 2026 14:31:13 -0800</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/posts/cost-of-creation/</guid>
+      <description>A monologue on how creation should be hard. Maybe yet another eulogy for coding. I’m not sure.</description>
+      <category>thoughts</category><category>making</category><category>ai</category>
+      <content:encoded><![CDATA[<p><em>A monologue on how creation should be hard. Maybe yet another eulogy for coding. I&rsquo;m not sure.</em></p>
+<p>We start with the underlying driver of my issues.</p>
+<p>I am, unfortunately, a master of self-deprecation. It&rsquo;s a problem that has plagued me, and I have been dealing with (poorly) for the entirety of my life. Combined with a likely undiagnosed ADHD, these combine to an individual who is constantly struggling with imposter syndrome and the need to prove they&rsquo;re capable, a constant drive to follow dozens of branching interests, and finally a maddeningly Jekyll/Hyde rendition of a fleeting multi-hour intense hyperfocus skill <em>or</em> an inability to choose any one thing to think about for more than twenty seconds.</p>
+<p>We move on to the outcome of this drive.</p>
+<p>I have ideas. Excitement is born of it, and I may even make some progress in that nascent rush. A few make it to actually usable finished pieces.</p>
+<p>Frustratingly, I am keenly aware of what I&rsquo;m capable of; I am <em>excruciatingly</em> aware of what I have accomplished. That gap defines my self more than I should allow it. I am human, so I err in this.</p>
+<p>&hellip;but when I <em>do</em> finish a project, oh it feels good. So very satisfying. <em><strong>That</strong></em> is the defining moment of what I am. Unhealthy as it may be, it&rsquo;s the high I chase. At work, at home, in far too many sleepless nights.</p>
+<p>We discuss the reality of our world today because of AI. Alternatively titled, &ldquo;I get to the point&rdquo;.</p>
+<p>When I started this cycle of behavior - whatever you may judge it to be - building was harder. In that difficulty my skills flourished, understanding crumbled and rebuilt until it better matched the odd way that software actually works. Now it&rsquo;s a prompt, a token budget, and some spare time. There <em>is</em> value in the knowledge of the underlying function - the architecture, the <em>taste</em> of a proper engineering approach. That is difficult to express to others, but it&rsquo;s there.</p>
+<p>The cost of creation has never been lower. Its price is so <em><strong>very</strong></em> high now.</p>
+<p>With the ability to create anything digitally so easily, some argue that the act of creation is meaningless when the human is removed from the equation. I could argue that the years of hard-earned experience guide deeper problem-space understanding and thus lead to a better outcome, so while coding as a skill may be cheapened, it is not quite worthless. But - without the effort, the little battles in the weeds of code to suss out small improvements and battle scars of lessons learned - it just doesn&rsquo;t feel <em>right</em>. It feels like going from bespoke watches to more capable and accurate digital watches. Better utility, lacking soul.</p>
+<div>
+  <img src="https://www.hlfshell.ai/images/cost-of-creation/mechanical-watch.png" alt="Mechanical watch with exposed gears">
+  <img src="https://www.hlfshell.ai/images/cost-of-creation/digital-watch.png" alt="Black Casio F-91W digital watch">
+</div>
+<p>It&rsquo;s not just code; my side obsession of DIY and at-home garage fabrication - 3D printing, CAD, DIY forges - is starting to see the effects too. CAD MCPs, through my own experiments, are starting to get good. I only test them on simpler designs, but I can confirm that they have <em>rapidly</em> developed adapters and replacement parts for robots. There are rough edges. But so too were there rough edges in getting an AI to count the r’s in “strawberry”.</p>
+<p>I have dozens of projects that I do not show or discuss at all because it is embarrassing. Some I do not share because it started as an idea and it worked by afternoon. Is that worth sharing? Where is that brief flicker of pride that quelled those darker whispers in the back of the mind? Would the community just dismiss it as slop, even if I imparted some of my own taste into it, even if it’s useful?</p>
+<p>I&rsquo;m trying my best, at the moment, to find a balance. A way to dictate what projects focus my time. Need, relevance, joy it sparks; I still have a spread of too many, an imagination that demands to be entertained with more still. So I&rsquo;m trying to isolate my projects (outside of work, at least) to, in order of focus (imagine it as a pyramid):</p>
+<img src="https://www.hlfshell.ai/images/cost-of-creation/project-priorities.svg" alt="Project priorities from base to tip: Utility, Value, Joy">
+<ul>
+<li><strong>Utility</strong> - I need a tool. This is the most likely to be completed as it has a need driver.</li>
+<li><strong>Value</strong> - This is per my own morality - I believe the existence of the program is valuable.</li>
+<li><strong>Joy</strong> - the project seems neat, it can spread joy. Unfortunately, happiness is a fleeting thing, so this is the highest likelihood to be abandoned.</li>
+</ul>
+<p>Will it work in keeping me tied to a project? Who the hell knows. I&rsquo;m hoping that a mental re-orientation and self-reflection like this can lead to progress on this self-fulfilling prophecy self-assessment decay. Admitting the problem is the first step, after all.</p>
+]]></content:encoded>
+      
+    </item>
+    
+    <item>
+      <title>anticheat</title>
+      <link>https://www.hlfshell.ai/posts/anticheat/</link>
+      <pubDate>Sun, 06 Dec 2026 13:05:34 -0800</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/posts/anticheat/</guid>
+      <description>&amp;lt;p&amp;gt;I was a fan of &amp;lt;a href=&amp;#34;&amp;#34;&amp;gt;Basically Homeless&amp;lt;/a&amp;gt;&amp;amp;rsquo;s series on increasingly absurd cheating techniques - a &amp;lt;a href=&amp;#34;https://www.youtube.com/watch?v=x-EbjGSRyKA&amp;#34;&amp;gt;full robot&amp;lt;/a&amp;gt;, an &amp;lt;a href=&amp;#34;https://www.youtube.com/watch?v=T4rrcw_oRVs&amp;#34;&amp;gt;aim assist mousepad&amp;lt;/a&amp;gt;, and two attempts at &amp;lt;a href=&amp;#34;https://www.youtube.com/watch?v=9alJwQG-Wbk&amp;#34;&amp;gt;cybernetic inspired augmentation via neuromuscular control&amp;lt;/a&amp;gt; [&amp;lt;a href=&amp;#34;https://www.youtube.com/watch?v=pjJImfcQGjI&amp;#34;&amp;gt;1&amp;lt;/a&amp;gt;]&amp;amp;hellip; &amp;lt;em&amp;gt;(Yes, his style and humor can be grating, but still - props for the projects)&amp;lt;/em&amp;gt;&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;From this I thought that external cheat hardware was going to be largely undetectable if implemented correctly. &amp;lt;code&amp;gt;crin&amp;lt;/code&amp;gt; here dissuaded me of that notion in an &amp;lt;em&amp;gt;excellent&amp;lt;/em&amp;gt; breakdown on modern anti-cheats.&amp;lt;/p&amp;gt;</description>
+      <category>gaming</category><category>hacking</category>
+      <content:encoded><![CDATA[<p>I was a fan of <a href="">Basically Homeless</a>&rsquo;s series on increasingly absurd cheating techniques - a <a href="https://www.youtube.com/watch?v=x-EbjGSRyKA">full robot</a>, an <a href="https://www.youtube.com/watch?v=T4rrcw_oRVs">aim assist mousepad</a>, and two attempts at <a href="https://www.youtube.com/watch?v=9alJwQG-Wbk">cybernetic inspired augmentation via neuromuscular control</a> [<a href="https://www.youtube.com/watch?v=pjJImfcQGjI">1</a>]&hellip; <em>(Yes, his style and humor can be grating, but still - props for the projects)</em></p>
+<p>From this I thought that external cheat hardware was going to be largely undetectable if implemented correctly. <code>crin</code> here dissuaded me of that notion in an <em>excellent</em> breakdown on modern anti-cheats.</p>
+]]></content:encoded>
+      
+    </item>
     
     <item>
       <title>DHT Manifests &#43; BEP 44 - my recent headache</title>
@@ -952,36 +1004,6 @@ Action Input: {&#34;query&#34;: &#34;robots and why they&#39;re so cool&#34;, &#
       <category>arkaine</category><category>ai</category><category>math</category>
       <content:encoded><![CDATA[<p>I&rsquo;ve been working on <a href="https://github.com/hlfshell/arkainae">arkaine</a>&rsquo;s OCr service all weekend, and need a break. I&rsquo;ve been toying with the idea of an equation explainer that copies the style I present complicated math in my paper club presentations. I&rsquo;ve decided to step away from arkaine and try using it a bit in a prototype. Hence: <a href="https://github.com/hlfshell/eli5-equations">eli5-equations</a>.</p>
 <p>Want to get a walk through of a complicated equation? Pass it in with some context and see if your evening is a bit enlightened. I&rsquo;ll do a further write up on this later probably.</p>
-]]></content:encoded>
-      
-    </item>
-    
-    <item>
-      <title>Mini hack-a-thon</title>
-      <link>https://www.hlfshell.ai/posts/sdx-o3-mini-hackathon/</link>
-      <pubDate>Sat, 08 Feb 2025 20:01:19 -0500</pubDate>
-      <author>keith@hlfshell.ai (Keith Chester)</author>
-      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000005/</guid>
-      <description>&amp;lt;p&amp;gt;Today I attended a &amp;lt;a href=&amp;#34;https://lu.ma/o3mini&amp;#34;&amp;gt;mini-hackathon&amp;lt;/a&amp;gt; via &amp;lt;a href=&amp;#34;https://www.sdx.community/&amp;#34;&amp;gt;SDx&amp;lt;/a&amp;gt;. I attended to solo work on some &amp;lt;a href=&amp;#34;https://github.com/hlfshell/arkaine&amp;#34;&amp;gt;arkaine&amp;lt;/a&amp;gt; agents and to be present as a mentor/advisory role for other attendees. It was a short 6 hour affair, mainly focused on playing with the new OpenAI &amp;lt;a href=&amp;#34;https://openai.com/index/openai-o3-mini/&amp;#34;&amp;gt;o3-mini&amp;lt;/a&amp;gt;. It also helps to be inspired by seeing other people creatively applying AI to a quick weekend project.&amp;lt;/p&amp;gt;
-&amp;lt;p&amp;gt;I ended up building a great prototype of a research agent - the original goal of arkaine for myself. It needs some work - I definitely ran into rate limiting issues and need to get the agent to better understand report generation at the end. Expect this to get added in to arkaine soon. Pushing myself to finish the project in the time allotted was also a great exercise in rapid prototyping. As for the other projects - there were quite a few that wowed me. I&amp;amp;rsquo;m certainly looking forward to the next time I can dive in and code surrounded by other makers.&amp;lt;/p&amp;gt;</description>
-      <category>arkaine</category><category>ai</category><category>sdx</category>
-      <content:encoded><![CDATA[<p>Today I attended a <a href="https://lu.ma/o3mini">mini-hackathon</a> via <a href="https://www.sdx.community/">SDx</a>. I attended to solo work on some <a href="https://github.com/hlfshell/arkaine">arkaine</a> agents and to be present as a mentor/advisory role for other attendees. It was a short 6 hour affair, mainly focused on playing with the new OpenAI <a href="https://openai.com/index/openai-o3-mini/">o3-mini</a>. It also helps to be inspired by seeing other people creatively applying AI to a quick weekend project.</p>
-<p>I ended up building a great prototype of a research agent - the original goal of arkaine for myself. It needs some work - I definitely ran into rate limiting issues and need to get the agent to better understand report generation at the end. Expect this to get added in to arkaine soon. Pushing myself to finish the project in the time allotted was also a great exercise in rapid prototyping. As for the other projects - there were quite a few that wowed me. I&rsquo;m certainly looking forward to the next time I can dive in and code surrounded by other makers.</p>
-]]></content:encoded>
-      
-    </item>
-    
-    <item>
-      <title>Increased creativity by thinking longer</title>
-      <link>https://www.hlfshell.ai/posts/s1-test-time-scaling/</link>
-      <pubDate>Wed, 05 Feb 2025 15:32:00 -0500</pubDate>
-      <author>keith@hlfshell.ai (Keith Chester)</author>
-      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000004/</guid>
-      <description>&amp;lt;p&amp;gt;Here&amp;amp;rsquo;s an ingenious set of hacks to cheaply modify the behavior of existing LLMs to reason better. Most notably was the detecting the initial use of the &amp;lt;code&amp;gt;&amp;amp;lt;/think&amp;amp;gt;&amp;lt;/code&amp;gt; tag and instead replacing it with a second-guessing term (best performing was &amp;lt;strong&amp;gt;&amp;amp;ldquo;Wait&amp;amp;rdquo;&amp;lt;/strong&amp;gt;). This forced the model to think longer, which in turn improved performance on tasks significantly.&amp;lt;/p&amp;gt;
-&amp;lt;p&amp;gt;I&amp;amp;rsquo;ll likely be doing a deeper dive for my upcoming paper club presentation.&amp;lt;/p&amp;gt;</description>
-      <category>ai</category>
-      <content:encoded><![CDATA[<p>Here&rsquo;s an ingenious set of hacks to cheaply modify the behavior of existing LLMs to reason better. Most notably was the detecting the initial use of the <code>&lt;/think&gt;</code> tag and instead replacing it with a second-guessing term (best performing was <strong>&ldquo;Wait&rdquo;</strong>). This forced the model to think longer, which in turn improved performance on tasks significantly.</p>
-<p>I&rsquo;ll likely be doing a deeper dive for my upcoming paper club presentation.</p>
 ]]></content:encoded>
       
     </item>
