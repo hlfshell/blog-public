@@ -213,45 +213,20 @@
   
   <div class="post-list">
     
-<article class="post post-card" data-post-url="/posts/sandboxed-encrypted-filesystem/" data-article="false" data-date="2026-10-03T16:02:00-07:00">
+<article class="post post-card article-card" data-post-url="/posts/sandboxed-encrypted-filesystem/" data-article="true" data-date="2026-10-03T16:02:00-07:00">
   <header>
-    <div class="post-meta"><time datetime="2026-10-03">[2026-10-03]</time> <span class="post-kind">post</span></div>
-    
+    <div class="post-meta"><time datetime="2026-10-03">[2026-10-03]</time> <span class="post-kind">article</span></div>
+    <a class="article-label" href="/articles/">Article</a>
     
     <h2 class="my-0! leading-tight"><a class="post-title" href="/posts/sandboxed-encrypted-filesystem/">sandboxed</a></h2>
 
   </header>
   
     
-
-
-
-
-
-
-<div class="text-center">
-    <a href="https://github.com/hlfshell/sandboxed" target="_blank" rel="noopener" class="link-box">
-  <span class="link-title">sandboxed</span>
-  <svg class="link-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M14 3h7v7M21 3 10 14M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/>
-  </svg>
-</a>
-
-</div>
-
-
-
-
-    <div class="post-content">
-<img src="/images/sandboxed/sandboxed.png" alt="sandboxed logo" width="300" style="display: block; max-width: 100%; height: auto; margin-inline: auto;">
-
-<p>The most common theme in most of my golang libraries is - &ldquo;I needed it for another larger project&rdquo;. Queue a side quest and boom, new library. <a href="https://github.com/hlfshell/sandboxed">sandboxed</a> is no different.</p>
-<p><a href="https://github.com/hlfshell/sandboxed">sandboxed</a> is a Go virtual filesystem for storing untrusted data as encrypted chunks. The original project driving the <em>need</em> for this is still too early; I&rsquo;ll talk more about it when I have something substantial to share. I wanted the ability to download arbitrary binary data and protect the system from it.</p>
-<p>This might make a few of you go <em>&ldquo;why the hell would you want to do that?&rdquo;</em>; well, wait for the other project. Others might point out that a virtual machine would be a great way to isolate the payload. No argument here. I have my reasons for wanting to avoid virtualization here.</p>
-<p>So what does <a href="https://github.com/hlfshell/sandboxed">sandboxed</a> do? It presents an <code>fs</code> interface for use in golang where a manifest file tracks individual files within the &ldquo;file system&rdquo;. Every file is streamed through a per file encryption buffer when writing data to disk. The encryption is less about security of data exfiltration and more about unpredictable scrambling of potentially malicious payloads.</p>
-<p>You are still susceptible to malicious payloads at time of reading (or, and please don&rsquo;t do this, execution) but that can be handled with care towards what you&rsquo;re handling at any point.</p>
-<p><a href="https://github.com/hlfshell/sandboxed">sandboxed</a> is mostly about protecting the host system from at-rest data triggering exploits from scanning / read attacks.</p>
-</div>
+      <p class="post-excerpt"> The most common theme in most of my golang libraries is - &ldquo;I needed it for another larger project&rdquo;. Queue a side quest and boom, new library. sandboxed is no different.
+sandboxed is a Go virtual filesystem for storing untrusted …</p>
+    
+    <a href="/posts/sandboxed-encrypted-filesystem/" aria-label="Read sandboxed">Read article</a>
   
   
 <nav class="post-keywords not-prose" aria-label="Post keywords">

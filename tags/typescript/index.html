@@ -213,34 +213,21 @@
   
   <div class="post-list">
     
-<article class="post post-card" data-post-url="/posts/structured-parse-release/" data-article="false" data-date="2025-11-18T09:15:00-07:00">
+<article class="post post-card article-card" data-post-url="/posts/structured-parse-release/" data-article="true" data-date="2025-11-18T09:15:00-07:00">
   <header>
-    <div class="post-meta"><time datetime="2025-11-18">[2025-11-18]</time> <span class="post-kind">post</span></div>
-    
+    <div class="post-meta"><time datetime="2025-11-18">[2025-11-18]</time> <span class="post-kind">article</span></div>
+    <a class="article-label" href="/articles/">Article</a>
     
     <h2 class="my-0! leading-tight"><a class="post-title" href="/posts/structured-parse-release/">structured-parse release</a></h2>
 
   </header>
   
     
-
-
-
-
-
-
-
-
-
-    <div class="post-content"><p>Just released <a href="https://github.com/hlfshell/structured-parse">structured-parse</a>, a multi-language parser for block labeled LLM output. It&rsquo;s based on the parser I had built for <a href="https://arkaine.dev">arkaine</a>.</p>
-<p>Here&rsquo;s what I mean by &ldquo;block labeleled&rdquo; output:</p>
-<pre tabindex="0"><code>Thought: I need to search for information about robots
-Action: search
-Action Input: {&#34;query&#34;: &#34;robots and why they&#39;re so cool&#34;, &#34;max_results&#34;: 5}
-</code></pre><p>This output is not only more human readable, but also easier for LLMs to produce. But there&rsquo;s a catch - LLMs tend to still introduce nondeterministic volatility towards these outputs; humans are just good about reading through that. <code>structured-parse</code> is a robust parser that can deal with this, allowing LLMs to reliably follow instructions and allowing your code to parse it into clean, typed data structures.</p>
-<p><code>structured-parse</code> is written in Go with exports to TypeScript/JavaScript and Python via WebAssembly; so it&rsquo;s all golang at its core.</p>
-<p>Give it a try!</p>
-</div>
+      <p class="post-excerpt">Just released structured-parse, a multi-language parser for block labeled LLM output. It&rsquo;s based on the parser I had built for arkaine.
+Here&rsquo;s what I mean by &ldquo;block labeleled&rdquo; output:
+Thought: I need to search for …</p>
+    
+    <a href="/posts/structured-parse-release/" aria-label="Read structured-parse release">Read article</a>
   
   
 <nav class="post-keywords not-prose" aria-label="Post keywords">

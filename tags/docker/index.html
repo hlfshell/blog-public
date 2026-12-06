@@ -213,36 +213,19 @@
   
   <div class="post-list">
     
-<article class="post post-card" data-post-url="/posts/scaffold-and-toolbox/" data-article="false" data-date="2026-10-10T09:37:14-07:00">
+<article class="post post-card article-card" data-post-url="/posts/scaffold-and-toolbox/" data-article="true" data-date="2026-10-10T09:37:14-07:00">
   <header>
-    <div class="post-meta"><time datetime="2026-10-10">[2026-10-10]</time> <span class="post-kind">post</span></div>
-    
+    <div class="post-meta"><time datetime="2026-10-10">[2026-10-10]</time> <span class="post-kind">article</span></div>
+    <a class="article-label" href="/articles/">Article</a>
     
     <h2 class="my-0! leading-tight"><a class="post-title" href="/posts/scaffold-and-toolbox/">scaffold &#43; toolbox: local environments as Go services</a></h2>
 
   </header>
   
     
-
-
-
-
-
-
-
-
-
-    <div class="post-content"><p style="text-align: center;">
-  <a href="https://github.com/hlfshell/scaffold">
-    <img src="/images/scaffold/scaffold.png" alt="Scaffold logo" width="280" style="display: block; width: 280px; max-width: 100%; height: auto; margin: 0 auto;">
-  </a>
-</p>
-
-<p>About a year ago <a href="/posts/docker-harness-modular-databases/">I updated docker-harness</a>, a tool I&rsquo;ve used in several of my golang projects in order to generate realistic integration tests by making it easy to create complex environmental stacks locally. The idea was simple - at some point you <em>have</em> to test the SQL you write against a real database. Or the network call against the real service. If you can self host it easily in a reusable wrapper, why not?</p>
-<p>After updating it, I realized that maybe I could take it from a test-focused library to a generic environmental one, where I dive deeper on the unique idea I kind of played with in <a href="https://github.com/hlfshell/docker-harness">docker-harness</a>. Maybe it could be a useful enough tool that local clones of environments could be quickly deployable?</p>
-<p>So I started playing with the idea, extending the idea of a set of stacks that are modular and composable; a common theme across my work apparently. The result is <a href="https://github.com/hlfshell/scaffold">scaffold</a> - a Go library for composing environments and stacks out of smaller pieces / services. A service has a small lifecycle: create it, clean it up, and read its logs. A stack groups those services into an environment an application or developer tool can manage. I&rsquo;ve been using it to emulate a super complicated distributed microservice platform with lots of disparate pieces to unlock easy local development for my coworkers.</p>
-<p><a href="https://github.com/hlfshell/scaffold-toolbox">scaffold-toolbox</a> was created as an addendum, supplying premade stacks to build from. Each toolbox entry is its own Go module. View it as a LEGO set to start building your quick launch envs.</p>
-</div>
+      <p class="post-excerpt"> About a year ago I updated docker-harness, a tool I&rsquo;ve used in several of my golang projects in order to generate realistic integration tests by making it easy to create complex environmental stacks locally. The idea was simple - at …</p>
+    
+    <a href="/posts/scaffold-and-toolbox/" aria-label="Read scaffold &#43; toolbox: local environments as Go services">Read article</a>
   
   
 <nav class="post-keywords not-prose" aria-label="Post keywords">

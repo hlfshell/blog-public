@@ -213,36 +213,19 @@
   
   <div class="post-list">
     
-<article class="post post-card" data-post-url="/posts/scaffold-and-toolbox/" data-article="false" data-date="2026-10-10T09:37:14-07:00">
+<article class="post post-card article-card" data-post-url="/posts/scaffold-and-toolbox/" data-article="true" data-date="2026-10-10T09:37:14-07:00">
   <header>
-    <div class="post-meta"><time datetime="2026-10-10">[2026-10-10]</time> <span class="post-kind">post</span></div>
-    
+    <div class="post-meta"><time datetime="2026-10-10">[2026-10-10]</time> <span class="post-kind">article</span></div>
+    <a class="article-label" href="/articles/">Article</a>
     
     <h2 class="my-0! leading-tight"><a class="post-title" href="/posts/scaffold-and-toolbox/">scaffold &#43; toolbox: local environments as Go services</a></h2>
 
   </header>
   
     
-
-
-
-
-
-
-
-
-
-    <div class="post-content"><p style="text-align: center;">
-  <a href="https://github.com/hlfshell/scaffold">
-    <img src="/images/scaffold/scaffold.png" alt="Scaffold logo" width="280" style="display: block; width: 280px; max-width: 100%; height: auto; margin: 0 auto;">
-  </a>
-</p>
-
-<p>About a year ago <a href="/posts/docker-harness-modular-databases/">I updated docker-harness</a>, a tool I&rsquo;ve used in several of my golang projects in order to generate realistic integration tests by making it easy to create complex environmental stacks locally. The idea was simple - at some point you <em>have</em> to test the SQL you write against a real database. Or the network call against the real service. If you can self host it easily in a reusable wrapper, why not?</p>
-<p>After updating it, I realized that maybe I could take it from a test-focused library to a generic environmental one, where I dive deeper on the unique idea I kind of played with in <a href="https://github.com/hlfshell/docker-harness">docker-harness</a>. Maybe it could be a useful enough tool that local clones of environments could be quickly deployable?</p>
-<p>So I started playing with the idea, extending the idea of a set of stacks that are modular and composable; a common theme across my work apparently. The result is <a href="https://github.com/hlfshell/scaffold">scaffold</a> - a Go library for composing environments and stacks out of smaller pieces / services. A service has a small lifecycle: create it, clean it up, and read its logs. A stack groups those services into an environment an application or developer tool can manage. I&rsquo;ve been using it to emulate a super complicated distributed microservice platform with lots of disparate pieces to unlock easy local development for my coworkers.</p>
-<p><a href="https://github.com/hlfshell/scaffold-toolbox">scaffold-toolbox</a> was created as an addendum, supplying premade stacks to build from. Each toolbox entry is its own Go module. View it as a LEGO set to start building your quick launch envs.</p>
-</div>
+      <p class="post-excerpt"> About a year ago I updated docker-harness, a tool I&rsquo;ve used in several of my golang projects in order to generate realistic integration tests by making it easy to create complex environmental stacks locally. The idea was simple - at …</p>
+    
+    <a href="/posts/scaffold-and-toolbox/" aria-label="Read scaffold &#43; toolbox: local environments as Go services">Read article</a>
   
   
 <nav class="post-keywords not-prose" aria-label="Post keywords">
@@ -252,45 +235,20 @@
 
 </article>
 
-<article class="post post-card" data-post-url="/posts/sandboxed-encrypted-filesystem/" data-article="false" data-date="2026-10-03T16:02:00-07:00">
+<article class="post post-card article-card" data-post-url="/posts/sandboxed-encrypted-filesystem/" data-article="true" data-date="2026-10-03T16:02:00-07:00">
   <header>
-    <div class="post-meta"><time datetime="2026-10-03">[2026-10-03]</time> <span class="post-kind">post</span></div>
-    
+    <div class="post-meta"><time datetime="2026-10-03">[2026-10-03]</time> <span class="post-kind">article</span></div>
+    <a class="article-label" href="/articles/">Article</a>
     
     <h2 class="my-0! leading-tight"><a class="post-title" href="/posts/sandboxed-encrypted-filesystem/">sandboxed</a></h2>
 
   </header>
   
     
-
-
-
-
-
-
-<div class="text-center">
-    <a href="https://github.com/hlfshell/sandboxed" target="_blank" rel="noopener" class="link-box">
-  <span class="link-title">sandboxed</span>
-  <svg class="link-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M14 3h7v7M21 3 10 14M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/>
-  </svg>
-</a>
-
-</div>
-
-
-
-
-    <div class="post-content">
-<img src="/images/sandboxed/sandboxed.png" alt="sandboxed logo" width="300" style="display: block; max-width: 100%; height: auto; margin-inline: auto;">
-
-<p>The most common theme in most of my golang libraries is - &ldquo;I needed it for another larger project&rdquo;. Queue a side quest and boom, new library. <a href="https://github.com/hlfshell/sandboxed">sandboxed</a> is no different.</p>
-<p><a href="https://github.com/hlfshell/sandboxed">sandboxed</a> is a Go virtual filesystem for storing untrusted data as encrypted chunks. The original project driving the <em>need</em> for this is still too early; I&rsquo;ll talk more about it when I have something substantial to share. I wanted the ability to download arbitrary binary data and protect the system from it.</p>
-<p>This might make a few of you go <em>&ldquo;why the hell would you want to do that?&rdquo;</em>; well, wait for the other project. Others might point out that a virtual machine would be a great way to isolate the payload. No argument here. I have my reasons for wanting to avoid virtualization here.</p>
-<p>So what does <a href="https://github.com/hlfshell/sandboxed">sandboxed</a> do? It presents an <code>fs</code> interface for use in golang where a manifest file tracks individual files within the &ldquo;file system&rdquo;. Every file is streamed through a per file encryption buffer when writing data to disk. The encryption is less about security of data exfiltration and more about unpredictable scrambling of potentially malicious payloads.</p>
-<p>You are still susceptible to malicious payloads at time of reading (or, and please don&rsquo;t do this, execution) but that can be handled with care towards what you&rsquo;re handling at any point.</p>
-<p><a href="https://github.com/hlfshell/sandboxed">sandboxed</a> is mostly about protecting the host system from at-rest data triggering exploits from scanning / read attacks.</p>
-</div>
+      <p class="post-excerpt"> The most common theme in most of my golang libraries is - &ldquo;I needed it for another larger project&rdquo;. Queue a side quest and boom, new library. sandboxed is no different.
+sandboxed is a Go virtual filesystem for storing untrusted …</p>
+    
+    <a href="/posts/sandboxed-encrypted-filesystem/" aria-label="Read sandboxed">Read article</a>
   
   
 <nav class="post-keywords not-prose" aria-label="Post keywords">
@@ -342,34 +300,21 @@
 
 </article>
 
-<article class="post post-card" data-post-url="/posts/structured-parse-release/" data-article="false" data-date="2025-11-18T09:15:00-07:00">
+<article class="post post-card article-card" data-post-url="/posts/structured-parse-release/" data-article="true" data-date="2025-11-18T09:15:00-07:00">
   <header>
-    <div class="post-meta"><time datetime="2025-11-18">[2025-11-18]</time> <span class="post-kind">post</span></div>
-    
+    <div class="post-meta"><time datetime="2025-11-18">[2025-11-18]</time> <span class="post-kind">article</span></div>
+    <a class="article-label" href="/articles/">Article</a>
     
     <h2 class="my-0! leading-tight"><a class="post-title" href="/posts/structured-parse-release/">structured-parse release</a></h2>
 
   </header>
   
     
-
-
-
-
-
-
-
-
-
-    <div class="post-content"><p>Just released <a href="https://github.com/hlfshell/structured-parse">structured-parse</a>, a multi-language parser for block labeled LLM output. It&rsquo;s based on the parser I had built for <a href="https://arkaine.dev">arkaine</a>.</p>
-<p>Here&rsquo;s what I mean by &ldquo;block labeleled&rdquo; output:</p>
-<pre tabindex="0"><code>Thought: I need to search for information about robots
-Action: search
-Action Input: {&#34;query&#34;: &#34;robots and why they&#39;re so cool&#34;, &#34;max_results&#34;: 5}
-</code></pre><p>This output is not only more human readable, but also easier for LLMs to produce. But there&rsquo;s a catch - LLMs tend to still introduce nondeterministic volatility towards these outputs; humans are just good about reading through that. <code>structured-parse</code> is a robust parser that can deal with this, allowing LLMs to reliably follow instructions and allowing your code to parse it into clean, typed data structures.</p>
-<p><code>structured-parse</code> is written in Go with exports to TypeScript/JavaScript and Python via WebAssembly; so it&rsquo;s all golang at its core.</p>
-<p>Give it a try!</p>
-</div>
+      <p class="post-excerpt">Just released structured-parse, a multi-language parser for block labeled LLM output. It&rsquo;s based on the parser I had built for arkaine.
+Here&rsquo;s what I mean by &ldquo;block labeleled&rdquo; output:
+Thought: I need to search for …</p>
+    
+    <a href="/posts/structured-parse-release/" aria-label="Read structured-parse release">Read article</a>
   
   
 <nav class="post-keywords not-prose" aria-label="Post keywords">

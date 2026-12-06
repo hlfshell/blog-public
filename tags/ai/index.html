@@ -409,64 +409,19 @@
 
 </article>
 
-<article class="post post-card" data-post-url="/posts/arc-agi-3-beta/" data-article="false" data-date="2026-01-29T10:00:00-08:00">
+<article class="post post-card article-card" data-post-url="/posts/arc-agi-3-beta/" data-article="true" data-date="2026-01-29T10:00:00-08:00">
   <header>
-    <div class="post-meta"><time datetime="2026-01-29">[2026-01-29]</time> <span class="post-kind">post</span></div>
-    
+    <div class="post-meta"><time datetime="2026-01-29">[2026-01-29]</time> <span class="post-kind">article</span></div>
+    <a class="article-label" href="/articles/">Article</a>
     
     <h2 class="my-0! leading-tight"><a class="post-title" href="/posts/arc-agi-3-beta/">ARC-AGI-3 beta is live!</a></h2>
 
   </header>
   
     
-<div class="post-gallery mt-3">
+      <p class="post-excerpt">For the past few months I&rsquo;ve been working for the ARC Prize - a non profit organization built around the idea of an Abstract and Reasoning Corpus - a set of reasoning games that are easy for humans to quickly and efficiently figure …</p>
     
-    
-    <div>
-        <img src="/images/feed/toolkit.png" class="rounded-xl w-full h-64 object-cover" alt="ARC-AGI-3 beta is live!">
-    </div>
-    
-</div>
-
-
-
-
-
-
-
-
-
-<div class="mt-3 flex flex-col gap-2">
-    
-    <div class="text-center">
-        <a href="https://three.arcprize.org/" target="_blank" rel="noopener" class="link-box">
-  <span class="link-title">ARC-AGI-3</span>
-  <svg class="link-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M14 3h7v7M21 3 10 14M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/>
-  </svg>
-</a>
-
-    </div>
-    
-    <div class="text-center">
-        <a href="https://github.com/arcprize/arc-agi-3-benchmarking/" target="_blank" rel="noopener" class="link-box">
-  <span class="link-title">benchmarking agent tools</span>
-  <svg class="link-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M14 3h7v7M21 3 10 14M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/>
-  </svg>
-</a>
-
-    </div>
-    
-</div>
-
-
-    <div class="post-content"><p>For the past few months I&rsquo;ve been working for the <a href="https://arcprize.org">ARC Prize</a> - a non profit organization built around the idea of an <code>Abstract and Reasoning Corpus</code> - a set of reasoning games that are easy for humans to quickly and efficiently figure out, play, and solve - but near impossible for even the most cutting edge models. [<a href="https://arxiv.org/abs/1911.01547">Paper</a>]</p>
-<p>&hellip;and today we <a href="https://xcancel.com/arcprize/status/2016938079924474295">officially launched</a> the beta of our toolkit and three games for the public to try out!</p>
-<p>For <a href="https://three.arcprize.org/">ARC-AGI-3</a>, we&rsquo;ve prepped over 150 games to test AI. I&rsquo;ve been building out tooling (most notably the <a href="https://github.com/arcprize/arc-agi-3-benchmarking/">benchmarking agent tools</a>) to make it dead simple to test and research models and various agentic architectures.</p>
-<p>Using this tooling (and I have more to release soon!) I&rsquo;ve also been researching how models reason about these games. I&rsquo;m trying to develop new architectures and techniques to maximize performance of the models and zero in on how these models reason internally and understand uniquely abstract state spaces. This is acutally quite difficult; these games are deceptively simple - outright easy for humans - but even so-called-superhuman LLMs and AI products can&rsquo;t solve a single one of them.</p>
-<p>Check it out and feel free to reach out to me to chat about it.</p>
-</div>
+    <a href="/posts/arc-agi-3-beta/" aria-label="Read ARC-AGI-3 beta is live!">Read article</a>
   
   
 <nav class="post-keywords not-prose" aria-label="Post keywords">
@@ -538,34 +493,21 @@
 
 </article>
 
-<article class="post post-card" data-post-url="/posts/structured-parse-release/" data-article="false" data-date="2025-11-18T09:15:00-07:00">
+<article class="post post-card article-card" data-post-url="/posts/structured-parse-release/" data-article="true" data-date="2025-11-18T09:15:00-07:00">
   <header>
-    <div class="post-meta"><time datetime="2025-11-18">[2025-11-18]</time> <span class="post-kind">post</span></div>
-    
+    <div class="post-meta"><time datetime="2025-11-18">[2025-11-18]</time> <span class="post-kind">article</span></div>
+    <a class="article-label" href="/articles/">Article</a>
     
     <h2 class="my-0! leading-tight"><a class="post-title" href="/posts/structured-parse-release/">structured-parse release</a></h2>
 
   </header>
   
     
-
-
-
-
-
-
-
-
-
-    <div class="post-content"><p>Just released <a href="https://github.com/hlfshell/structured-parse">structured-parse</a>, a multi-language parser for block labeled LLM output. It&rsquo;s based on the parser I had built for <a href="https://arkaine.dev">arkaine</a>.</p>
-<p>Here&rsquo;s what I mean by &ldquo;block labeleled&rdquo; output:</p>
-<pre tabindex="0"><code>Thought: I need to search for information about robots
-Action: search
-Action Input: {&#34;query&#34;: &#34;robots and why they&#39;re so cool&#34;, &#34;max_results&#34;: 5}
-</code></pre><p>This output is not only more human readable, but also easier for LLMs to produce. But there&rsquo;s a catch - LLMs tend to still introduce nondeterministic volatility towards these outputs; humans are just good about reading through that. <code>structured-parse</code> is a robust parser that can deal with this, allowing LLMs to reliably follow instructions and allowing your code to parse it into clean, typed data structures.</p>
-<p><code>structured-parse</code> is written in Go with exports to TypeScript/JavaScript and Python via WebAssembly; so it&rsquo;s all golang at its core.</p>
-<p>Give it a try!</p>
-</div>
+      <p class="post-excerpt">Just released structured-parse, a multi-language parser for block labeled LLM output. It&rsquo;s based on the parser I had built for arkaine.
+Here&rsquo;s what I mean by &ldquo;block labeleled&rdquo; output:
+Thought: I need to search for …</p>
+    
+    <a href="/posts/structured-parse-release/" aria-label="Read structured-parse release">Read article</a>
   
   
 <nav class="post-keywords not-prose" aria-label="Post keywords">
