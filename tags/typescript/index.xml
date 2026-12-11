@@ -8,8 +8,25 @@
     <language>en-US</language>
     <managingEditor>keith@hlfshell.ai (Keith Chester)</managingEditor>
     
-    <lastBuildDate>Sun, 06 Dec 2026 14:31:13 -0800</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 20:35:43 -0800</lastBuildDate>
     <atom:link href="https://www.hlfshell.ai/tags/typescript/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>stringman - awesome open source robotics project</title>
+      <link>https://www.hlfshell.ai/posts/youtube-video/</link>
+      <pubDate>Thu, 10 Dec 2026 20:35:43 -0800</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/posts/youtube-video/</guid>
+      <description>&amp;lt;p&amp;gt;I&amp;amp;rsquo;m a sucker for DIY unique robots, and for YouTube engineering blogs. &amp;lt;a href=&amp;#34;https://neufangled.com/&amp;#34;&amp;gt;Stringman&amp;lt;/a&amp;gt; delivers both.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;The latest chapter explores &amp;lt;a href=&amp;#34;https://www.youtube.com/watch?v=E5HNH2kbQYQ&amp;#34;&amp;gt;agentic control&amp;lt;/a&amp;gt;, which is an absurd level of overkill of compute for picking up toys. He&amp;amp;rsquo;s also &amp;lt;a href=&amp;#34;https://www.youtube.com/watch?v=7m1xiKnuvV0&amp;#34;&amp;gt;integrated open VLAs&amp;lt;/a&amp;gt; and &amp;lt;a href=&amp;#34;https://www.youtube.com/watch?v=yTLdWOAkQaQ&amp;#34;&amp;gt;GraspNet&amp;lt;/a&amp;gt; approaches.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;Do I &amp;lt;em&amp;gt;need&amp;lt;/em&amp;gt; a cable robot in my workshop? Absolutely not. My cat would destroy it immediately and then spend the next week yelling at me (that last bit has nothing to do with the robot, she&amp;amp;rsquo;s just going to yell at me, she&amp;amp;rsquo;s cute though, so&amp;amp;hellip;) But damn do I want one.&amp;lt;/p&amp;gt;</description>
+      
+      <content:encoded><![CDATA[<p>I&rsquo;m a sucker for DIY unique robots, and for YouTube engineering blogs. <a href="https://neufangled.com/">Stringman</a> delivers both.</p>
+<p>The latest chapter explores <a href="https://www.youtube.com/watch?v=E5HNH2kbQYQ">agentic control</a>, which is an absurd level of overkill of compute for picking up toys. He&rsquo;s also <a href="https://www.youtube.com/watch?v=7m1xiKnuvV0">integrated open VLAs</a> and <a href="https://www.youtube.com/watch?v=yTLdWOAkQaQ">GraspNet</a> approaches.</p>
+<p>Do I <em>need</em> a cable robot in my workshop? Absolutely not. My cat would destroy it immediately and then spend the next week yelling at me (that last bit has nothing to do with the robot, she&rsquo;s just going to yell at me, she&rsquo;s cute though, so&hellip;) But damn do I want one.</p>
+]]></content:encoded>
+      
+    </item>
     
     <item>
       <title>The cost of creation is zero yet it&#39;s never been so high</title>
@@ -989,21 +1006,6 @@ Action Input: {&#34;query&#34;: &#34;robots and why they&#39;re so cool&#34;, &#
       <category>ai</category>
       <content:encoded><![CDATA[<p>A few weeks ago I gave a talk at an SDx paper club covering the DeepSeek R1 Paper. I talked in depth about the advancements made and the implications of their success with GRPO (group relative policy optimization) powered reinforcement learning.</p>
 <p>The recording at the event borked so I re-recorded it the next day. Enjoy!</p>
-]]></content:encoded>
-      
-    </item>
-    
-    <item>
-      <title>eli5-equations</title>
-      <link>https://www.hlfshell.ai/posts/eli5-equations-prototype/</link>
-      <pubDate>Sun, 09 Mar 2025 22:05:43 -0500</pubDate>
-      <author>keith@hlfshell.ai (Keith Chester)</author>
-      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000006/</guid>
-      <description>&amp;lt;p&amp;gt;I&amp;amp;rsquo;ve been working on &amp;lt;a href=&amp;#34;https://github.com/hlfshell/arkainae&amp;#34;&amp;gt;arkaine&amp;lt;/a&amp;gt;&amp;amp;rsquo;s OCr service all weekend, and need a break. I&amp;amp;rsquo;ve been toying with the idea of an equation explainer that copies the style I present complicated math in my paper club presentations. I&amp;amp;rsquo;ve decided to step away from arkaine and try using it a bit in a prototype. Hence: &amp;lt;a href=&amp;#34;https://github.com/hlfshell/eli5-equations&amp;#34;&amp;gt;eli5-equations&amp;lt;/a&amp;gt;.&amp;lt;/p&amp;gt;
-&amp;lt;p&amp;gt;Want to get a walk through of a complicated equation? Pass it in with some context and see if your evening is a bit enlightened. I&amp;amp;rsquo;ll do a further write up on this later probably.&amp;lt;/p&amp;gt;</description>
-      <category>arkaine</category><category>ai</category><category>math</category>
-      <content:encoded><![CDATA[<p>I&rsquo;ve been working on <a href="https://github.com/hlfshell/arkainae">arkaine</a>&rsquo;s OCr service all weekend, and need a break. I&rsquo;ve been toying with the idea of an equation explainer that copies the style I present complicated math in my paper club presentations. I&rsquo;ve decided to step away from arkaine and try using it a bit in a prototype. Hence: <a href="https://github.com/hlfshell/eli5-equations">eli5-equations</a>.</p>
-<p>Want to get a walk through of a complicated equation? Pass it in with some context and see if your evening is a bit enlightened. I&rsquo;ll do a further write up on this later probably.</p>
 ]]></content:encoded>
       
     </item>
