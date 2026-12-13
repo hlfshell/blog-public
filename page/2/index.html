@@ -72,7 +72,7 @@
   
   
   
-  <link rel="preload stylesheet" as="style" href="/main.min.37858097ca5c2d641dbeb249d634ad3e242cdc44890807f40ac5454085bfeb00.css" />
+  <link rel="preload stylesheet" as="style" href="/main.min.f9f96a6110284bccee280420b1ebf133a0d627f72f52fe3b99820d112e620b98.css" />
 
   
 
@@ -150,8 +150,8 @@
   
 	<meta itemprop="name" content="hlfshell">
 	<meta itemprop="description" content="Posts from Keith Chester on AI, robotics, and software development">
-	<meta itemprop="datePublished" content="2026-12-10T20:35:43-08:00">
-	<meta itemprop="dateModified" content="2026-12-10T20:35:43-08:00">
+	<meta itemprop="datePublished" content="2026-12-12T21:00:00-08:00">
+	<meta itemprop="dateModified" content="2026-12-12T21:00:00-08:00">
   
   
 	<meta name="twitter:card" content="summary">
@@ -215,6 +215,43 @@
   
   <div class="post-list">
     
+<article class="post post-card" data-post-url="/posts/coding-agent-token-discounts/" data-article="false" data-date="2026-03-17T12:14:27-08:00">
+  <header>
+    <div class="post-meta"><time datetime="2026-03-17">[2026-03-17]</time> <span class="post-kind">post</span></div>
+    
+    
+    <h2 class="my-0! leading-tight"><a class="post-title" href="/posts/coding-agent-token-discounts/">What comes after the token discount bubble pops?</a></h2>
+
+  </header>
+  
+    
+
+
+
+
+
+
+
+
+
+    <div class="post-content"><p>Coding agents are amazing - sure. I&rsquo;m a fan and heavy user of them too, especially CLI agents. <strong>BUT</strong> - the existing coding subscriptions <em>heavily</em> discount token usage, to the point that most users are unaware of just how many tokens they are actually burning at any given moment to run their agents. This blissful ignorance is perfectly fine as long as the discounsts continue; the pain of running the agents aren&rsquo;t being felt by the end user.</p>
+<p>Why are they so heavily discounted? There&rsquo;s a race to secure funding and users by the big AI model providers, resulting in heavily (prohibitively and unsustainably) discounted tokens to try and build a user base with dependence on them as a provider. Either users will have no choice but to deal with price hikes, or one of these providers will be the &ldquo;last man standing&rdquo; and finally make good on their untenable investor promises.</p>
+<p>When the AI economic bubble pops for these providers (which, barring any major discovery in terms of hardware / model architecture, <em>will</em> happen), we&rsquo;re likely going to see a large increase in token pricing. The next step? I see three possible outcomes.</p>
+<p><strong>1</strong> - Tooling favors mixed model approaches, where specially tuned agents appropriately route to different model sizes of varying costs based on user preferences for costs and task categorization. We don&rsquo;t need Claude Opus to center a div, but we do need it for a very complex architectural change. It wouldn&rsquo;t surprise me that, for internal cost saving, this approach is implemented by the providers themselves as a singular packaged model endpoint or incorporated into the tooling.</p>
+<p><strong>2</strong> - We see a sharp rise of business-focused large scale token pricing packages, similar to how we see reserved instance pricing in cloud infrastructure. Buying a years worth of tokens up front based on projected dev usage nets businesses discounts. This doesn&rsquo;t bode great for model providers though - it creates a larger scale race to the bottom.</p>
+<p><strong>3</strong> - Developers and product builders start buying the best possible pro-sumer hardware for headless agent machines (current day equivalent at time of posting would be something like an <a href="https://forum.level1techs.com/t/strix-halo-ryzen-ai-max-395-llm-benchmark-results/233796?utm_source=chatgpt.com">AMD Strix Halo Processor</a>, like the <a href="https://frame.work/desktop">Framework Desktop</a> (<a href="https://community.frame.work/t/amd-strix-halo-ryzen-ai-max-395-gpu-llm-performance-tests/72521?utm_source=chatgpt.com">which can run heavily quantized 70B models</a>) ) to run smaller models that can do MOST work, but can call out or pass over to a more expensive model as need be. A kind of local model play on # 1.</p>
+<p>I&rsquo;m personally hoping for some mixture of 3 and 2. I would love to be able to run models locally, but understand that the hardware scale is a <em>long</em> way out from becoming cheaper or consumer grade. Being able to reserve token pricing in bulk to hand off on &ldquo;capable enough&rdquo; models to occasionally &ldquo;upscale&rdquo; is likely key.</p>
+<p>Plus I just prefer local, user owned compute.</p>
+</div>
+  
+  
+<nav class="post-keywords not-prose" aria-label="Post keywords">
+  <a href="/tags/ai/" rel="tag">ai</a><a href="/tags/coding-agents/" rel="tag">coding agents</a>
+</nav>
+
+
+</article>
+
 <article class="post post-card article-card" data-post-url="/posts/arc-agi-3-beta/" data-article="true" data-date="2026-01-29T10:00:00-08:00">
   <header>
     <div class="post-meta"><time datetime="2026-01-29">[2026-01-29]</time> <span class="post-kind">article</span></div>
@@ -224,6 +261,7 @@
 
   </header>
   
+    
     
       <p class="post-excerpt">For the past few months I&rsquo;ve been working for the ARC Prize - a non profit organization built around the idea of an Abstract and Reasoning Corpus - a set of reasoning games that are easy for humans to quickly and efficiently figure …</p>
     
@@ -404,6 +442,7 @@
   </header>
   
     
+    
       <p class="post-excerpt">I&rsquo;ve long been a fan of task runners within projects - I find they&rsquo;re practically required once you have a project or group operating beyond a certain level of complexity. There are just too many one liner terminal commands to …</p>
     
     <a href="/posts/justfiles/" aria-label="Read justfiles can feel magical">Read article</a>
@@ -425,6 +464,7 @@
 
   </header>
   
+    
     
       <p class="post-excerpt">Just released structured-parse, a multi-language parser for block labeled LLM output. It&rsquo;s based on the parser I had built for arkaine.
 Here&rsquo;s what I mean by &ldquo;block labeleled&rdquo; output:
@@ -516,6 +556,7 @@ Thought: I need to search for …</p>
   </header>
   
     
+    
       <p class="post-excerpt">tl;dr I talk about the ideas behind and efforts expended to build my AI framework, arkaine. What worked? What didn&rsquo;t? Does it have a future?
 arkaine, briefly I decided a few months ago to create an AI framework for making agents. I …</p>
     
@@ -539,6 +580,7 @@ arkaine, briefly I decided a few months ago to create an AI framework for making
   </header>
   
     
+    
       <p class="post-excerpt">If I had the budget/compute power and time to research anything at the moment, this is what I would try researching. It&rsquo;ll make sense in a bit, I swear.
 The Problem Training robotic policies to perform complex tasks is incredibly …</p>
     
@@ -561,6 +603,7 @@ The Problem Training robotic policies to perform complex tasks is incredibly …
 
   </header>
   
+    
     
       <p class="post-excerpt">tldr; A paper caught my eye, proposing a way to treat individual agent calls in multi-turn agent training as individual steps. The key contribution - an easy, intuitive method of assigning credit to each step, for quicker training.
 [Paper] …</p>
@@ -694,82 +737,6 @@ The Problem Training robotic policies to perform complex tasks is incredibly …
   
 <nav class="post-keywords not-prose" aria-label="Post keywords">
   <a href="/tags/robotics/" rel="tag">robotics</a><a href="/tags/3d-printing/" rel="tag">3d printing</a><a href="/tags/robotic-arm/" rel="tag">robotic arm</a>
-</nav>
-
-
-</article>
-
-<article class="post post-card" data-post-url="/posts/mechanical-movement-references/" data-article="false" data-date="2025-05-08T13:12:07-07:00">
-  <header>
-    <div class="post-meta"><time datetime="2025-05-08">[2025-05-08]</time> <span class="post-kind">post</span></div>
-    
-    
-    <h2 class="my-0! leading-tight"><a class="post-title" href="/posts/mechanical-movement-references/">Mechanical Movement References</a></h2>
-
-  </header>
-  
-    
-
-
-
-
-
-
-
-
-<div class="mt-3 flex flex-col gap-2">
-    
-    <div class="text-center">
-        <a href="https://www.gutenberg.org/ebooks/58391" target="_blank" rel="noopener" class="link-box">
-  <span class="link-title">The Engineer&#39;s Sketchbook</span>
-  <svg class="link-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M14 3h7v7M21 3 10 14M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/>
-  </svg>
-</a>
-
-    </div>
-    
-    <div class="text-center">
-        <a href="https://archive.org/details/ArtobolevskyMechanismsInModernEngineeringDesignVol3/page/n273/mode/2up" target="_blank" rel="noopener" class="link-box">
-  <span class="link-title">Artobolevsky&#39;s Mechanisms in Modern Engineering Design Volume 3</span>
-  <svg class="link-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M14 3h7v7M21 3 10 14M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/>
-  </svg>
-</a>
-
-    </div>
-    
-    <div class="text-center">
-        <a href="https://507movements.com/" target="_blank" rel="noopener" class="link-box">
-  <span class="link-title">507 Movements</span>
-  <svg class="link-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M14 3h7v7M21 3 10 14M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/>
-  </svg>
-</a>
-
-    </div>
-    
-    <div class="text-center">
-        <a href="https://www.youtube.com/user/thang010146" target="_blank" rel="noopener" class="link-box">
-  <span class="link-title">Thang010146</span>
-  <svg class="link-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M14 3h7v7M21 3 10 14M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/>
-  </svg>
-</a>
-
-    </div>
-    
-</div>
-
-
-    <div class="post-content"><p>As <a href="/feed/000024/">I&rsquo;ve mentioned before</a>, I&rsquo;ve been trying to learn to draw lately, initially inspired by a desire to be able to properly convey the <a href="https://www.youtube.com/watch?v=jIKUgS_BPa8">headaches with pictures</a> in my head to on-paper representations. Plus I&rsquo;m eager to increase my practice in <a href="feed/000009/">visualizatio nand intuition</a>.</p>
-<p><em>But</em> drawing references tend to be oriented towards the more popular subjects of nature, people, animals. Very few people are as enamored by the mechanical movements of machines as I am, apparently. As a result - references can be hard to come by for practice.</p>
-<p>Enter these sources; not just for drawing practice, but to also inspire mechanical solutions to your own projects.</p>
-</div>
-  
-  
-<nav class="post-keywords not-prose" aria-label="Post keywords">
-  <a href="/tags/drawing/" rel="tag">drawing</a><a href="/tags/mechanics/" rel="tag">mechanics</a>
 </nav>
 
 

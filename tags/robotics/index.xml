@@ -8,8 +8,87 @@
     <language>en-US</language>
     <managingEditor>keith@hlfshell.ai (Keith Chester)</managingEditor>
     
-    <lastBuildDate>Thu, 10 Dec 2026 20:35:43 -0800</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 21:00:00 -0800</lastBuildDate>
     <atom:link href="https://www.hlfshell.ai/tags/robotics/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>a very click xmas</title>
+      <link>https://www.hlfshell.ai/posts/a-very-click-xmas/</link>
+      <pubDate>Sat, 12 Dec 2026 21:00:00 -0800</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/posts/a-very-click-xmas/</guid>
+      <description>For an office holiday gift, I created &amp;lt;a href=&amp;#34;https://github.com/hlfshell/agent-key&amp;#34;&amp;gt;agent-key&amp;lt;/a&amp;gt;, a single light-up keycap agent notifier</description>
+      <category>hardware</category><category>holidays</category><category>work</category>
+      <content:encoded><![CDATA[<p><em><strong>tldr;</strong> - I created an RGB USB keycap with off-the-shelf parts to tie into coding agent harnesses, plus an app that quickly alerts users to agents requiring intervention</em></p>
+<p>[<a href="https://github.com/hlfshell/agent-key">agent-key</a>]</p>
+<video playsinline preload="none" muted loop data-post-loop aria-label="Adafruit NeoKey Trinkey with a switch and clear keycap" poster="/images/a-very-click-xmas/assembled-neokey-example.jpg">
+  <source src="https://www.hlfshell.ai/videos/a-very-click-xmas/neokey-demo.mp4" type="video/mp4">
+  <a href="https://www.hlfshell.ai/videos/a-very-click-xmas/neokey-demo.mp4">Watch Adafruit NeoKey Trinkey with a switch and clear keycap</a>
+</video>
+
+<p>It&rsquo;s been a hot minute since I&rsquo;ve had coworkers, and even longer if we consider coworkers that were <em>mostly</em> colocated in the same building as me. How quaint! This means that I have to now consider holiday gift giving to close out the year.</p>
+<p>Usually I find some fancy chocolates for everyone to enjoy (my coworkers may despair knowing they missed out on this hypothetical treat)&hellip; but <em>this</em> year I decided to up my game a bit. For context - at the time of writing this, I&rsquo;m the head of AI Operations at Qualcomm, working with other roboticists and AI model architecture experts. I can&rsquo;t share much, but we&rsquo;ve recently been building out our lab for internal research and those of us with strong DIY maker roots have been enjoying ourselves immensely.</p>
+<p>I wanted to capture that spirit and mark it on the occasion of this holiday gift. I wanted to try and throw together a programming electronics gift that was useful out of the box, memorable, and endlessly hackable. Oh and not empty my wallet over it either.</p>
+<p>Time constraints drastically budget-limited me - I couldn&rsquo;t afford to wait around for hardware to ship from China, so I couldn&rsquo;t squeeze every penny to get the interactive touchscreens and wifi capable boards I wanted. I landed on something simpler, a bit more tactile, and quite a bit cooler.</p>
+<p>I picked up the following hardware:</p>
+<div>
+  <img src="https://www.hlfshell.ai/images/a-very-click-xmas/neokey-trinkey-5020-01.jpg" alt="Adafruit NeoKey Trinkey USB board" />
+  <img src="https://www.hlfshell.ai/images/a-very-click-xmas/clicky-blue-switch.jpg" alt="Kailh clicky blue mechanical key switch" />
+  <img src="https://www.hlfshell.ai/images/a-very-click-xmas/clear-keycaps.jpg" alt="Clear MX-compatible keycaps" />
+</div>
+<ul>
+<li><a href="https://www.adafruit.com/product/5020">An Adafruit NeoKey Trinkey</a> ($6.95)</li>
+<li><a href="https://www.adafruit.com/product/5123">A key switch</a> ($0.95)</li>
+<li><a href="https://www.adafruit.com/product/5068">A clear keycap</a> (~$0.58)</li>
+</ul>
+<p>&hellip;with a target of 12 units. Throw in taxes and shipping and it comes out to a hair over $10 a device, which is well within my target budget.</p>
+<p>The Trinkey is pretty cool - a very simple USB circuit board (though its thinness presents some problems w/ my <a href="https://en.wikipedia.org/wiki/ThinkPad_T_series"><code>T480S</code> Thinkpad</a>) with a spot for a key switch + cap, plus an RGB LED and a capacitive touch edge. It&rsquo;ll run either code directly or, even easier, CircuitPython for drag and drop uploading.</p>
+<p>The idea for the gift is pretty simple. Sure, they can edit it how they want, but I wanted it to be useful and cool off the bat to try and inspire them to make their own applications for it. I decided to preload each with a custom app - <a href="https://github.com/hlfshell/agent-key"><code>agent-key</code></a>.</p>
+<p><a href="https://github.com/hlfshell/agent-key"><code>agent-key</code></a> has a small host-side application that runs, looking for the Trinkey. When found, it connects and begins reporting client-associated harnesses. Claude Code, OpenCode, Codex, your favorite coding harness - they all have hooks for events that can be tied back to an agent&rsquo;s given state. The app is told which window is associated with the agent in question.</p>
+<p><img src="https://www.hlfshell.ai/images/a-very-click-xmas/agent-key-dashboard.png" alt="UI"></p>
+<p>Once set up, the key uses these defaults:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Light</th>
+					<th>When</th>
+					<th>Pressing the button does&hellip;</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><span class="key-light key-light--red key-light--blink-red">Slow blinking red</span></td>
+					<td>No sessions connected</td>
+					<td>Opens the dashboard</td>
+			</tr>
+			<tr>
+					<td><span class="key-light key-light--red">Solid red</span></td>
+					<td>All sessions idle</td>
+					<td>Cycles through connected sessions</td>
+			</tr>
+			<tr>
+					<td><span class="key-light key-light--blue">Solid blue</span></td>
+					<td>All sessions working</td>
+					<td>Cycles through connected sessions</td>
+			</tr>
+			<tr>
+					<td><span class="key-light key-light--amber key-light--blink-amber">Slow blinking amber</span></td>
+					<td>A question or permission needs human intervention</td>
+					<td>Cycles through waiting sessions</td>
+			</tr>
+			<tr>
+					<td><span class="key-light key-light--blue key-light--pulse">Slowly pulsing blue</span></td>
+					<td>A session is done and is ready for another task</td>
+					<td>Cycles through finished sessions</td>
+			</tr>
+	</tbody>
+</table>
+<p>Touching the capacitive pad opens the session dashboard. And yes, the app and the Trinkey code are fully vibe coded as I needed to pump this out in a weekend.</p>
+<p>After playing with it during testing I&rsquo;ve gotta say - the physicality of being able to hit a button to go to where my attention is needed is an enjoyable and surprisingly powerful tool. This has more legs than I&rsquo;d expect from a simple party trick.</p>
+<p>Oh, and if you&rsquo;re one of the gifted coworkers - happy holidays 🎅🎁🎄❄️☃️🦌</p>
+]]></content:encoded>
+      
+    </item>
     
     <item>
       <title>stringman - open source robotics project</title>
@@ -991,21 +1070,6 @@ Action Input: {&#34;query&#34;: &#34;robots and why they&#39;re so cool&#34;, &#
       <description>&amp;lt;p&amp;gt;Last night &amp;lt;a href=&amp;#34;https://www.linkedin.com/in/adam-econ-smith/&amp;#34;&amp;gt;Adam&amp;lt;/a&amp;gt; gave a great presentation at the &amp;lt;a href=&amp;#34;https://sdx.community&amp;#34;&amp;gt;SDx&amp;lt;/a&amp;gt; paper club. The idea of using ODE solvers as an activation function was 🤯. It&amp;amp;rsquo;s heavily used in robotics, so I&amp;amp;rsquo;ll likely be doing a deep dive at some point; specifically building a neuron that uses the paper&amp;amp;rsquo;s techniques to better understand the inner workings.&amp;lt;/p&amp;gt;</description>
       <category>ai</category><category>math</category>
       <content:encoded><![CDATA[<p>Last night <a href="https://www.linkedin.com/in/adam-econ-smith/">Adam</a> gave a great presentation at the <a href="https://sdx.community">SDx</a> paper club. The idea of using ODE solvers as an activation function was 🤯. It&rsquo;s heavily used in robotics, so I&rsquo;ll likely be doing a deep dive at some point; specifically building a neuron that uses the paper&rsquo;s techniques to better understand the inner workings.</p>
-]]></content:encoded>
-      
-    </item>
-    
-    <item>
-      <title>DeepSeek R1</title>
-      <link>https://www.hlfshell.ai/posts/deepseek-r1-talk/</link>
-      <pubDate>Tue, 11 Mar 2025 22:05:43 -0500</pubDate>
-      <author>keith@hlfshell.ai (Keith Chester)</author>
-      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000007/</guid>
-      <description>&amp;lt;p&amp;gt;A few weeks ago I gave a talk at an SDx paper club covering the DeepSeek R1 Paper. I talked in depth about the advancements made and the implications of their success with GRPO (group relative policy optimization) powered reinforcement learning.&amp;lt;/p&amp;gt;
-&amp;lt;p&amp;gt;The recording at the event borked so I re-recorded it the next day. Enjoy!&amp;lt;/p&amp;gt;</description>
-      <category>ai</category>
-      <content:encoded><![CDATA[<p>A few weeks ago I gave a talk at an SDx paper club covering the DeepSeek R1 Paper. I talked in depth about the advancements made and the implications of their success with GRPO (group relative policy optimization) powered reinforcement learning.</p>
-<p>The recording at the event borked so I re-recorded it the next day. Enjoy!</p>
 ]]></content:encoded>
       
     </item>
