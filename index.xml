@@ -8,8 +8,38 @@
     <language>en-US</language>
     <managingEditor>keith@hlfshell.ai (Keith Chester)</managingEditor>
     
-    <lastBuildDate>Sat, 12 Dec 2026 21:00:00 -0800</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 20:11:31 -0800</lastBuildDate>
     <atom:link href="https://www.hlfshell.ai/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>we got the boring cyberpunk dystopia - exhibit 37</title>
+      <link>https://www.hlfshell.ai/posts/cyberpunk-boring-dystopia-exhibit-37/</link>
+      <pubDate>Wed, 16 Dec 2026 20:11:31 -0800</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/posts/cyberpunk-boring-dystopia-exhibit-37/</guid>
+      <description>&amp;lt;p&amp;gt;Apparently renting water heaters is a thing. Which is&amp;amp;hellip; a particular level of being a jackass. &amp;lt;a href=&amp;#34;https://arstechnica.com/gaming/2020/01/unauthorized-bread-a-near-future-tale-of-refugees-and-sinister-iot-appliances/&amp;#34;&amp;gt;Unauthorized Bread&amp;lt;/a&amp;gt; continues to be one of the more prescient near-future cyberpunk futures.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;What could make it even more awful? Let&amp;amp;rsquo;s &amp;lt;a href=&amp;#34;https://www.techspot.com/news/114988-799-month-water-heater-uses-two-rtx-4090s.html&amp;#34;&amp;gt;replace the coils with NVIDIA 4090&amp;amp;rsquo;s to provide AI inference compute&amp;lt;/a&amp;gt;; then &amp;lt;em&amp;gt;maybe&amp;lt;/em&amp;gt; it&amp;amp;rsquo;ll reduce the cost of renting your hot water to just $2400 a year.&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;&amp;lt;img src=&amp;#34;/images/cyberpunk-boring-dystopia-exhibit-37/alex-blechman-torment-nexus.png&amp;#34; alt=&amp;#34;Torment Nexus&amp;#34;&amp;gt;&amp;lt;/p&amp;gt;</description>
+      <category>dystopia</category><category>cyberpunk</category><category>late-stage-capitalism</category>
+      <content:encoded><![CDATA[<p>Apparently renting water heaters is a thing. Which is&hellip; a particular level of being a jackass. <a href="https://arstechnica.com/gaming/2020/01/unauthorized-bread-a-near-future-tale-of-refugees-and-sinister-iot-appliances/">Unauthorized Bread</a> continues to be one of the more prescient near-future cyberpunk futures.</p>
+<p>What could make it even more awful? Let&rsquo;s <a href="https://www.techspot.com/news/114988-799-month-water-heater-uses-two-rtx-4090s.html">replace the coils with NVIDIA 4090&rsquo;s to provide AI inference compute</a>; then <em>maybe</em> it&rsquo;ll reduce the cost of renting your hot water to just $2400 a year.</p>
+<p><img src="https://www.hlfshell.ai/images/cyberpunk-boring-dystopia-exhibit-37/alex-blechman-torment-nexus.png" alt="Torment Nexus"></p>
+]]></content:encoded>
+      
+    </item>
+    
+    <item>
+      <title>saudade</title>
+      <link>https://www.hlfshell.ai/posts/saudade/</link>
+      <pubDate>Wed, 16 Dec 2026 18:57:44 -0800</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/posts/saudade/</guid>
+      <description>&amp;lt;p&amp;gt;&amp;lt;code&amp;gt;xkcd&amp;lt;/code&amp;gt; presents a comic that so perfectly encapsulates that which I mourn, with a more hopeful look than I towards the future.&amp;lt;/p&amp;gt;</description>
+      <category>thoughts</category>
+      <content:encoded><![CDATA[<p><code>xkcd</code> presents a comic that so perfectly encapsulates that which I mourn, with a more hopeful look than I towards the future.</p>
+]]></content:encoded>
+      
+    </item>
     
     <item>
       <title>a very clicky xmas</title>
@@ -1031,45 +1061,6 @@ Action Input: {&#34;query&#34;: &#34;robots and why they&#39;re so cool&#34;, &#
       <category>books</category><category>math</category>
       <content:encoded><![CDATA[<p>I picked up David Bessis&rsquo; <em>Mathematica</em> on a whim. It focused on a discussion of what math truly was to one accomplished in it, and how the public&rsquo;s understanding of what mathematicians do is wildly, grossly inaccurate. The book&rsquo;s premise: language is a poor medium for transmission of intuition itself, whereas math and logical proofs are overkill but required to express it. Mathematics, he argues, is the art of intuition and imagination, <em>not calculation</em>, trying its best damndest to define it. But, since intuition is so beyond language, we have to invent new concepts and symbols in which to grasp it and communicate it.</p>
 <p>I enjoyed it, and have certainly spent time thinking on its lessons, but wished it delved more into direct hands-on walkthroughs of intuition in which to further illustrate the separation of language and logic, or perhaps more solid advice on directly attacking the problem of intuition growth.</p>
-]]></content:encoded>
-      
-    </item>
-    
-    <item>
-      <title>GRPO in DeepSeek-R1</title>
-      <link>https://www.hlfshell.ai/posts/grpo/</link>
-      <pubDate>Fri, 14 Mar 2025 13:38:00 -0700</pubDate>
-      <author>keith@hlfshell.ai (Keith Chester)</author>
-      <guid isPermaLink="true">https://www.hlfshell.ai/posts/grpo/</guid>
-      <description>&amp;lt;h1 id=&amp;#34;tldr&amp;#34;&amp;gt;&amp;lt;em&amp;gt;&amp;lt;strong&amp;gt;tldr&amp;lt;/strong&amp;gt;&amp;lt;/em&amp;gt;&amp;lt;/h1&amp;gt;
-&amp;lt;p&amp;gt;&amp;lt;em&amp;gt;I recently gave a talk at the &amp;lt;a href=&amp;#34;https://sdx.community&amp;#34;&amp;gt;SDx&amp;lt;/a&amp;gt; paper club which I run on the paper &amp;lt;a href=&amp;#34;https://arxiv.org/abs/2501.12948&amp;#34;&amp;gt;DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning&amp;lt;/a&amp;gt;. I wanted to take a moment to blog out some of the talk, specifically how their reinforcement learning approach worked.&amp;lt;/em&amp;gt;&amp;lt;/p&amp;gt;
-&amp;lt;hr&amp;gt;
-
-&amp;lt;center&amp;gt;
-&amp;lt;iframe width=&amp;#34;480&amp;#34; height=&amp;#34;270&amp;#34; class=&amp;#34;rounded-xl&amp;#34; src=&amp;#34;https://www.youtube.com/embed/03VmmDJV8sM?autoplay=0&amp;#34;
-    frameborder=&amp;#34;0&amp;#34;
-    allow=&amp;#34;accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture&amp;#34;
-    allowfullscreen&amp;gt;
-&amp;lt;/iframe&amp;gt;
-&amp;lt;br/&amp;gt;
-&amp;lt;i&amp;gt;The recording the day of failed, so this is a rerecording the next morning.&amp;lt;/i&amp;gt;
-&amp;lt;/center&amp;gt;
-
-&amp;lt;hr&amp;gt;
-&amp;lt;p&amp;gt;Above is the talk (and &amp;lt;a href=&amp;#34;https://docs.google.com/presentation/d/1qcb9x68nbZ6ZNyA2UH39X_Yvkd1Ahr8Ou2jZY9COQ2o/edit?usp=sharing&amp;#34;&amp;gt;here&amp;amp;rsquo;s the slides&amp;lt;/a&amp;gt;) I gave at an &amp;lt;a href=&amp;#34;https://sdx.community&amp;#34;&amp;gt;SDx&amp;lt;/a&amp;gt; paper club. I wanted to take a moment to blog out some of the talk:&amp;lt;/p&amp;gt;</description>
-      <category>ai</category><category>deepseek</category><category>reinforcement learning</category>
-      
-    </item>
-    
-    <item>
-      <title>Liquid Time Constant Neural Networks</title>
-      <link>https://www.hlfshell.ai/posts/liquid-time-constant-neural-networks/</link>
-      <pubDate>Fri, 14 Mar 2025 13:23:09 -0500</pubDate>
-      <author>keith@hlfshell.ai (Keith Chester)</author>
-      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000008/</guid>
-      <description>&amp;lt;p&amp;gt;Last night &amp;lt;a href=&amp;#34;https://www.linkedin.com/in/adam-econ-smith/&amp;#34;&amp;gt;Adam&amp;lt;/a&amp;gt; gave a great presentation at the &amp;lt;a href=&amp;#34;https://sdx.community&amp;#34;&amp;gt;SDx&amp;lt;/a&amp;gt; paper club. The idea of using ODE solvers as an activation function was 🤯. It&amp;amp;rsquo;s heavily used in robotics, so I&amp;amp;rsquo;ll likely be doing a deep dive at some point; specifically building a neuron that uses the paper&amp;amp;rsquo;s techniques to better understand the inner workings.&amp;lt;/p&amp;gt;</description>
-      <category>ai</category><category>math</category>
-      <content:encoded><![CDATA[<p>Last night <a href="https://www.linkedin.com/in/adam-econ-smith/">Adam</a> gave a great presentation at the <a href="https://sdx.community">SDx</a> paper club. The idea of using ODE solvers as an activation function was 🤯. It&rsquo;s heavily used in robotics, so I&rsquo;ll likely be doing a deep dive at some point; specifically building a neuron that uses the paper&rsquo;s techniques to better understand the inner workings.</p>
 ]]></content:encoded>
       
     </item>

@@ -72,7 +72,7 @@
   
   
   
-  <link rel="preload stylesheet" as="style" href="/main.min.f9f96a6110284bccee280420b1ebf133a0d627f72f52fe3b99820d112e620b98.css" />
+  <link rel="preload stylesheet" as="style" href="/main.min.8ebce50e819d9e1df55dd02e0ddb193f89eed36bdb881756ece212def4d48bcd.css" />
 
   
 
@@ -150,8 +150,8 @@
   
 	<meta itemprop="name" content="hlfshell">
 	<meta itemprop="description" content="Posts from Keith Chester on AI, robotics, and software development">
-	<meta itemprop="datePublished" content="2026-12-12T21:00:00-08:00">
-	<meta itemprop="dateModified" content="2026-12-12T21:00:00-08:00">
+	<meta itemprop="datePublished" content="2026-12-16T20:11:31-08:00">
+	<meta itemprop="dateModified" content="2026-12-16T20:11:31-08:00">
   
   
 	<meta name="twitter:card" content="summary">
@@ -215,6 +215,102 @@
   
   <div class="post-list">
     
+<article class="post post-card" data-post-url="/posts/taalas-model-specific-ai-chips/" data-article="false" data-date="2026-04-07T09:32:18Z">
+  <header>
+    <div class="post-meta"><time datetime="2026-04-07">[2026-04-07]</time> <span class="post-kind">post</span></div>
+    
+    
+    <h2 class="my-0! leading-tight"><a class="post-title" href="/posts/taalas-model-specific-ai-chips/">I am unreasonably excited about Taalas</a></h2>
+
+  </header>
+  
+    
+
+
+
+
+
+
+
+
+<div class="mt-3 flex flex-col gap-2">
+    
+    <div class="text-center">
+        <a href="https://taalas.com/" target="_blank" rel="noopener" class="link-box">
+  <span class="link-title">Taalas</span>
+  <svg class="link-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 3h7v7M21 3 10 14M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/>
+  </svg>
+</a>
+
+    </div>
+    
+</div>
+
+
+    <div class="post-content"><p>I find myself unreasonably excited for the work that Taalas is doing. They&rsquo;re turning open weight models directly into ASICs (application specific integrated circuits) so that the chip essentially acts as the model - and only as the model. You get raw transistor switching speed within the model. Not only does this result in incredibly fast computation (~15k tokens a second for llama 8b!) but you are doing so at ridiculously low power consumption and efficiency.</p>
+<p>I&rsquo;ve heard some rumors that are tempting and I hope are true. First - a Qwen 27B model is in the works; this is a great model that can do a lot of the simpler tasks you&rsquo;d want from local AI, and can even do a bit of coding well. Importantly it&rsquo;s a very strong tool calling agent, so it could very easily hand off tasks to additional AIs when needing capable compute. Supposedly cost to produce the board is ~$400 (again - unstantiated rumors here) which would mean an attractive $800 price tag.</p>
+<p>If we start to look at large models - 70b and 120b open models - being translated to this style of chip, we could be looking at an explosion of local AI that completely changes the costs (both monetary and power consumption) of AI application. But&hellip;</p>
+<p>I truly don&rsquo;t expect that they will ever make it to selling consumer boards; I fully expect them to either find themselves gobbled up by NVIDIA to secure potential competition, or for someone like Google/Samsung/Apple to buy them to build out the equivalent for phones.</p>
+</div>
+  
+  
+<nav class="post-keywords not-prose" aria-label="Post keywords">
+  <a href="/tags/ai/" rel="tag">ai</a><a href="/tags/hardware/" rel="tag">hardware</a>
+</nav>
+
+
+</article>
+
+<article class="post post-card" data-post-url="/posts/firecracker-poprocks-devx-talk/" data-article="false" data-date="2026-03-24T11:40:13-07:00">
+  <header>
+    <div class="post-meta"><time datetime="2026-03-24">[2026-03-24]</time> <span class="post-kind">post</span></div>
+    
+    
+    <h2 class="my-0! leading-tight"><a class="post-title" href="/posts/firecracker-poprocks-devx-talk/">Firecracker &#43; poprocks (DEVx)</a></h2>
+
+  </header>
+  
+    
+
+
+
+
+<div class="mt-3 flex justify-center mb-6">
+    <div class="w-full">
+        <video class="rounded-xl w-full h-auto" controls preload="metadata">
+            <source src="/videos/poprocks/devx.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+</div>
+
+
+
+<div class="text-center">
+    <a href="https://github.com/hlfshell/poprocks" target="_blank" rel="noopener" class="link-box">
+  <span class="link-title">poprocks</span>
+  <svg class="link-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 3h7v7M21 3 10 14M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/>
+  </svg>
+</a>
+
+</div>
+
+
+
+
+    <div class="post-content"><p>I just gave a talk at <a href="https://devx.network">DEVx</a> giving a very early alpha preview of <a href="https://github.com/hlfshell/poprocks">poprocks</a>, a module providing simple golang primitives for building and working with Firecracker microvms. While it can be used serverside, I talk about utilizing it instead as a client side solution for isolated, malicious actor &ldquo;safe&rdquo; execution environments - especially for AI agents.</p>
+</div>
+  
+  
+<nav class="post-keywords not-prose" aria-label="Post keywords">
+  <a href="/tags/ai/" rel="tag">ai</a><a href="/tags/devx/" rel="tag">devx</a><a href="/tags/talks/" rel="tag">talks</a>
+</nav>
+
+
+</article>
+
 <article class="post post-card" data-post-url="/posts/coding-agent-token-discounts/" data-article="false" data-date="2026-03-17T12:14:27-08:00">
   <header>
     <div class="post-meta"><time datetime="2026-03-17">[2026-03-17]</time> <span class="post-kind">post</span></div>
@@ -653,90 +749,6 @@ The Problem Training robotic policies to perform complex tasks is incredibly …
   
 <nav class="post-keywords not-prose" aria-label="Post keywords">
   <a href="/tags/ai/" rel="tag">ai</a><a href="/tags/deepseek/" rel="tag">deepseek</a>
-</nav>
-
-
-</article>
-
-<article class="post post-card" data-post-url="/posts/nvidia-physical-turing-test/" data-article="false" data-date="2025-05-10T10:10:05-07:00">
-  <header>
-    <div class="post-meta"><time datetime="2025-05-10">[2025-05-10]</time> <span class="post-kind">post</span></div>
-    
-    
-    <h2 class="my-0! leading-tight"><a class="post-title" href="/posts/nvidia-physical-turing-test/">The Physical Turing Test: Nvidia&#39;s Vision for Embodied AI</a></h2>
-
-  </header>
-  
-    
-
-
-<div class="mt-3 flex justify-center mb-6">
-    <div class="aspect-video w-full">
-        <iframe class="rounded-xl w-full h-full" src="https://www.youtube.com/embed/_2NijXqBESI?autoplay=0"
-            title="The Physical Turing Test: Nvidia&#39;s Vision for Embodied AI" loading="lazy"
-            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-        </iframe>
-    </div>
-</div>
-
-
-
-
-
-
-
-
-    <div class="post-content"><p>It&rsquo;s certaintly a fascinating time for robotics. I am generally pessimistic of the current state, and likely fates, of much of the current landscape of the robotics industry, but it is undeniable we are rapidly unlocking new capabilities and research is flying forward.</p>
-<p>This talk acts as an excellent high level overview of the key innovations to our approach of utilizing reinforcement learning for better performance of robots with our VLMs / VLAs for a more general audience.</p>
-<p>If you want a slightly deeper dive (though admittingly out of date with the pace the field has moved) checkout my overview of <a href="/posts/llms-and-robotics-papers-2023/">LLM research aligned with robotics from 2023</a>, and <a href="/posts/llm-task-planner/">my thesis work</a> of using LLMs to utilize heuristic knowledge to understand context of requests and environments. If I were to do a similar project today, I would certainly take a more agentic route. I certainly wish I had written <a href="https://arkaine.dev">arkaine</a> prior to that project - it would have avoided so many headaches.</p>
-</div>
-  
-  
-<nav class="post-keywords not-prose" aria-label="Post keywords">
-  <a href="/tags/ai/" rel="tag">ai</a><a href="/tags/robotics/" rel="tag">robotics</a>
-</nav>
-
-
-</article>
-
-<article class="post post-card" data-post-url="/posts/3d-printed-robot-arm-tooling/" data-article="false" data-date="2025-05-09T23:18:09-07:00">
-  <header>
-    <div class="post-meta"><time datetime="2025-05-09">[2025-05-09]</time> <span class="post-kind">post</span></div>
-    
-    
-    <h2 class="my-0! leading-tight"><a class="post-title" href="/posts/3d-printed-robot-arm-tooling/">Clever tooling for a 3d printed arm</a></h2>
-
-  </header>
-  
-    
-
-
-<div class="mt-3 flex justify-center mb-6">
-    <div class="aspect-video w-full">
-        <iframe class="rounded-xl w-full h-full" src="https://www.youtube.com/embed/bNew_JrKXv8?autoplay=0"
-            title="Clever tooling for a 3d printed arm" loading="lazy"
-            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-        </iframe>
-    </div>
-</div>
-
-
-
-
-
-
-
-
-    <div class="post-content"><p>I&rsquo;ve seen dozens and dozens of open source robotic arm projects; probably because of my own addiction to mechanical automatons paired with my unending desire (despite a lack of need) for a robotic arm of my own.</p>
-<p>This one caught my eye however as it has a particularly clever accessory method without the need to of a complex end effector tool changer. If they can route power/data control signals out to the accessories next I rather like the idea.</p>
-<p>I wonder if perhaps a more direct approach should be utilized and the base end effector / finger gripper should be simply an accessory itself.</p>
-</div>
-  
-  
-<nav class="post-keywords not-prose" aria-label="Post keywords">
-  <a href="/tags/robotics/" rel="tag">robotics</a><a href="/tags/3d-printing/" rel="tag">3d printing</a><a href="/tags/robotic-arm/" rel="tag">robotic arm</a>
 </nav>
 
 
