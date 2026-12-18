@@ -8,8 +8,22 @@
     <language>en-US</language>
     <managingEditor>keith@hlfshell.ai (Keith Chester)</managingEditor>
     
-    <lastBuildDate>Wed, 16 Dec 2026 20:11:31 -0800</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 16:38:05 -0800</lastBuildDate>
     <atom:link href="https://www.hlfshell.ai/tags/algorithms/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>oh hey we&#39;re in forbes</title>
+      <link>https://www.hlfshell.ai/posts/oh-hey-were-in-forbes/</link>
+      <pubDate>Thu, 17 Dec 2026 16:38:05 -0800</pubDate>
+      <author>keith@hlfshell.ai (Keith Chester)</author>
+      <guid isPermaLink="true">https://www.hlfshell.ai/posts/oh-hey-were-in-forbes/</guid>
+      <description>&amp;lt;p&amp;gt;At the time of writing, I&amp;amp;rsquo;m in the Qualcomm robotics division leading the AI Operations team. I&amp;amp;rsquo;m extremely limited in what I can discuss openly, but the &amp;lt;em&amp;gt;&amp;lt;strong&amp;gt;tldr&amp;lt;/strong&amp;gt;&amp;lt;/em&amp;gt; atm is that essentially anything to do with training - be it supervised à la &amp;lt;code&amp;gt;VLA&amp;lt;/code&amp;gt;s and &amp;lt;code&amp;gt;WAM&amp;lt;/code&amp;gt;s or unsupervised via &amp;lt;code&amp;gt;RL&amp;lt;/code&amp;gt; techniques - as well as data, model export, and oh so much more - falls under my purview. It&amp;amp;rsquo;s been exhausting, but also nice to be working with such a talented group. I still don&amp;amp;rsquo;t get tired of watching arms and humanoids moving around the lab.&amp;lt;/p&amp;gt;</description>
+      <category>robotics</category><category>work</category>
+      <content:encoded><![CDATA[<p>At the time of writing, I&rsquo;m in the Qualcomm robotics division leading the AI Operations team. I&rsquo;m extremely limited in what I can discuss openly, but the <em><strong>tldr</strong></em> atm is that essentially anything to do with training - be it supervised à la <code>VLA</code>s and <code>WAM</code>s or unsupervised via <code>RL</code> techniques - as well as data, model export, and oh so much more - falls under my purview. It&rsquo;s been exhausting, but also nice to be working with such a talented group. I still don&rsquo;t get tired of watching arms and humanoids moving around the lab.</p>
+<p>Forbes did a short article on us, shared above. I don&rsquo;t appear in it, but it&rsquo;s nice to see the group getting some fanfare.</p>
+]]></content:encoded>
+      
+    </item>
     
     <item>
       <title>we got the boring cyberpunk dystopia - exhibit 37</title>
@@ -1047,20 +1061,6 @@ Action Input: {&#34;query&#34;: &#34;robots and why they&#39;re so cool&#34;, &#
       <description>&amp;lt;p&amp;gt;The paper club I host will be covering &amp;lt;code&amp;gt;BitNet b1.58 Reloaded: State-of-the-art Performance Also on Smaller Networks&amp;lt;/code&amp;gt;! I&amp;amp;rsquo;ve been looking forward to this one since I read the &amp;lt;a href=&amp;#34;https://arxiv.org/abs/2402.17764&amp;#34;&amp;gt;original paper on 1.58 bit nets&amp;lt;/a&amp;gt;. Join us and learn about the future of trinary and LLMs!&amp;lt;/p&amp;gt;</description>
       <category>ai</category>
       <content:encoded><![CDATA[<p>The paper club I host will be covering <code>BitNet b1.58 Reloaded: State-of-the-art Performance Also on Smaller Networks</code>! I&rsquo;ve been looking forward to this one since I read the <a href="https://arxiv.org/abs/2402.17764">original paper on 1.58 bit nets</a>. Join us and learn about the future of trinary and LLMs!</p>
-]]></content:encoded>
-      
-    </item>
-    
-    <item>
-      <title>Mathematica</title>
-      <link>https://www.hlfshell.ai/posts/mathematica-intuition-and-imagination/</link>
-      <pubDate>Sun, 16 Mar 2025 10:39:43 -0500</pubDate>
-      <author>keith@hlfshell.ai (Keith Chester)</author>
-      <guid isPermaLink="true">https://www.hlfshell.ai/feed/000009/</guid>
-      <description>&amp;lt;p&amp;gt;I picked up David Bessis&amp;amp;rsquo; &amp;lt;em&amp;gt;Mathematica&amp;lt;/em&amp;gt; on a whim. It focused on a discussion of what math truly was to one accomplished in it, and how the public&amp;amp;rsquo;s understanding of what mathematicians do is wildly, grossly inaccurate. The book&amp;amp;rsquo;s premise: language is a poor medium for transmission of intuition itself, whereas math and logical proofs are overkill but required to express it. Mathematics, he argues, is the art of intuition and imagination, &amp;lt;em&amp;gt;not calculation&amp;lt;/em&amp;gt;, trying its best damndest to define it. But, since intuition is so beyond language, we have to invent new concepts and symbols in which to grasp it and communicate it.&amp;lt;/p&amp;gt;</description>
-      <category>books</category><category>math</category>
-      <content:encoded><![CDATA[<p>I picked up David Bessis&rsquo; <em>Mathematica</em> on a whim. It focused on a discussion of what math truly was to one accomplished in it, and how the public&rsquo;s understanding of what mathematicians do is wildly, grossly inaccurate. The book&rsquo;s premise: language is a poor medium for transmission of intuition itself, whereas math and logical proofs are overkill but required to express it. Mathematics, he argues, is the art of intuition and imagination, <em>not calculation</em>, trying its best damndest to define it. But, since intuition is so beyond language, we have to invent new concepts and symbols in which to grasp it and communicate it.</p>
-<p>I enjoyed it, and have certainly spent time thinking on its lessons, but wished it delved more into direct hands-on walkthroughs of intuition in which to further illustrate the separation of language and logic, or perhaps more solid advice on directly attacking the problem of intuition growth.</p>
 ]]></content:encoded>
       
     </item>
