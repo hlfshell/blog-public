@@ -48,9 +48,23 @@
       <pubDate>Wed, 16 Dec 2026 18:57:44 -0800</pubDate>
       <author>keith@hlfshell.ai (Keith Chester)</author>
       <guid isPermaLink="true">https://www.hlfshell.ai/posts/saudade/</guid>
-      <description>&amp;lt;p&amp;gt;&amp;lt;code&amp;gt;xkcd&amp;lt;/code&amp;gt; presents a comic that so perfectly encapsulates that which I mourn, with a more hopeful look than I towards the future.&amp;lt;/p&amp;gt;</description>
+      <description>&amp;lt;p style=&amp;#34;text-align: center;&amp;#34;&amp;gt;
+  &amp;lt;a href=&amp;#34;https://xkcd.com/3338/&amp;#34;&amp;gt;
+    &amp;lt;img src=&amp;#34;/images/saudade/xkcd_3338.png&amp;#34; alt=&amp;#34;Opening panels of xkcd #3338&amp;#34; width=&amp;#34;618&amp;#34; style=&amp;#34;display: block; width: 618px; max-width: 100%; height: auto; margin: 0 auto;&amp;#34;&amp;gt;
+  &amp;lt;/a&amp;gt;
+&amp;lt;/p&amp;gt;
+
+&amp;lt;p class=&amp;#34;text-center&amp;#34;&amp;gt;&amp;lt;a href=&amp;#34;https://xkcd.com/3338/&amp;#34; target=&amp;#34;_blank&amp;#34; rel=&amp;#34;noopener&amp;#34; class=&amp;#34;link-box&amp;#34;&amp;gt;xkcd #3338&amp;lt;/a&amp;gt;&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;&amp;lt;code&amp;gt;xkcd&amp;lt;/code&amp;gt; presents a comic that so perfectly encapsulates that which I mourn, with a more hopeful look than I towards the future.&amp;lt;/p&amp;gt;</description>
       <category>thoughts</category>
-      <content:encoded><![CDATA[<p><code>xkcd</code> presents a comic that so perfectly encapsulates that which I mourn, with a more hopeful look than I towards the future.</p>
+      <content:encoded><![CDATA[<p>
+  <a href="https://xkcd.com/3338/">
+    <img src="https://www.hlfshell.ai/images/saudade/xkcd_3338.png" alt="Opening panels of xkcd #3338" width="618">
+  </a>
+</p>
+
+<p class="text-center"><a href="https://xkcd.com/3338/" target="_blank" rel="noopener" class="link-box">xkcd #3338</a></p>
+<p><code>xkcd</code> presents a comic that so perfectly encapsulates that which I mourn, with a more hopeful look than I towards the future.</p>
 ]]></content:encoded>
       
     </item>
